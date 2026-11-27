@@ -3053,6 +3053,7 @@
         </div>
         <input type="text" class="input-text" id="sheets-url-input" placeholder="Google Apps Script 웹 앱 URL" style="font-size: 11px; padding: 6px 8px; margin-bottom: 4px;">
         <button class="col-stats-btn" style="width: 100%; padding: 4px;" onclick="saveSheetsSyncUrl()">URL 설정 저장</button>
+        <button class="col-stats-btn" style="width: 100%; padding: 4px; margin-top: 4px;" onclick="copyPageLink()">이 페이지 링크 복사</button>
         <div id="sheet-usage-label" style="font-size: 10.5px; color: #718096; margin-top: 6px; font-weight: 700;">시트 용량 계산 중...</div>
       </div>
 
@@ -5388,6 +5389,42 @@
     // -------------------------------------------------------------------------
     // 9) 데이터 불러오기(부트)
     // -------------------------------------------------------------------------
+    // 공용 PC에서도 주소 한 줄로 다시 연결 (<s=연결 주소> 링크)
+    function b64e(s) {
+      try {
+        return btoa(unescape(encodeURIComponent(String(s == null ? '' : s))))
+          .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) { return ''; }
+    }
+    function b64d(s) {
+      try {
+        var t = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+        while (t.length % 4) t += '=';
+        return decodeURIComponent(escape(atob(t)));
+      } catch (e) { return ''; }
+    }
+    function readConnHash() {
+      var m = String(location.hash || '').match(/[#&]s=([^&]+)/);
+      if (!m) return '';
+      var raw = '';
+      try { raw = decodeURIComponent(m[1]); } catch (e) { raw = m[1]; }
+      var v = b64d(raw);
+      if (!/^https?:\/\//i.test(v) && /^https?:\/\//i.test(raw)) v = raw;
+      return /^https?:\/\//i.test(v) ? v : '';
+    }
+    function copyPageLink() {
+      var u = appData && appData.sheetsSyncUrl;
+      if (!/^https?:\/\//i.test(String(u || ''))) {
+        alert('구글 시트 Web App URL을 먼저 저장해 주세요!');
+        return;
+      }
+      var link = location.origin + location.pathname + '#s=' + b64e(u);
+      function done() { alert('이 페이지 링크를 복사했어요. 즐겨찾기에 넣어 두면 공용 PC에서도 한 번에 연결됩니다.'); }
+      function fallback() { try { window.prompt('아래 링크를 복사하세요', link); } catch (e) {} }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, fallback);
+      else fallback();
+    }
+
     function loadData() {
       let raw = null;
       let hasLocalBeforeLoad = false;
@@ -5420,6 +5457,12 @@
       }
 
       // 구글 시트 실시간 동기화 URL 자동 기본 탑재
+      var hashUrl = readConnHash();
+      if (hashUrl) {
+        appData.sheetsSyncUrl = hashUrl;
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        setSyncBadge('ok', '☁️ 시트 연결됨 · 불러오는 중');
+      }
       if (!appData.sheetsSyncUrl) appData.sheetsSyncUrl = DEFAULT_SHEETS_SYNC_URL;
 
       // 사용자가 요청한 최신 맞춤 미션 반영 (레벨·성장·도감은 그대로 보존)
