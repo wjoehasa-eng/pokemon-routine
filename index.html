@@ -10865,7 +10865,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: 'ì‹
       if (o.hero) showEventHero(ev, bonusText);
       else showEventToast(ev, bonusText);
 
-      if (bonusText) fxPopup(bonusText, c.x + c.r * 0.42, c.y - c.r * 0.30, 'exp', 16, '#FFF3C4');
+      if (bonusText) fxPopup(bonusText, c.x + c.r * 0.92, c.y - c.r * 0.18, 'exp', 15, '#FFF3C4');
       v11ApplyBonus(idx, ev);
       if (o.speech !== false) {
         try { speak(idx, ev.emoji + ' ' + ev.text); } catch (e) {}
@@ -10891,7 +10891,14 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: 'ì‹
       fxPlay('spark', c.x, c.y, { r: c.r });
       fxPopup('+' + (q && q.exp ? q.exp : 0) + ' EXP', c.x - c.r * 0.45, c.y - c.r * 0.62, 'exp', 21, '#FFE066');
       fxCharPunch(pIdx);
-      fxShake(document.getElementById('stage-' + pIdx));
+      const stageEl = document.getElementById('stage-' + pIdx);
+      fxShake(stageEl);
+      if (stageEl) {
+        stageEl.classList.remove('v11-flash');
+        void stageEl.offsetWidth;
+        stageEl.classList.add('v11-flash');
+        setTimeout(function () { stageEl.classList.remove('v11-flash'); }, 520);
+      }
 
       if (v11Combo.count >= 2) {
         fxPopup('COMBO x' + v11Combo.count, c.x, c.y - c.r * 0.95, 'combo', 24);
