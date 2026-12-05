@@ -2739,7 +2739,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       .evo-burst.show .eb-banner, .evo-burst.show .eb-flash, .evo-burst.show .eb-ring { animation-duration: 0.9s; }
     }
     /* ============================================================
-       ✨ v11.0 — 선명한 그림체 · 묵직한 타격감 · 진화 컷인 · 144종 이벤트
+       ✨ v11.1 — 새 SVG 그림체 · 진화 멀티스텝 연출 · 145종 이벤트
        ============================================================ */
 
     /* 0) 이펙트 캔버스 (무대 위, 모달 아래) */
@@ -2913,84 +2913,145 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     @media (max-width: 640px) { #event-layer { top: 122px; } }
 
     /* 5) 초필살 컷인 (진화 · 합체 · 부화) */
-    #super-cutin { position: fixed; inset: 0; pointer-events: none; z-index: 4700; display: none; overflow: hidden; }
+    /* ── v11.1 멀티스텝 각성 시퀀스 ── */
+    #super-cutin { position: fixed; inset: 0; pointer-events: none; z-index: 4700; display: none; overflow: hidden;
+      --scu-main: #FFD84A; --scu-deep: #7C3AED; --scu-hot: #FF3B6B; }
+    #super-cutin[data-pattern="bolt"]   { --scu-main: #8FE9FF; --scu-deep: #14309E; --scu-hot: #FFE066; }
+    #super-cutin[data-pattern="flame"]  { --scu-main: #FFD34A; --scu-deep: #C81E1E; --scu-hot: #FF7A1A; }
+    #super-cutin[data-pattern="galaxy"] { --scu-main: #D9C4FF; --scu-deep: #2A1060; --scu-hot: #FF7AE0; }
+    #super-cutin[data-pattern="rainbow"]{ --scu-main: #FFFFFF; --scu-deep: #1D4ED8; --scu-hot: #FF3B6B; }
+    #super-cutin[data-pattern="dragon"] { --scu-main: #FFE98A; --scu-deep: #6B0F1A; --scu-hot: #FF4D2E; }
+    #super-cutin[data-pattern="gold"]   { --scu-main: #FFF2A8; --scu-deep: #8A5300; --scu-hot: #FFB020; }
+    #super-cutin[data-pattern="ice"]    { --scu-main: #DFFAFF; --scu-deep: #0E4E8A; --scu-hot: #3EC9FF; }
+    #super-cutin[data-pattern="aqua"]   { --scu-main: #C8FFEE; --scu-deep: #0B4F5C; --scu-hot: #35E0C0; }
+    #super-cutin[data-pattern="earth"]  { --scu-main: #FFE0A8; --scu-deep: #3E2A0A; --scu-hot: #FF9A2E; }
+    #super-cutin[data-pattern="shadow"] { --scu-main: #D6C4FF; --scu-deep: #1A0B2E; --scu-hot: #A45BFF; }
+    #super-cutin[data-pattern="light"]  { --scu-main: #FFFFFF; --scu-deep: #B7791F; --scu-hot: #FFE066; }
+    #super-cutin[data-pattern="hatch"]  { --scu-main: #FFF6C8; --scu-deep: #2C7A16; --scu-hot: #FF8FB1; }
     #super-cutin.show { display: block; }
-    #super-cutin::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(38, 18, 76, 0.62) 0%, rgba(10, 6, 26, 0.88) 62%, rgba(4, 2, 12, 0.94) 100%);
-      opacity: 0;
-    }
-    #super-cutin.show::before { animation: scuBackdrop 2.45s ease forwards; }
-    @keyframes scuBackdrop { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
-    .scu-rays {
-      position: absolute; left: 50%; top: 50%; width: 200vmax; height: 200vmax;
-      transform: translate(-50%, -50%);
-      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.0) 0deg 5deg, rgba(255, 236, 150, 0.10) 5deg 7deg);
-      animation: scuSpin 6s linear infinite;
+
+    .scu-dark, .scu-focus, .scu-silhouette, .scu-rays, .scu-waves, .scu-burst, .scu-flash,
+    .scu-band, .scu-slashes { position: absolute; }
+    .scu-dark { inset: 0; background: #05030F; opacity: 0; }
+    #super-cutin.p1 .scu-dark { animation: scuDark 0.72s ease-out forwards; }
+    @keyframes scuDark { 0% { opacity: 0; } 100% { opacity: 0.94; } }
+
+    .scu-focus {
+      inset: -20%; opacity: 0;
+      background: repeating-conic-gradient(from 0deg at 50% 50%,
+        rgba(255,255,255,0.0) 0deg 2.4deg, rgba(255,255,255,0.85) 2.4deg 3.0deg);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 34%, transparent 62%);
+      mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 34%, transparent 62%);
       mix-blend-mode: screen;
-      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.55) 42%, transparent 72%);
-      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.55) 42%, transparent 72%);
     }
-    @keyframes scuSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    #super-cutin.p1 .scu-focus { animation: scuFocus 0.9s ease-out forwards; }
+    @keyframes scuFocus { 0% { opacity: 0; transform: scale(1.5) rotate(0deg); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: scale(2.4) rotate(14deg); } }
+
+    .scu-silhouette {
+      left: 50%; top: 50%; width: 44vmin; height: 44vmin; margin: -22vmin 0 0 -22vmin; opacity: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0%, var(--scu-main) 26%, var(--scu-deep) 62%, transparent 74%);
+      filter: blur(6px);
+    }
+    #super-cutin.p2 .scu-silhouette { animation: scuSil 0.75s ease-out forwards; }
+    @keyframes scuSil { 0% { opacity: 0; transform: scale(0.4); } 55% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.9); } }
+
+    .scu-rays {
+      left: 50%; top: 50%; width: 200vmax; height: 200vmax; transform: translate(-50%, -50%); opacity: 0;
+      background: repeating-conic-gradient(from 0deg, transparent 0deg 4deg, var(--scu-main) 4deg 6deg);
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
+      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
+    }
+    #super-cutin.p3 .scu-rays { animation: scuRays 2.1s cubic-bezier(0.2,0.9,0.2,1) forwards; }
+    @keyframes scuRays { 0% { opacity: 0; transform: translate(-50%,-50%) scale(0.3) rotate(0deg); }
+      22% { opacity: 0.55; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.1) rotate(56deg); } }
+
+    .scu-burst {
+      left: 50%; top: 50%; width: 10vmin; height: 10vmin; margin: -5vmin 0 0 -5vmin; border-radius: 50%; opacity: 0;
+      background: radial-gradient(circle, #FFFFFF 0%, var(--scu-main) 30%, var(--scu-hot) 54%, transparent 70%);
+    }
+    #super-cutin.p3 .scu-burst { animation: scuBurst 1.5s ease-out forwards; }
+    @keyframes scuBurst { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 1; transform: scale(1.1); }
+      55% { opacity: 0.7; transform: scale(6); } 100% { opacity: 0; transform: scale(12); } }
+
+    .scu-waves { left: 50%; top: 50%; width: 0; height: 0; }
+    .scu-waves i {
+      position: absolute; left: 0; top: 0; width: 26vmin; height: 26vmin; margin: -13vmin 0 0 -13vmin;
+      border-radius: 50%; border: 4px solid var(--scu-main); opacity: 0;
+    }
+    #super-cutin.p3 .scu-waves i { animation: scuWave 1.5s ease-out forwards; }
+    #super-cutin.p3 .scu-waves i:nth-child(2) { animation-delay: 0.18s; border-color: var(--scu-hot); }
+    #super-cutin.p3 .scu-waves i:nth-child(3) { animation-delay: 0.36s; }
+    #super-cutin.p3 .scu-waves i:nth-child(4) { animation-delay: 0.54s; border-color: var(--scu-hot); }
+    @keyframes scuWave { 0% { opacity: 0.95; transform: scale(0.2); } 100% { opacity: 0; transform: scale(4.2); } }
+
     .scu-flash {
-      position: absolute; inset: 0; opacity: 0;
-      background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #FFF6C8 30%, rgba(255, 226, 120, 0) 68%);
+      inset: 0; opacity: 0;
+      background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, var(--scu-main) 30%, rgba(255,255,255,0) 70%);
     }
-    #super-cutin.show .scu-flash { animation: scuFlash 1.9s ease-out forwards; }
-    @keyframes scuFlash { 0% { opacity: 0; } 8% { opacity: 1; } 30% { opacity: 0.35; } 55% { opacity: 0.8; } 100% { opacity: 0; } }
+    #super-cutin.p2 .scu-flash { animation: scuFlash 0.62s ease-out forwards; }
+    @keyframes scuFlash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+
     .scu-band {
-      position: absolute; left: -20%; width: 140%; top: 50%; height: 23vh;
+      left: -20%; width: 140%; top: 50%; height: 24vh;
       transform: translateY(-50%) skewY(-7deg) scaleY(0);
-      background: linear-gradient(90deg, #0B1026 0%, #2B1055 26%, #7C3AED 44%, #E11D48 62%, #F59E0B 80%, #FFF7D6 100%);
-      box-shadow: 0 0 60px rgba(255, 240, 160, 0.85), 0 0 120px rgba(168, 85, 247, 0.6);
+      background: linear-gradient(90deg, #0B1026 0%, var(--scu-deep) 28%, var(--scu-hot) 58%, var(--scu-main) 82%, #FFFDF0 100%);
+      box-shadow: 0 0 60px var(--scu-main), 0 0 130px var(--scu-deep);
     }
-    #super-cutin.show .scu-band { animation: scuBand 2.2s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
-    #super-cutin.show .scu-band.b2 { animation-delay: 0.12s; height: 11vh; opacity: 0.85; }
+    #super-cutin.p4 .scu-band { animation: scuBand 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
+    #super-cutin.p4 .scu-band.b2 { animation-delay: 0.10s; height: 12vh; opacity: 0.9; background: linear-gradient(90deg, #FFFDF0, var(--scu-main) 30%, var(--scu-hot) 70%, #0B1026); }
     @keyframes scuBand {
       0% { transform: translateY(-50%) skewY(-7deg) scaleY(0); opacity: 0; }
-      16% { transform: translateY(-50%) skewY(-7deg) scaleY(1); opacity: 1; }
-      72% { transform: translateY(-50%) skewY(-7deg) scaleY(1); opacity: 1; }
+      18% { transform: translateY(-50%) skewY(-7deg) scaleY(1); opacity: 1; }
+      80% { transform: translateY(-50%) skewY(-7deg) scaleY(1); opacity: 1; }
       100% { transform: translateY(-50%) skewY(-7deg) scaleY(0.06); opacity: 0; }
     }
     .scu-slashes {
-      position: absolute; inset: -10%;
-      background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.9) 0 3px, rgba(255, 255, 255, 0) 3px 120px);
-      opacity: 0;
+      inset: -10%; opacity: 0;
+      background: repeating-linear-gradient(118deg, rgba(255,255,255,0.9) 0 3px, rgba(255,255,255,0) 3px 120px);
     }
-    #super-cutin.show .scu-slashes { animation: scuSlash 1.1s ease-out 0.1s forwards; }
-    @keyframes scuSlash { 0% { opacity: 0; transform: translateX(-40%); } 22% { opacity: 0.75; } 100% { opacity: 0; transform: translateX(40%); } }
-    .scu-text-wrap {
-      position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-      text-align: center; padding: 0 12px;
-    }
+    #super-cutin.p3 .scu-slashes { animation: scuSlash 0.9s ease-out 0.05s forwards; }
+    @keyframes scuSlash { 0% { opacity: 0; transform: translateX(-40%); } 22% { opacity: 0.85; } 100% { opacity: 0; transform: translateX(40%); } }
+
+    .scu-text-wrap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; padding: 0 12px; }
     .scu-kicker {
       display: block; font-size: clamp(11px, 3.4vw, 15px); font-weight: 900; letter-spacing: 0.4em;
-      color: #1B1035; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-      opacity: 0;
+      color: #1B1035; text-shadow: 0 1px 0 rgba(255,255,255,0.85); opacity: 0;
     }
-    #super-cutin.show .scu-kicker { animation: scuKick 2.2s ease-out 0.18s forwards; }
-    @keyframes scuKick { 0% { opacity: 0; transform: translateY(14px); } 18% { opacity: 1; transform: translateY(0); } 84% { opacity: 1; } 100% { opacity: 0; } }
+    #super-cutin.p4 .scu-kicker { animation: scuKick 1.5s ease-out 0.05s forwards; }
+    @keyframes scuKick { 0% { opacity: 0; transform: translateY(14px); } 18% { opacity: 1; transform: translateY(0); } 86% { opacity: 1; } 100% { opacity: 0; } }
     .scu-title {
-      display: block; font-weight: 900; line-height: 1.05;
-      font-size: clamp(30px, 10vw, 62px);
-      font-style: italic; letter-spacing: -0.02em;
-      color: #FFFFFF;
-      text-shadow: 0 3px 0 #B45309, 0 0 22px rgba(255, 236, 150, 0.95), 0 6px 26px rgba(0, 0, 0, 0.55);
+      display: block; font-weight: 900; line-height: 1.05; font-size: clamp(30px, 10vw, 62px);
+      font-style: italic; letter-spacing: -0.02em; color: #FFFFFF;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.35), 0 0 26px var(--scu-main), 0 8px 30px rgba(0,0,0,0.6);
       transform: scale(0.4) rotate(-4deg); opacity: 0;
     }
-    #super-cutin.show .scu-title { animation: scuTitle 2.3s cubic-bezier(0.2, 1.5, 0.35, 1) 0.22s forwards; }
+    #super-cutin.p4 .scu-title { animation: scuTitle 1.55s cubic-bezier(0.2, 1.5, 0.35, 1) 0.06s forwards; }
     @keyframes scuTitle {
       0% { opacity: 0; transform: scale(0.3) rotate(-7deg); }
-      16% { opacity: 1; transform: scale(1.16) rotate(1.5deg); }
-      26% { transform: scale(0.98) rotate(-0.5deg); }
-      84% { opacity: 1; transform: scale(1) rotate(0); }
-      100% { opacity: 0; transform: scale(1.08) rotate(0); }
+      18% { opacity: 1; transform: scale(1.18) rotate(1.5deg); }
+      28% { transform: scale(0.98) rotate(-0.5deg); }
+      86% { opacity: 1; transform: scale(1) rotate(0); }
+      100% { opacity: 0; transform: scale(1.1) rotate(0); }
     }
-    .scu-sub {
-      display: block; margin-top: 6px; font-size: clamp(12px, 3.6vw, 17px); font-weight: 900; color: #FFF8DE;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); opacity: 0;
-    }
-    #super-cutin.show .scu-sub { animation: scuKick 2.2s ease-out 0.42s forwards; }
+    .scu-sub { display: block; margin-top: 6px; font-size: clamp(12px, 3.6vw, 17px); font-weight: 900; color: #FFF8DE; text-shadow: 0 2px 8px rgba(0,0,0,0.75); opacity: 0; }
+    #super-cutin.p4 .scu-sub { animation: scuKick 1.5s ease-out 0.22s forwards; }
+
+    /* 단계별 무대 광휘 — 성장할수록 캐릭터가 더 강렬하게 빛난다 */
+    .stage[data-tier="2"] .char-slot.v11-idle { filter: drop-shadow(0 0 10px rgba(120, 190, 255, 0.35)); }
+    .stage[data-tier="3"] .char-slot.v11-idle { filter: drop-shadow(0 0 16px rgba(255, 210, 90, 0.55)) drop-shadow(0 0 34px rgba(255, 150, 40, 0.25)); }
+    .stage[data-tier="3"] .aura-champion { filter: saturate(1.25) brightness(1.08); }
+
+    /* 캐릭터 리액션 모션 (밥·미션) */
+    .v11-jump { animation: v11Jump 0.62s cubic-bezier(0.2, 1.5, 0.4, 1); }
+    @keyframes v11Jump { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-16%) scale(1.05, 0.96); } 60% { transform: translateY(2%) scale(0.97, 1.04); } }
+    .v11-spin { animation: v11Spin 0.72s cubic-bezier(0.3, 1.2, 0.4, 1); }
+    @keyframes v11Spin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } 100% { transform: rotate(360deg) scale(1); } }
+    .v11-glow { animation: v11Glow 0.85s ease-out; }
+    @keyframes v11Glow { 0% { filter: brightness(1); } 35% { filter: brightness(1.55) saturate(1.3) drop-shadow(0 0 22px rgba(255,225,120,0.9)); } 100% { filter: brightness(1); } }
+    .v11-wiggle { animation: v11Wiggle 0.7s ease-in-out; }
+    @keyframes v11Wiggle { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-4deg); } }
 
     /* 6) 떠오르는 팝업 (+EXP · COMBO) */
     #fx-popups { position: fixed; inset: 0; pointer-events: none; z-index: 4550; overflow: hidden; }
@@ -3090,12 +3151,17 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
   <div id="event-hero" aria-hidden="true"></div>
 
   <!-- ✨ v11.0 초필살 진화 컷인 -->
-  <div id="super-cutin" aria-hidden="true">
+  <div id="super-cutin" aria-hidden="true" data-pattern="gold">
+    <div class="scu-dark"></div>
+    <div class="scu-focus"></div>
+    <div class="scu-silhouette"></div>
     <div class="scu-rays"></div>
-    <div class="scu-band"></div>
-    <div class="scu-band b2"></div>
+    <div class="scu-waves"><i></i><i></i><i></i><i></i></div>
+    <div class="scu-burst"></div>
     <div class="scu-slashes"></div>
     <div class="scu-flash"></div>
+    <div class="scu-band"></div>
+    <div class="scu-band b2"></div>
     <div class="scu-text-wrap">
       <span class="scu-kicker" id="scu-kicker">EVOLUTION!</span>
       <span class="scu-title" id="scu-title">진화!</span>
@@ -3110,7 +3176,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     <!-- 상단 글로벌 바 -->
     <div class="header-bar">
       <div class="top-action-row">
-        <div class="app-title-badge">🐾 우리 집 루틴 다마고치 <span class="app-version-chip" id="app-version-chip">v11.0</span></div>
+        <div class="app-title-badge">🐾 우리 집 루틴 다마고치 <span class="app-version-chip" id="app-version-chip">v11.1</span></div>
         <button class="top-btn" id="mute-btn" onclick="v11ToggleMute()" aria-label="소리 끄기" title="소리 끄기" style="width:30px;height:30px;padding:0;margin-left:auto;margin-right:6px;border-radius:50%;justify-content:center;">🔊</button>
         <div class="top-sync-btns">
           <span class="sync-indicator-badge syncing" id="sync-status-badge" onclick="manualSyncNow()" title="터치하면 지금 바로 시트와 동기화합니다">🔄 첫 동기화 확인 중...</span>
@@ -3479,7 +3545,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       <!-- 4-1. 앱 버전 & 캐시 새로고침 -->
       <div style="background: #F7FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v10.0</span>
+          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.1</span>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button class="top-btn" onclick="forceUpdateApp()" style="background: #3182CE; color: white;">🔄 최신 버전 새로고침</button>
             <button class="top-btn" onclick="openEmergencyRestoreModal()" style="background: #C05621; color: white;">🛡️ 응급 성장 복구</button>
@@ -3748,7 +3814,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       </div>
 
       <div style="margin-top: 10px; padding: 9px 11px; border-radius: 14px; background: #F5F3FF; border: 1px solid #DDD6FE; font-size: 11px; font-weight: 800; color: #5B21B6; line-height: 1.5; text-align: left;">
-        🎲 <strong>v11.0 놀이 엔진</strong> · 랜덤 이벤트 <strong id="v11-ev-count">145</strong>종 · 그래픽 이펙트 40종 · 자체 합성 사운드 30종<br>
+        🎲 <strong>v11.1 놀이 엔진</strong> · 밥주기 <strong>64종</strong> · 미션·콤보·각성 <strong>68종</strong> · 이벤트 총 <strong id="v11-ev-count">145</strong>종 · 그래픽 이펙트 40종<br>
         <span style="color: #6D28D9; font-weight: 700;">미션·밥주기·탐험·쓰다듬기마다 새로운 이벤트가 터져요!</span>
       </div>
       <button class="btn-confirm" onclick="closeStatsModal()" style="background: #4A5568; margin-top: 10px;">닫기</button>
@@ -3961,9 +4027,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6AD55',
         dialogueType: 'excavator',
         species: [
-          { name: '꼬마 포크레인', img: 'assets/partners/excavator_1.webp?v=100', art: true },
-          { name: '드릴 파워 굴착기', img: 'assets/partners/excavator_2.webp?v=100', art: true },
-          { name: '포크레인 킹 로봇', img: 'assets/partners/excavator_3.webp?v=100', art: true }
+          { name: '꼬마 포크레인', img: 'assets/partners/excavator_1.svg?v=111', art: true },
+          { name: '드릴 파워 굴착기', img: 'assets/partners/excavator_2.svg?v=111', art: true },
+          { name: '포크레인 킹 로봇', img: 'assets/partners/excavator_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4009,9 +4075,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FEB2B2',
         dialogueType: 'dump',
         species: [
-          { name: '꼬마 덤프', img: 'assets/partners/dumptruck_1.webp?v=100', art: true },
-          { name: '슈퍼 메가 덤프', img: 'assets/partners/dumptruck_2.webp?v=100', art: true },
-          { name: '덤프 타이탄 로봇', img: 'assets/partners/dumptruck_3.webp?v=100', art: true }
+          { name: '꼬마 덤프', img: 'assets/partners/dumptruck_1.svg?v=111', art: true },
+          { name: '슈퍼 메가 덤프', img: 'assets/partners/dumptruck_2.svg?v=111', art: true },
+          { name: '덤프 타이탄 로봇', img: 'assets/partners/dumptruck_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4069,9 +4135,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FC8181',
         dialogueType: 'firetruck',
         species: [
-          { name: '꼬마 소방차', img: 'assets/partners/firetruck_1.webp?v=100', art: true },
-          { name: '메가 사다리 소방차', img: 'assets/partners/firetruck_2.webp?v=100', art: true },
-          { name: '하이퍼 레스큐 소방로봇', img: 'assets/partners/firetruck_3.webp?v=100', art: true }
+          { name: '꼬마 소방차', img: 'assets/partners/firetruck_1.svg?v=111', art: true },
+          { name: '메가 사다리 소방차', img: 'assets/partners/firetruck_2.svg?v=111', art: true },
+          { name: '하이퍼 레스큐 소방로봇', img: 'assets/partners/firetruck_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4081,9 +4147,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#90CDF4',
         dialogueType: 'police',
         species: [
-          { name: '꼬마 순찰차', img: 'assets/partners/police_1.webp?v=100', art: true },
-          { name: '고속 추격 패트롤카', img: 'assets/partners/police_2.webp?v=100', art: true },
-          { name: '저스티스 경찰로봇', img: 'assets/partners/police_3.webp?v=100', art: true }
+          { name: '꼬마 순찰차', img: 'assets/partners/police_1.svg?v=111', art: true },
+          { name: '고속 추격 패트롤카', img: 'assets/partners/police_2.svg?v=111', art: true },
+          { name: '저스티스 경찰로봇', img: 'assets/partners/police_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4107,9 +4173,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#68D391',
         dialogueType: 'beast',
         species: [
-          { name: '꼬마 티라노', img: 'assets/partners/tyranno_1.webp?v=100', art: true },
-          { name: '가시뿔 파이터 티라노', img: 'assets/partners/tyranno_2.webp?v=100', art: true },
-          { name: '절대군주 티라노 킹', img: 'assets/partners/tyranno_3.webp?v=100', art: true }
+          { name: '꼬마 티라노', img: 'assets/partners/tyranno_1.svg?v=111', art: true },
+          { name: '가시뿔 파이터 티라노', img: 'assets/partners/tyranno_2.svg?v=111', art: true },
+          { name: '절대군주 티라노 킹', img: 'assets/partners/tyranno_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4915,7 +4981,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
-    const APP_VERSION = 'v11.0';
+    const APP_VERSION = 'v11.1';
     const APP_BUILD = '2026-12-05 16:40';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
@@ -7255,7 +7321,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
           if (currentSpecies.art) {
             // 고품질 일러스트: 단계가 오를수록 몸집도 커집니다 (1단계 → 2단계 → 3단계)
-            const artPct = Math.round([72, 86, 100][tierIdx] * (1 + expRatio * 0.04));
+            const artPct = Math.round([72, 88, 104][tierIdx] * (1 + expRatio * 0.04));
             dispEl.innerHTML = `
               <img src="${currentSpecies.img}" alt="${currentSpecies.name}" class="pokemon-img art-img ${sleepClass}" style="--art:${artPct}%;" decoding="async">
             `;
@@ -7526,11 +7592,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       const newTierIdx = Math.max(0, Math.min(2, toNum(newStage.speciesIdx, 0)));
       const prevTierIdx = Math.max(0, Math.min(2, toNum(getStageSpec(Math.max(0, newLevel - 1), p).speciesIdx, 0)));
       const tierUp = newTierIdx > prevTierIdx;
-      playEvolutionBurst(
-        newTierIdx + 1,
-        currentSpecies.name,
-        tierUp ? (newTierIdx === 2 ? '최종 진화!' : '진화!') : 'LEVEL UP!'
-      );
+      // v11.1 — 멀티스텝 각성 컷인이 배너 역할을 대신합니다 (중복 배너 제거)
 
       if (currentSpecies.art) {
         imgContainer.innerHTML = `<img src="${currentSpecies.img}" class="evo-img art-img" alt="${currentSpecies.name}">`;
@@ -7543,7 +7605,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       v11LevelFx(pIdx, newLevel, currentSpecies);
       setTimeout(function () {
         document.getElementById('evo-modal').classList.add('active');
-      }, 1500);
+      }, 3900);
     }
 
     function closeEvoModal() {
@@ -7684,9 +7746,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
         let imgHtml = '';
         if (item.isCustomSvg) {
-          imgHtml = renderCustomSvg(item.isCustomSvg, 0.65);
+          imgHtml = `<div style="width:84px;height:84px;display:flex;align-items:center;justify-content:center;">${renderCustomSvg(item.isCustomSvg, 0.72)}</div>`;
         } else if (item.img) {
-          imgHtml = `<img src="${item.img}" style="max-width: 50px; max-height: 50px;">`;
+          imgHtml = `<img src="${item.img}" style="max-width: 84px; max-height: 84px; width: 84px; height: 84px; object-fit: contain;">`;
         } else {
           imgHtml = `<div style="font-size: 30px;">🌟</div>`;
         }
@@ -10495,168 +10557,166 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     /* ------------------------------------------------------------------
        3) 이벤트 풀 (145종) — 탐험·미션·터치·밥·콤보·진화
        ------------------------------------------------------------------ */
-    function EV(id, cat, name, emoji, text, fx, snd, bonus, rarity) {
-      return { id: id, cat: cat, name: name, emoji: emoji, text: text, fx: fx, snd: snd, bonus: bonus || {}, rarity: rarity || 'normal' };
+    function EV(id, cat, name, emoji, text, fx, snd, bonus, rarity, pattern) {
+      return { id: id, cat: cat, name: name, emoji: emoji, text: text, fx: fx, snd: snd, bonus: bonus || {},
+        rarity: rarity || 'normal', pattern: pattern || '' };
     }
 
     const EVENTS = [
-      /* ── 탐험 & 서프라이즈 (70종) ── */
-      EV('ex01', 'explore', '황금 사과 발견!', '🍏', '반짝반짝! 나무 위에서 황금 사과를 땄어요.', ['spark', 'coins'], 'coin', { berry: 1 }, 'rare'),
-      EV('ex02', 'explore', '별똥별 소원', '⭐', '별똥별을 보고 소원을 빌었어요.', ['starfall', 'stardust'], 'magic', { happy: 2 }),
-      EV('ex03', 'explore', '무지개 다리', '🌈', '무지개 다리를 건너 반대편 언덕에 도착!', ['rainbow', 'spark'], 'rainbow', { happy: 1 }),
-      EV('ex04', 'explore', '공룡 화석 발굴', '🦴', '땅속에서 거대한 공룡 화석을 캐냈어요!', ['rocks', 'impactStar'], 'drum', { exp: 5 }, 'rare'),
-      EV('ex05', 'explore', '보물 상자 발견', '🎁', '덩그러니 놓인 보물 상자를 열었어요!', ['confetti', 'coins'], 'treasure', { berry: 1 }, 'rare'),
-      EV('ex06', 'explore', '구름 미끄럼틀', '☁️', '푹신한 구름 미끄럼틀을 신나게 탔어요.', ['bubbles', 'streaks'], 'whoosh', { happy: 1 }),
-      EV('ex07', 'explore', '요정의 축복', '🧚', '숲속 요정이 머리 위에서 반짝였어요.', ['spark', 'runes'], 'magic', { happy: 2 }),
-      EV('ex08', 'explore', '밤하늘 불꽃놀이', '🎆', '하늘 가득 불꽃이 활짝 피었어요!', ['fireworks', 'confetti'], 'epic', { exp: 3 }, 'rare'),
-      EV('ex09', 'explore', '오로라 관측', '🌌', '초록빛 오로라가 밤하늘을 흐릅니다.', ['galaxy', 'rainbow'], 'star', { happy: 2 }, 'rare'),
-      EV('ex10', 'explore', '번개 충전', '⚡', '번개 에너지로 온몸이 짜릿짜릿!', ['bolt', 'shockring'], 'thunder', { exp: 4 }),
-      EV('ex11', 'explore', '비밀 동굴', '🗝️', '반짝이는 열쇠로 비밀 동굴 문을 열었어요.', ['rocks', 'flash'], 'magic', { exp: 5 }),
-      EV('ex12', 'explore', '무지개 물고기', '🐟', '물속에서 무지개 물고기가 손을 흔들어요.', ['splash', 'rainbow'], 'water', { happy: 1 }),
-      EV('ex13', 'explore', '꿀벌의 선물', '🍯', '꿀벌 친구가 달콤한 꿀을 선물했어요.', ['hearts', 'stardust'], 'sparkle', { berry: 1 }),
-      EV('ex14', 'explore', '거북이 할아버지', '🐢', '느긋한 거북이 할아버지와 인사했어요.', ['bubbles', 'pulse'], 'water', { exp: 3 }),
-      EV('ex15', 'explore', '마법 지팡이', '🪄', '반짝이는 마법 지팡이를 주웠어요!', ['runes', 'spark'], 'magic', { exp: 4 }),
-      EV('ex16', 'explore', '꽃잎 폭풍', '🌸', '꽃잎이 바람을 타고 팔랑팔랑!', ['petals', 'rainbow'], 'cute', { happy: 1 }),
-      EV('ex17', 'explore', '눈사람 친구', '⛄', '눈사람 친구가 손을 흔들어 인사해요.', ['snow', 'stardust'], 'cute', { happy: 2 }),
-      EV('ex18', 'explore', '용암 동굴', '🌋', '뜨거운 용암 동굴을 무사히 통과!', ['flames', 'rocks'], 'fire', { exp: 5 }),
-      EV('ex19', 'explore', '얼음 성 발견', '💠', '반짝이는 얼음 성을 발견했어요.', ['prism', 'stardust'], 'sparkle', { exp: 4 }),
-      EV('ex20', 'explore', '노을 언덕', '🌇', '주황빛 노을이 온 세상을 물들여요.', ['sunflare', 'pulse'], 'bell', { happy: 2 }),
-      EV('ex21', 'explore', '사막 오아시스', '🏝️', '사막 한가운데 맑은 오아시스를 찾았어요.', ['bubbles', 'sunflare'], 'water', { exp: 3 }),
-      EV('ex22', 'explore', '바람의 언덕', '🍃', '시원한 바람이 등을 밀어 줬어요.', ['leaves', 'streaks'], 'wind', { happy: 1 }),
-      EV('ex23', 'explore', '미로 정원', '🌀', '살랑살랑 미로 정원을 빠져나왔어요.', ['whirl', 'spark'], 'magic', { exp: 4 }),
-      EV('ex24', 'explore', '하늘을 나는 고래', '🐋', '구름 사이로 하늘 고래가 유유히!', ['bubbles', 'galaxy'], 'water', { exp: 6 }, 'rare'),
-      EV('ex25', 'explore', '반딧불 축제', '✨', '반딧불이들이 반짝반짝 춤을 춰요.', ['stardust', 'spark'], 'sparkle', { happy: 2 }),
-      EV('ex26', 'explore', '피자 파티', '🍕', '따끈한 피자 한 조각을 얻었어요!', ['emojiRain', 'hearts'], 'cute', { berry: 1 }),
-      EV('ex27', 'explore', '도넛 구름', '🍩', '도넛 모양 구름을 발견했어요.', ['emojiRain', 'spark'], 'cute', { happy: 1 }),
-      EV('ex28', 'explore', '아이스크림 눈보라', '🍦', '달콤한 아이스크림 눈이 내려요.', ['snow', 'emojiRain'], 'cute', { happy: 2 }),
-      EV('ex29', 'explore', '슈퍼 골인', '🏀', '농구 골대에 깔끔하게 골인!', ['streaks', 'impactStar'], 'whoosh', { exp: 2 }),
-      EV('ex30', 'explore', '로봇 공장', '🤖', '톱니가 돌아가는 로봇 공장을 구경했어요.', ['gears', 'bolt'], 'drum', { exp: 5 }),
-      EV('ex31', 'explore', '기차 여행', '🚂', '칙칙 기차를 타고 멀리멀리!', ['streaks', 'leaves'], 'whoosh', { exp: 3 }),
-      EV('ex32', 'explore', '우주 정거장', '🚀', '우주 정거장에 무사히 도킹 성공!', ['streaks', 'starfall'], 'whoosh', { exp: 5 }),
-      EV('ex33', 'explore', '달 표면 산책', '🌙', '달 위를 폴짝폴짝 걸어봤어요.', ['starfall', 'pulse'], 'star', { exp: 4 }),
-      EV('ex34', 'explore', '토성의 고리', '🪐', '토성의 고리가 눈앞에서 반짝여요.', ['ringDots', 'galaxy'], 'star', { exp: 5 }, 'rare'),
-      EV('ex35', 'explore', '별자리 발견', '🌠', '새로운 별자리를 발견해서 이름을 붙였어요.', ['starfall', 'runes'], 'magic', { exp: 5 }),
-      EV('ex36', 'explore', '마법 거울', '🪞', '거울 속에서 멋진 미래의 내가 웃고 있어요.', ['prism', 'flash'], 'magic', { happy: 2 }),
-      EV('ex37', 'explore', '요술 항아리', '🏺', '항아리에서 반짝이는 구슬이 쏟아져요.', ['runes', 'flash'], 'magic', { berry: 1 }),
-      EV('ex38', 'explore', '황금 물고기', '🐠', '황금 물고기가 동전을 물고 나타났어요.', ['splash', 'coins'], 'coin', { exp: 4 }),
-      EV('ex39', 'explore', '인어의 노래', '🧜‍♀️', '인어의 고운 노래가 물결을 타고 와요.', ['pulse', 'hearts'], 'water', { happy: 2 }),
-      EV('ex40', 'explore', '해적 보물지도', '🗺️', '보물지도의 X 표시를 찾았어요!', ['runes', 'coins'], 'treasure', { exp: 5 }),
-      EV('ex41', 'explore', '앵무새 친구', '🦜', '앵무새가 따라 하며 인사해요. 안녕!', ['leaves', 'hearts'], 'cute', { happy: 1 }),
-      EV('ex42', 'explore', '코끼리 분수', '🐘', '코끼리가 코로 시원한 물을 뿜어요!', ['splash', 'pulse'], 'water', { exp: 3 }),
-      EV('ex43', 'explore', '원숭이 바나나', '🍌', '원숭이가 바나나를 콩 던져 줬어요.', ['emojiRain', 'leaves'], 'cute', { berry: 1 }),
-      EV('ex44', 'explore', '판다 대나무숲', '🐼', '판다가 대나무를 냠냠 먹고 있어요.', ['leaves', 'hearts'], 'cute', { happy: 2 }),
-      EV('ex45', 'explore', '사자 왕관', '🦁', '용감한 사자왕이 왕관을 빛냈어요.', ['sunflare', 'impactStar'], 'epic', { exp: 5 }, 'rare'),
-      EV('ex46', 'explore', '공룡 알 발견', '🥚', '따끈따끈한 공룡 알을 발견했어요!', ['spark', 'impactStar'], 'drum', { exp: 6 }, 'rare'),
-      EV('ex47', 'explore', '티라노 발자국', '🦖', '쿵쿵! 거대한 발자국이 이어져요.', ['quake', 'rocks'], 'drum', { exp: 4 }),
-      EV('ex48', 'explore', '포크레인 경주', '🚜', '포크레인끼리 신나게 경주했어요.', ['streaks', 'rocks'], 'whoosh', { exp: 3 }),
-      EV('ex49', 'explore', '소방차 출동', '🚒', '삐뽀삐뽀! 소방차가 씽씽 달려요.', ['bolt', 'streaks'], 'fire', { exp: 4 }),
-      EV('ex50', 'explore', '경찰차 추격', '🚓', '번쩍번쩍 경찰차가 앞서 달려요.', ['bolt', 'streaks'], 'thunder', { exp: 4 }),
-      EV('ex51', 'explore', '덤프트럭 산더미', '🚚', '덤프트럭이 돌을 와르르 쏟아냈어요.', ['rocks', 'quake'], 'drum', { exp: 4 }),
-      EV('ex52', 'explore', '크레인 붕붕', '🏗️', '크레인이 무거운 짐을 번쩍 들어요.', ['gears', 'streaks'], 'whoosh', { exp: 3 }),
-      EV('ex53', 'explore', '로드롤러 길닦기', '🛞', '쿵쿵쿵! 길을 평평하게 다졌어요.', ['quake', 'rocks'], 'drum', { exp: 3 }),
-      EV('ex54', 'explore', '지게차 번쩍', '📦', '지게차가 상자를 하늘 높이 들었어요!', ['impactStar', 'spark'], 'power', { exp: 3 }),
-      EV('ex55', 'explore', '레미콘 회오리', '🌀', '빙글빙글 레미콘 드럼이 돌아가요.', ['whirl', 'rocks'], 'magic', { exp: 4 }),
-      EV('ex56', 'explore', '불도저 대소동', '🚧', '불도저가 흙을 밀어 길을 냈어요.', ['quake', 'rocks'], 'drum', { exp: 4 }),
-      EV('ex57', 'explore', '트랙터 밭갈이', '🌾', '트랙터가 밭을 반듯하게 갈았어요.', ['leaves', 'rocks'], 'wind', { exp: 3 }),
-      EV('ex58', 'explore', '구급차 사이렌', '🚑', '삐뽀삐뽀! 친구를 도우러 출동!', ['pulse', 'hearts'], 'heart', { exp: 4 }),
-      EV('ex59', 'explore', '헬리콥터 구조', '🚁', '프로펠러를 돌리며 구조 성공!', ['streaks', 'hearts'], 'whoosh', { exp: 5 }),
-      EV('ex60', 'explore', '잠수함 탐험', '🚢', '깊은 바닷속 잠수함을 타고 출발!', ['bubbles', 'pulse'], 'water', { exp: 4 }),
-      EV('ex61', 'explore', '비행기 구름', '🛩️', '구름을 가르며 비행기가 날아요.', ['bubbles', 'streaks'], 'whoosh', { exp: 3 }),
-      EV('ex62', 'explore', '열기구 여행', '🎈', '열기구를 타고 하늘로 둥실둥실.', ['bubbles', 'hearts'], 'cute', { happy: 1 }),
-      EV('ex63', 'explore', '회전목마', '🎠', '반짝이는 회전목마가 빙글빙글!', ['runes', 'stardust'], 'bell', { happy: 2 }),
-      EV('ex64', 'explore', '관람차 정상', '🎡', '관람차 꼭대기에서 세상이 한눈에!', ['sunflare', 'starfall'], 'bell', { happy: 2 }),
-      EV('ex65', 'explore', '씨앗 심기', '🌱', '작은 씨앗을 심고 물을 주었어요.', ['leaves', 'spark'], 'magic', { exp: 3 }),
-      EV('ex66', 'explore', '색깔 폭죽', '🎇', '알록달록 폭죽이 하늘을 수놓아요.', ['fireworks', 'confetti'], 'epic', { exp: 4 }, 'rare'),
-      EV('ex67', 'explore', '황금 열쇠', '🗝️', '반짝이는 황금 열쇠를 주웠어요.', ['coins', 'spark'], 'coin', { berry: 1 }),
-      EV('ex68', 'explore', '마법 양탄자', '🧞', '마법 양탄자를 타고 하늘을 날았어요!', ['runes', 'streaks'], 'magic', { exp: 5 }),
-      EV('ex69', 'explore', '우주 고양이', '🐱', '별을 밟고 걷는 우주 고양이를 만났어요.', ['starfall', 'hearts'], 'cute', { happy: 2 }),
-      EV('ex70', 'explore', '거인 구름', '⛅', '거인 모양 구름이 손을 흔들어요.', ['bubbles', 'sunflare'], 'bell', { exp: 3 }),
-
-      /* ── 미션 완료 필살 연출 (24종) ── */
-      EV('m01', 'mission', '참격 일격!', '⚔️', '번쩍! 미션을 시원하게 베어냈어요.', ['slash', 'spark'], 'mission', { exp: 2 }),
-      EV('m02', 'mission', '번개 강타!', '⚡', '쾅! 번개처럼 미션을 격파!', ['bolt', 'shockring'], 'thunder', { exp: 3 }),
-      EV('m03', 'mission', '별빛 폭발!', '💫', '별빛이 사방으로 터졌어요!', ['impactStar', 'spark'], 'missionHi', { exp: 3 }),
-      EV('m04', 'mission', '불꽃 펀치!', '🔥', '불꽃 주먹으로 미션 클리어!', ['flames', 'impactStar'], 'fire', { exp: 3 }),
-      EV('m05', 'mission', '무지개 파동!', '🌈', '일곱 빛깔 파동이 퍼져 나가요.', ['rainbow', 'spark'], 'rainbow', { exp: 3 }),
-      EV('m06', 'mission', '회오리 킥!', '🌀', '빙글빙글 돌려차기로 성공!', ['whirl', 'streaks'], 'wind', { exp: 3 }),
-      EV('m07', 'mission', '하트 빔!', '💗', '사랑의 빔이 팡팡!', ['hearts', 'beam'], 'heart', { exp: 2 }),
-      EV('m08', 'mission', '사과 샤워!', '🍎', '맛있는 사과가 와르르 쏟아져요.', ['apples', 'hearts'], 'cute', { berry: 1 }),
-      EV('m09', 'mission', '돌풍 베기!', '🍃', '바람을 가르는 시원한 일격!', ['leaves', 'slash'], 'wind', { exp: 3 }),
-      EV('m10', 'mission', '물대포!', '💧', '시원한 물줄기가 팡!', ['splash', 'beam'], 'water', { exp: 3 }),
-      EV('m11', 'mission', '얼음 창!', '❄️', '차가운 얼음 창이 반짝!', ['prism', 'bolt'], 'sparkle', { exp: 3 }),
-      EV('m12', 'mission', '황금 참격!', '✨', '황금빛 궤적으로 미션 완료!', ['slash', 'coins'], 'coin', { exp: 4, berry: 1 }),
-      EV('m13', 'mission', '유성 펀치!', '☄️', '하늘에서 유성이 떨어졌어요!', ['meteor', 'flames'], 'fire', { exp: 4 }),
-      EV('m14', 'mission', '대지 가르기!', '🌍', '쿠르릉! 땅이 갈라지는 파워!', ['quake', 'rocks'], 'drum', { exp: 4 }),
-      EV('m15', 'mission', '천둥 강타!', '⛈️', '천둥이 우르르, 미션 성공!', ['lightningRing', 'bolt'], 'thunder', { exp: 4 }),
-      EV('m16', 'mission', '광선 포!', '🎯', '빛의 화살이 정확히 명중!', ['beam', 'streaks'], 'power', { exp: 3 }),
-      EV('m17', 'mission', '클로 연격!', '🐾', '발톱 연속 공격 성공!', ['claw', 'slash'], 'cute', { exp: 3 }),
-      EV('m18', 'mission', '별똥별 러시!', '🌠', '별똥별이 줄지어 쏟아져요.', ['starfall', 'streaks'], 'star', { exp: 4 }),
-      EV('m19', 'mission', '코인 잭팟!', '🪙', '동전이 와르르! 잭팟이에요.', ['coins', 'confetti'], 'coin', { berry: 1 }),
-      EV('m20', 'mission', '기어 스핀!', '⚙️', '톱니가 빠르게 돌아갑니다!', ['gears', 'spark'], 'power', { exp: 3 }),
-      EV('m21', 'mission', '마법진 발동!', '❇️', '발밑에 마법진이 피어났어요.', ['runes', 'stardust'], 'magic', { exp: 4 }),
-      EV('m22', 'mission', '초신성!', '💥', '작은 별이 활짝 터졌어요!', ['sunflare', 'shockring'], 'epic', { exp: 5 }, 'rare'),
-      EV('m23', 'mission', '폭죽 세례!', '🎆', '미션 성공을 축하하는 폭죽!', ['fireworks', 'confetti'], 'epic', { exp: 4 }, 'rare'),
-      EV('m24', 'mission', '용의 포효!', '🐉', '크아앙! 용의 기운이 솟구쳐요.', ['pillar', 'flames'], 'boss', { exp: 5 }, 'rare'),
-
-      /* ── 쓰다듬기 · 터치 리액션 (19종) ── */
-      EV('p01', 'pet', '머리 쓰다듬기', '🤚', '머리를 쓰다듬으니 눈이 스르르 감겨요.', ['hearts', 'spark'], 'pet', { happy: 1 }),
-      EV('p02', 'pet', '볼 간지럼', '🤭', '볼을 간질이니 깔깔 웃어요.', ['hearts', 'spark'], 'cute', { happy: 1 }),
-      EV('p03', 'pet', '깔깔 웃음', '😆', '하하하! 웃음이 멈추지 않아요.', ['hearts', 'pulse'], 'cute', { happy: 2 }),
-      EV('p04', 'pet', '빙글 한 바퀴', '🤸', '신나서 빙글 한 바퀴 돌았어요.', ['whirl', 'spark'], 'cute', { happy: 1 }),
-      EV('p05', 'pet', '애교 부리기', '🥺', '눈을 반짝이며 애교를 부려요.', ['hearts', 'pulse'], 'heart', { happy: 2 }),
-      EV('p06', 'pet', '꼬리 흔들기', '🐕', '꼬리를 살랑살랑 흔들어요.', ['spark', 'hearts'], 'pet', { happy: 1 }),
-      EV('p07', 'pet', '하이파이브', '🙌', '짝! 손바닥을 마주쳤어요.', ['impactStar', 'spark'], 'cute', { happy: 1 }),
-      EV('p08', 'pet', '뽀뽀', '💋', '쪽! 이마에 뽀뽀했어요.', ['hearts', 'spark'], 'heart', { happy: 2 }),
-      EV('p09', 'pet', '눈 깜빡', '✨', '반짝반짝 눈을 깜빡여요.', ['stardust', 'spark'], 'sparkle', { happy: 1 }),
-      EV('p10', 'pet', '배꼽 잡고 웃기', '🤣', '너무 웃겨서 배꼽을 잡았어요.', ['hearts', 'confetti'], 'cute', { happy: 2 }),
-      EV('p11', 'pet', '간지럼 태풍', '🌀', '간지럼 태풍이 몰아쳐요!', ['whirl', 'hearts'], 'wind', { happy: 2 }),
-      EV('p12', 'pet', '노래 한 곡', '🎵', '라라라~ 예쁜 노래를 불러요.', ['ringDots', 'stardust'], 'bell', { happy: 2 }),
-      EV('p13', 'pet', '춤추기', '💃', '음악에 맞춰 신나게 춤을 춰요.', ['runes', 'spark'], 'bell', { happy: 2 }),
-      EV('p14', 'pet', '곤충 관찰', '🐛', '작은 애벌레를 신기하게 바라봐요.', ['leaves', 'stardust'], 'cute', { happy: 1 }),
-      EV('p15', 'pet', '그림자 놀이', '🌗', '손으로 토끼 그림자를 만들었어요.', ['flash', 'spark'], 'magic', { happy: 1 }),
-      EV('p16', 'pet', '딸꾹질', '🤧', '딸꾹! 깜짝 놀랐어요.', ['pulse', 'bubbles'], 'cute', { happy: 1 }),
-      EV('p17', 'pet', '하품', '🥱', '하아암~ 졸린가 봐요.', ['bubbles', 'stardust'], 'cute', { happy: 1 }),
-      EV('p18', 'pet', '감동의 눈물', '🥲', '너무 기뻐서 눈물이 글썽글썽.', ['hearts', 'spark'], 'heart', { happy: 2 }),
-      EV('p19', 'pet', '꼬옥 포옹', '🤗', '따뜻하게 꼬옥 안아 줬어요.', ['hearts', 'pulse'], 'heart', { happy: 2 }),
-
-      /* ── 밥주기 리액션 (12종) ── */
-      EV('f01', 'feed', '냠냠 맛있다!', '😋', '냠냠! 맛있게 냠냠 먹었어요.', ['apples', 'spark'], 'feed', { happy: 1 }),
-      EV('f02', 'feed', '사과 폭발', '🍎', '사과가 팡! 하고 터질 만큼 맛있어요.', ['apples', 'impactStar'], 'feed'),
-      EV('f03', 'feed', '배부른 트림', '😮‍💨', '꺼억~ 배부르다!', ['bubbles', 'pulse'], 'cute'),
-      EV('f04', 'feed', '힘 불끈!', '💪', '밥을 먹고 힘이 불끈불끈!', ['flames', 'spark'], 'power'),
-      EV('f05', 'feed', '꿀맛 디저트', '🍰', '달콤한 디저트까지 냠냠!', ['emojiRain', 'hearts'], 'cute'),
-      EV('f06', 'feed', '츄르 타임', '🍭', '사르르 녹는 맛이에요.', ['stardust', 'ringDots'], 'cute'),
-      EV('f07', 'feed', '오물오물', '🍚', '오물오물 꼭꼭 씹어 먹어요.', ['apples', 'hearts'], 'nom'),
-      EV('f08', 'feed', '에너지 충전', '🔋', '배터리 100%! 에너지 충전 완료!', ['bolt', 'pulse'], 'power'),
-      EV('f09', 'feed', '황금 사과', '🍏', '오늘은 특별한 황금 사과!', ['coins', 'spark'], 'coin'),
-      EV('f10', 'feed', '냠냠 만세', '🎉', '맛있어서 만세를 불렀어요!', ['confetti', 'hearts'], 'mission'),
-      EV('f11', 'feed', '냠냠 댄스', '💃', '먹고 나서 신나게 춤을 춰요.', ['runes', 'spark'], 'bell'),
-      EV('f12', 'feed', '최고의 밥', '🥇', '세상에서 제일 맛있는 밥이에요!', ['sunflare', 'impactStar'], 'epic', {}, 'rare'),
-
-      /* ── 연속 콤보 (9종) ── */
-      EV('c01', 'combo', '불꽃 콤보!', '🔥', '미션을 연달아 성공! 불꽃이 터져요!', ['flames', 'impactStar'], 'combo', { exp: 3 }),
-      EV('c02', 'combo', '번개 콤보!', '⚡', '번개처럼 빠른 연속 성공!', ['bolt', 'shockring'], 'combo', { exp: 3 }),
-      EV('c03', 'combo', '하트 콤보!', '💗', '하트가 팡팡 터지는 콤보!', ['hearts', 'rainbow'], 'combo', { exp: 4 }),
-      EV('c04', 'combo', '유성 콤보!', '☄️', '콤보가 유성처럼 쏟아져요!', ['meteor', 'streaks'], 'combo', { exp: 4 }),
-      EV('c05', 'combo', '무지개 콤보!', '🌈', '일곱 빛깔 콤보 달성!', ['rainbow', 'spark'], 'comboBig', { exp: 5 }),
-      EV('c06', 'combo', '폭죽 콤보!', '🎆', '축포가 터지는 대콤보!', ['fireworks', 'confetti'], 'comboBig', { exp: 5 }),
-      EV('c07', 'combo', '초신성 콤보!', '💥', '초신성급 콤보 파워!', ['sunflare', 'shockring'], 'comboBig', { exp: 6 }),
-      EV('c08', 'combo', '은하 콤보!', '🌌', '은하수가 펼쳐지는 콤보!', ['galaxy', 'starfall'], 'comboBig', { exp: 6 }),
-      EV('c09', 'combo', '전설 콤보!', '👑', '전설로 기록될 콤보예요!', ['pillar', 'sunflare'], 'boss', { exp: 8 }, 'rare'),
-
-      /* ── 레벨업 · 진화 · 합체 (11종) ── */
-      EV('l01', 'level', '알이 꿈틀!', '🥚', '어라? 알이 꿈틀꿈틀 움직여요!', ['spark', 'quake'], 'hatch', {}, 'rare'),
-      EV('l02', 'level', '알 부화!', '🐣', '쩍쩍! 알을 깨고 태어났어요!', ['impactStar', 'confetti'], 'hatch', {}, 'rare'),
-      EV('l03', 'level', '레벨 업!', '🌟', '한 단계 더 자라났어요!', ['shockring', 'starburst'], 'levelup', {}),
-      EV('l04', 'level', '진화의 빛!', '🌈', '온몸이 무지개 빛으로 빛나요!', ['pillar', 'rainbow'], 'evolve', {}, 'rare'),
-      EV('l05', 'level', '최종 진화!', '🤖', '전설의 모습으로 각성했습니다!', ['galaxy', 'sunflare'], 'evolve', {}, 'rare'),
-      EV('l06', 'level', '오라 각성!', '☀️', '눈부신 오라가 뿜어져 나와요!', ['sunflare', 'pulse'], 'levelup', {}),
-      EV('l07', 'level', '황금 왕관!', '👑', '황금 왕관을 받았어요!', ['starburst', 'confetti'], 'epic', {}, 'rare'),
-      EV('l08', 'level', '훈장 수여!', '🏅', '멋진 훈장을 가슴에 달았어요.', ['coins', 'confetti'], 'levelup', {}),
-      EV('l09', 'level', '전설 등극!', '🐉', '살아있는 전설이 되었어요!', ['pillar', 'flames'], 'boss', {}, 'rare'),
-      EV('l10', 'level', '형제 슈퍼 합체!', '⚡', '두 힘이 하나로! 슈퍼 합체!', ['galaxy', 'rainbow'], 'fusion', {}, 'rare'),
-      EV('l11', 'level', '합체 필살!', '💥', '형제의 힘이 폭발합니다!', ['sunflare', 'starburst'], 'fusion', {}, 'rare')
+      /* ── 밥주기 리액션 (64종) ── */
+      EV('f01', 'feed', '황금 사과 폭식', '🍏', '황금 사과를 통째로 와작! 몸에서 금빛이 와르르!', ['coins','spark'], 'coin', {exp:6,happy:2}, 'rare'),
+      EV('f02', 'feed', '불꽃 매운맛 뿜기', '🌶️', '매운 사과 한입에 불을 뿜어요! 화아아!', ['flames','pillar'], 'fire', {exp:4}, ''),
+      EV('f03', 'feed', '무지개 디저트 타임', '🌈', '일곱 빛깔 디저트가 입안에서 반짝!', ['rainbow','emojiRain'], 'rainbow', {happy:2}, ''),
+      EV('f04', 'feed', '번개 충전 간식', '⚡', '짜릿! 번개 간식으로 풀충전!', ['bolt','lightningRing'], 'thunder', {exp:5}, ''),
+      EV('f05', 'feed', '거대화 파워업', '💪', '몸이 점점 커져요! 우와아!', ['shockring','pulse'], 'power', {exp:5}, ''),
+      EV('f06', 'feed', '닌자 간식', '🥷', '사라졌다 나타났다! 닌자 간식!', ['streaks','slash'], 'whoosh', {exp:4}, ''),
+      EV('f07', 'feed', '용암 주스', '🌋', '뜨거운 용암 주스를 꿀꺽!', ['flames','rocks'], 'fire', {exp:4}, ''),
+      EV('f08', 'feed', '은하수 젤리', '🌌', '은하수가 입안에서 펼쳐져요!', ['galaxy','starfall'], 'star', {exp:6}, 'rare'),
+      EV('f09', 'feed', '메가 크리티컬 한입', '💥', '한입에 크리티컬! 대성공!', ['impactStar','sunflare'], 'missionHi', {exp:6}, 'rare'),
+      EV('f10', 'feed', '기분 최고조 댄스', '💃', '맛있어서 신나게 춤을 춰요!', ['runes','ringDots'], 'bell', {happy:2}, ''),
+      EV('f11', 'feed', '사과 폭포', '🍎', '사과가 폭포처럼 쏟아져요!', ['apples','confetti'], 'feed', {exp:3}, ''),
+      EV('f12', 'feed', '꿀단지 발견', '🍯', '달콤한 꿀을 듬뿍 먹었어요!', ['hearts','stardust'], 'cute', {berry:1}, ''),
+      EV('f13', 'feed', '얼음 사과 사르르', '❄️', '입안이 얼음처럼 시원!', ['snow','prism'], 'sparkle', {exp:3}, ''),
+      EV('f14', 'feed', '별사탕 팡팡', '⭐', '별사탕이 팡팡 터져요!', ['starfall','spark'], 'star', {exp:3}, ''),
+      EV('f15', 'feed', '초코 퐁듀', '🍫', '초코에 쏙 찍어 냠냠!', ['hearts','emojiRain'], 'cute', {happy:1}, ''),
+      EV('f16', 'feed', '딸기 케이크', '🍰', '딸기 케이크 한 조각!', ['confetti','hearts'], 'cute', {happy:1}, ''),
+      EV('f17', 'feed', '라면 후루룩', '🍜', '후루룩 면발이 넘어가요!', ['pulse','bubbles'], 'nom', {exp:3}, ''),
+      EV('f18', 'feed', '김밥 한 줄', '🍙', '한 줄 통째로 냠!', ['emojiRain','spark'], 'nom', {exp:2}, ''),
+      EV('f19', 'feed', '피자 한 조각', '🍕', '치즈가 쭉~ 늘어나요!', ['emojiRain','hearts'], 'cute', {happy:1}, ''),
+      EV('f20', 'feed', '햄버거 냠냠', '🍔', '큰 입으로 한 번에!', ['emojiRain','pulse'], 'nom', {exp:2}, ''),
+      EV('f21', 'feed', '아이스크림 폭풍', '🍦', '달콤한 아이스크림 눈보라!', ['snow','emojiRain'], 'cute', {happy:2}, ''),
+      EV('f22', 'feed', '도넛 구름', '🍩', '도넛 구름이 둥실둥실!', ['bubbles','spark'], 'cute', {happy:1}, ''),
+      EV('f23', 'feed', '팝콘 파티', '🍿', '팡팡! 팝콘 파티!', ['confetti','emojiRain'], 'cute', {happy:1}, ''),
+      EV('f24', 'feed', '솜사탕 구름', '☁️', '달콤한 구름을 한입!', ['bubbles','hearts'], 'cute', {happy:1}, ''),
+      EV('f25', 'feed', '복숭아 주스', '🍑', '달콤 시원한 복숭아 주스!', ['splash','bubbles'], 'water', {exp:3}, ''),
+      EV('f26', 'feed', '수박 화채', '🍉', '시원한 수박 화채 한 그릇!', ['splash','petals'], 'water', {happy:2}, ''),
+      EV('f27', 'feed', '우유 목욕', '🥛', '우유 목욕으로 하얗게!', ['bubbles','pulse'], 'water', {happy:1}, ''),
+      EV('f28', 'feed', '바나나 부메랑', '🍌', '던진 바나나가 돌아와요!', ['streaks','emojiRain'], 'whoosh', {exp:3}, ''),
+      EV('f29', 'feed', '포도알 폭탄', '🍇', '포도알이 톡톡 터져요!', ['emojiRain','spark'], 'cute', {exp:2}, ''),
+      EV('f30', 'feed', '당근 스냅', '🥕', '아삭! 당근을 부러뜨려요!', ['slash','leaves'], 'power', {exp:3}, ''),
+      EV('f31', 'feed', '브로콜리 변신', '🥦', '브로콜리를 먹고 파워 변신!', ['leaves','starburst'], 'power', {exp:4}, ''),
+      EV('f32', 'feed', '옥수수 팝', '🌽', '옥수수가 팡팡 튀어요!', ['emojiRain','confetti'], 'cute', {exp:3}, ''),
+      EV('f33', 'feed', '감자튀김 소나기', '🍟', '감자튀김 소나기가 와르르!', ['emojiRain','coins'], 'cute', {happy:2}, ''),
+      EV('f34', 'feed', '타코 회오리', '🌮', '타코가 회오리처럼 빙글!', ['whirl','emojiRain'], 'wind', {exp:3}, ''),
+      EV('f35', 'feed', '초밥 블리자드', '🍣', '초밥이 눈처럼 사르르!', ['snow','emojiRain'], 'cute', {exp:3}, ''),
+      EV('f36', 'feed', '케이크 촛불', '🎂', '촛불을 후~ 불었어요!', ['flames','confetti'], 'cute', {happy:2}, ''),
+      EV('f37', 'feed', '쿠키 러시', '🍪', '쿠키가 와르르 쏟아져요!', ['emojiRain','coins'], 'cute', {exp:2}, ''),
+      EV('f38', 'feed', '젤리 통통', '🍬', '젤리가 통통 튀어요!', ['bubbles','emojiRain'], 'cute', {happy:1}, ''),
+      EV('f39', 'feed', '마시멜로 구름', '🍡', '폭신폭신 마시멜로!', ['bubbles','pulse'], 'cute', {happy:1}, ''),
+      EV('f40', 'feed', '핫초코 온천', '☕', '따끈한 온천처럼 몸이 녹아요!', ['bubbles','hearts'], 'water', {happy:2}, ''),
+      EV('f41', 'feed', '레몬 스파클', '🍋', '상큼한 레몬 스파클!', ['spark','prism'], 'sparkle', {exp:3}, ''),
+      EV('f42', 'feed', '사과 주스 샤워', '🧃', '주스를 머리부터 뒤집어써요!', ['splash','apples'], 'water', {happy:2}, ''),
+      EV('f43', 'feed', '에너지 드링크', '🔋', '배터리 200% 충전 완료!', ['bolt','pulse'], 'power', {exp:5}, ''),
+      EV('f44', 'feed', '황금 열매 만찬', '🥇', '황금 열매로 성대한 만찬!', ['coins','sunflare'], 'epic', {exp:8}, 'rare'),
+      EV('f45', 'feed', '별빛 간식', '✨', '별빛이 입안에서 반짝!', ['starfall','spark'], 'star', {exp:4}, ''),
+      EV('f46', 'feed', '달빛 디저트', '🌙', '달빛처럼 부드러운 디저트!', ['starfall','stardust'], 'magic', {happy:2}, ''),
+      EV('f47', 'feed', '태양 사과', '☀️', '태양처럼 빛나는 사과!', ['sunflare','spark'], 'epic', {exp:5}, ''),
+      EV('f48', 'feed', '폭죽 캔디', '🎆', '캔디가 폭죽처럼 터져요!', ['fireworks','confetti'], 'epic', {exp:4}, ''),
+      EV('f49', 'feed', '용의 알 젤리', '🐣', '용의 알을 통째로 삼켰어요!', ['galaxy','pulse'], 'magic', {exp:6}, 'rare'),
+      EV('f50', 'feed', '공룡 뼈다귀 쿠키', '🦴', '아삭아삭 뼈다귀 쿠키!', ['rocks','impactStar'], 'nom', {exp:3}, ''),
+      EV('f51', 'feed', '로봇 기름 한 방울', '🛢️', '삐걱삐걱 기름칠 완료!', ['gears','pulse'], 'power', {exp:4}, ''),
+      EV('f52', 'feed', '톱니 사탕', '⚙️', '톱니 모양 사탕을 냠!', ['gears','spark'], 'power', {exp:3}, ''),
+      EV('f53', 'feed', '사이렌 캔디', '🚨', '삐뽀삐뽀 사이렌 캔디!', ['bolt','shockring'], 'thunder', {exp:4}, ''),
+      EV('f54', 'feed', '소방 호스 주스', '🚒', '시원한 물줄기 주스!', ['splash','beam'], 'water', {exp:3}, ''),
+      EV('f55', 'feed', '경찰 배지 쿠키', '🚓', '경찰 배지 쿠키를 냠!', ['shield','coins'], 'coin', {exp:3}, ''),
+      EV('f56', 'feed', '덤프트럭 짐 싣기', '🚚', '짐을 와르르 싣고 냠냠!', ['rocks','quake'], 'drum', {exp:4}, ''),
+      EV('f57', 'feed', '흙 퍼먹기', '🚜', '흙을 퍼서 냠냠! (사과가 더 맛있어요)', ['rocks','impactStar'], 'drum', {exp:3}, ''),
+      EV('f58', 'feed', '유성 사과', '🌠', '유성이 입안으로 쏟아져요!', ['meteor','flames'], 'fire', {exp:6}, 'rare'),
+      EV('f59', 'feed', '색깔 폭죽 사과', '🎇', '알록달록 폭죽 사과!', ['fireworks','rainbow'], 'epic', {exp:4}, ''),
+      EV('f60', 'feed', '드래곤 프룻', '🐲', '드래곤 과일을 먹고 포효!', ['pillar','flames'], 'boss', {exp:7}, 'rare'),
+      EV('f61', 'feed', '왕관 사과', '👑', '왕관 모양 사과를 냠!', ['starburst','confetti'], 'levelup', {exp:5,happy:2}, ''),
+      EV('f62', 'feed', '다이아 사과', '💎', '다이아처럼 단단한 사과!', ['prism','coins'], 'coin', {exp:5}, 'rare'),
+      EV('f63', 'feed', '3연속 사과 콤보', '🍎', '사과를 세 개나 연달아 냠냠!', ['apples','confetti'], 'combo', {exp:5}, ''),
+      EV('f64', 'feed', '특급 급식', '🥄', '오늘은 특급 급식 메뉴!', ['emojiRain','hearts'], 'cute', {happy:2}, ''),
+      EV('m01', 'mission', '참격 일격', '⚔️', '번쩍! 미션을 시원하게 베어냈어요.', ['slash','spark'], 'mission', {exp:2}, ''),
+      EV('m02', 'mission', '번개 강타', '⚡', '쾅! 번개처럼 미션을 격파!', ['bolt','shockring'], 'thunder', {exp:3}, ''),
+      EV('m03', 'mission', '별빛 폭발', '💫', '별빛이 사방으로 터졌어요!', ['impactStar','spark'], 'missionHi', {exp:3}, ''),
+      EV('m04', 'mission', '불꽃 펀치', '🔥', '불꽃 주먹으로 미션 클리어!', ['flames','impactStar'], 'fire', {exp:3}, ''),
+      EV('m05', 'mission', '무지개 파동', '🌈', '일곱 빛깔 파동이 퍼져 나가요.', ['rainbow','spark'], 'rainbow', {exp:3}, ''),
+      EV('m06', 'mission', '회오리 킥', '🌀', '빙글빙글 돌려차기로 성공!', ['whirl','streaks'], 'wind', {exp:3}, ''),
+      EV('m07', 'mission', '하트 빔', '💗', '사랑의 빔이 팡팡!', ['hearts','beam'], 'heart', {exp:2}, ''),
+      EV('m08', 'mission', '사과 샤워', '🍎', '맛있는 사과가 와르르!', ['apples','hearts'], 'cute', {berry:1}, ''),
+      EV('m09', 'mission', '돌풍 베기', '🍃', '바람을 가르는 시원한 일격!', ['leaves','slash'], 'wind', {exp:3}, ''),
+      EV('m10', 'mission', '물대포', '💧', '시원한 물줄기가 팡!', ['splash','beam'], 'water', {exp:3}, ''),
+      EV('m11', 'mission', '얼음 창', '❄️', '차가운 얼음 창이 반짝!', ['prism','bolt'], 'sparkle', {exp:3}, ''),
+      EV('m12', 'mission', '황금 참격', '✨', '황금빛 궤적으로 미션 완료!', ['slash','coins'], 'coin', {exp:4,berry:1}, ''),
+      EV('m13', 'mission', '유성 펀치', '☄️', '하늘에서 유성이 떨어졌어요!', ['meteor','flames'], 'fire', {exp:4}, ''),
+      EV('m14', 'mission', '대지 가르기', '🌍', '쿠르릉! 땅이 갈라지는 파워!', ['quake','rocks'], 'drum', {exp:4}, ''),
+      EV('m15', 'mission', '천둥 강타', '⛈️', '천둥이 우르르, 미션 성공!', ['lightningRing','bolt'], 'thunder', {exp:4}, ''),
+      EV('m16', 'mission', '광선 포', '🎯', '빛의 화살이 정확히 명중!', ['beam','streaks'], 'power', {exp:3}, ''),
+      EV('m17', 'mission', '클로 연격', '🐾', '발톱 연속 공격 성공!', ['claw','slash'], 'cute', {exp:3}, ''),
+      EV('m18', 'mission', '별똥별 러시', '🌠', '별똥별이 줄지어 쏟아져요.', ['starfall','streaks'], 'star', {exp:4}, ''),
+      EV('m19', 'mission', '코인 잭팟', '🪙', '동전이 와르르! 잭팟이에요.', ['coins','confetti'], 'coin', {berry:1}, ''),
+      EV('m20', 'mission', '기어 스핀', '⚙️', '톱니가 빠르게 돌아갑니다!', ['gears','spark'], 'power', {exp:3}, ''),
+      EV('m21', 'mission', '마법진 발동', '❇️', '발밑에 마법진이 피어났어요.', ['runes','stardust'], 'magic', {exp:4}, ''),
+      EV('m22', 'mission', '초신성', '💥', '작은 별이 활짝 터졌어요!', ['sunflare','shockring'], 'epic', {exp:5}, 'rare'),
+      EV('m23', 'mission', '폭죽 세례', '🎆', '미션 성공을 축하하는 폭죽!', ['fireworks','confetti'], 'epic', {exp:4}, ''),
+      EV('m24', 'mission', '용의 포효', '🐉', '크아앙! 용의 기운이 솟구쳐요.', ['pillar','flames'], 'boss', {exp:5}, 'rare'),
+      EV('m25', 'mission', '메가 펀치', '🥊', '묵직한 한 방! 메가 펀치!', ['impactStar','quake'], 'missionHi', {exp:4}, ''),
+      EV('m26', 'mission', '아이언 월', '🛡️', '철벽 방어로 미션을 지켜냈어요!', ['shield','pulse'], 'power', {exp:3}, ''),
+      EV('m27', 'mission', '블랙홀 킥', '🌀', '모든 걸 빨아들이는 킥!', ['vortex','bolt'], 'boss', {exp:5}, 'rare'),
+      EV('m28', 'mission', '쓰나미 슬램', '🌊', '거대한 파도가 쾅!', ['splash','quake'], 'water', {exp:4}, ''),
+      EV('m29', 'mission', '번개 삼연격', '🔱', '번개가 세 번 연달아!', ['lightningRing','bolt'], 'thunder', {exp:4}, ''),
+      EV('m30', 'mission', '스타 애로우', '🏹', '별빛 화살이 명중!', ['beam','starfall'], 'star', {exp:4}, ''),
+      EV('m31', 'mission', '해머 다운', '🔨', '쿵! 망치로 미션을 눌렀어요.', ['quake','impactStar'], 'drum', {exp:3}, ''),
+      EV('m32', 'mission', '로열 스트라이크', '👑', '왕의 일격! 미션 완전 정복!', ['starburst','sunflare'], 'epic', {exp:6}, 'rare'),
+      EV('m33', 'mission', '픽셀 브레이커', '💫', '화면이 쩌적! 강력한 일격!', ['prism','slash'], 'missionHi', {exp:4}, ''),
+      EV('m34', 'mission', '갤럭시 슬래시', '🌟', '은하를 가르는 궁극의 베기!', ['galaxy','slash'], 'star', {exp:5}, 'rare'),
+      EV('c01', 'combo', '불꽃 콤보!', '🔥', '미션을 연달아 성공! 불꽃이 터져요!', ['flames','impactStar'], 'combo', {exp:3}, ''),
+      EV('c02', 'combo', '번개 콤보!', '⚡', '번개처럼 빠른 연속 성공!', ['bolt','shockring'], 'combo', {exp:3}, ''),
+      EV('c03', 'combo', '하트 콤보!', '💗', '하트가 팡팡 터지는 콤보!', ['hearts','rainbow'], 'combo', {exp:4}, ''),
+      EV('c04', 'combo', '유성 콤보!', '☄️', '콤보가 유성처럼 쏟아져요!', ['meteor','streaks'], 'combo', {exp:4}, ''),
+      EV('c05', 'combo', '무지개 콤보!', '🌈', '일곱 빛깔 콤보 달성!', ['rainbow','spark'], 'comboBig', {exp:5}, ''),
+      EV('c06', 'combo', '폭죽 콤보!', '🎆', '축포가 터지는 대콤보!', ['fireworks','confetti'], 'comboBig', {exp:5}, ''),
+      EV('c07', 'combo', '초신성 콤보!', '💥', '초신성급 콤보 파워!', ['sunflare','shockring'], 'comboBig', {exp:6}, ''),
+      EV('c08', 'combo', '은하 콤보!', '🌌', '은하수가 펼쳐지는 콤보!', ['galaxy','starfall'], 'comboBig', {exp:6}, ''),
+      EV('c09', 'combo', '전설 콤보!', '👑', '전설로 기록될 콤보예요!', ['pillar','sunflare'], 'boss', {exp:8}, 'rare'),
+      EV('c10', 'combo', '질풍 콤보!', '🌀', '바람처럼 빠른 연속 격파!', ['whirl','streaks'], 'combo', {exp:4}, ''),
+      EV('c11', 'combo', '왕관 콤보!', '⭐', '왕관이 빛나는 대콤보!', ['starburst','coins'], 'comboBig', {exp:6}, ''),
+      EV('c12', 'combo', '드래곤 콤보!', '🐲', '용의 기운이 폭발하는 콤보!', ['pillar','flames'], 'boss', {exp:7}, 'rare'),
+      EV('l01', 'level', '알이 꿈틀!', '🥚', '어라? 알이 꿈틀꿈틀 움직여요!', ['spark','quake'], 'hatch', {}, 'rare', 'hatch'),
+      EV('l02', 'level', '알 부화!', '🐣', '쩍쩍! 알을 깨고 태어났어요!', ['impactStar','confetti'], 'hatch', {}, 'rare', 'hatch'),
+      EV('l03', 'level', '레벨 업!', '🌟', '한 단계 더 자라났어요!', ['shockring','starburst'], 'levelup', {}, 'rare', 'light'),
+      EV('l04', 'level', '번개 각성!', '⚡', '온몸에 번개가 감깁니다!', ['lightningRing','bolt'], 'evolve', {}, 'rare', 'bolt'),
+      EV('l05', 'level', '불꽃 초진화!', '🔥', '불꽃이 온몸을 감싸며 재탄생!', ['flames','pillar'], 'evolve', {}, 'rare', 'flame'),
+      EV('l06', 'level', '은하수 승급!', '🌌', '은하수가 쏟아지며 승급!', ['galaxy','starfall'], 'evolve', {}, 'rare', 'galaxy'),
+      EV('l07', 'level', '무지개 초월!', '🌈', '일곱 빛깔로 초월했어요!', ['rainbow','starburst'], 'evolve', {}, 'rare', 'rainbow'),
+      EV('l08', 'level', '드래곤 브레스 각성!', '🐉', '크아아! 용의 숨결이 폭발!', ['pillar','flames'], 'boss', {}, 'rare', 'dragon'),
+      EV('l09', 'level', '황금 마스터 각성!', '👑', '황금빛 왕관이 내려앉아요!', ['sunflare','coins'], 'epic', {}, 'rare', 'gold'),
+      EV('l10', 'level', '대지의 각성!', '🌍', '땅이 울리며 힘이 솟아요!', ['quake','rocks'], 'drum', {}, 'rare', 'earth'),
+      EV('l11', 'level', '폭풍 각성!', '⛈️', '폭풍이 몰아치는 각성!', ['lightningRing','whirl'], 'thunder', {}, 'rare', 'bolt'),
+      EV('l12', 'level', '얼음 각성!', '❄️', '모든 게 얼어붙는 냉기!', ['prism','snow'], 'sparkle', {}, 'rare', 'ice'),
+      EV('l13', 'level', '심해 각성!', '🌊', '깊은 바다의 힘이 깨어나요!', ['splash','bubbles'], 'water', {}, 'rare', 'aqua'),
+      EV('l14', 'level', '그림자 각성!', '🌑', '그림자가 춤추며 강해져요!', ['vortex','pulse'], 'boss', {}, 'rare', 'shadow'),
+      EV('l15', 'level', '빛의 각성!', '☀️', '눈부신 빛이 터져 나와요!', ['sunflare','beam'], 'epic', {}, 'rare', 'light'),
+      EV('l16', 'level', '왕관 수여식!', '🏅', '빛나는 왕관을 받았어요!', ['starburst','confetti'], 'levelup', {}, 'rare', 'gold'),
+      EV('l17', 'level', '전설 등극!', '🐲', '살아있는 전설이 되었어요!', ['pillar','flames'], 'boss', {}, 'rare', 'dragon'),
+      EV('l18', 'level', '초신성 각성!', '💫', '초신성처럼 폭발하는 힘!', ['sunflare','shockring'], 'epic', {}, 'rare', 'galaxy'),
+      EV('l19', 'level', '시공간 진화!', '🌀', '시공간을 넘어 진화했어요!', ['vortex','galaxy'], 'boss', {}, 'rare', 'shadow'),
+      EV('l20', 'level', '최종 합체 각성!', '🤖', '전설의 수호신으로 최종 각성!', ['galaxy','sunflare'], 'evolve', {}, 'rare', 'gold'),
+      EV('l21', 'level', '파이널 어센션!', '🌈', '무지개를 타고 하늘로 승천!', ['rainbow','pillar'], 'epic', {}, 'rare', 'rainbow'),
+      EV('l22', 'level', '무한 성장!', '⚡', '한계를 넘어 무한히 성장해요!', ['bolt','starburst'], 'evolve', {}, 'rare', 'bolt'),
+      EV('x01', 'explore', '별똥별 소원', '⭐', '별똥별을 보고 소원을 빌었어요.', ['starfall','stardust'], 'magic', {happy:2}, ''),
+      EV('x02', 'explore', '보물 상자 발견', '🎁', '덩그러니 놓인 보물 상자를 열었어요!', ['confetti','coins'], 'treasure', {berry:1}, 'rare'),
+      EV('x03', 'explore', '오로라 관측', '🌌', '초록빛 오로라가 밤하늘을 흐릅니다.', ['galaxy','rainbow'], 'star', {happy:2}, 'rare'),
+      EV('x04', 'explore', '용암 동굴', '🌋', '뜨거운 용암 동굴을 무사히 통과!', ['flames','rocks'], 'fire', {exp:5}, ''),
+      EV('x05', 'explore', '하늘 고래', '🐋', '구름 사이로 하늘 고래가 유유히!', ['bubbles','galaxy'], 'water', {exp:6}, 'rare'),
+      EV('x06', 'explore', '회전목마', '🎠', '반짝이는 회전목마가 빙글빙글!', ['runes','stardust'], 'bell', {happy:2}, ''),
+      EV('x07', 'explore', '티라노 발자국', '🦖', '쿵쿵! 거대한 발자국이 이어져요.', ['quake','rocks'], 'drum', {exp:4}, ''),
+      EV('p01', 'pet', '머리 쓰다듬기', '🤚', '머리를 쓰다듬으니 눈이 스르르 감겨요.', ['hearts','spark'], 'pet', {happy:1}, ''),
+      EV('p02', 'pet', '볼 간지럼', '🤭', '볼을 간질이니 깔깔 웃어요.', ['hearts','spark'], 'cute', {happy:1}, ''),
+      EV('p03', 'pet', '빙글 한 바퀴', '🤸', '신나서 빙글 한 바퀴 돌았어요.', ['whirl','spark'], 'cute', {happy:1}, ''),
+      EV('p04', 'pet', '뽀뽀', '💋', '쪽! 이마에 뽀뽀했어요.', ['hearts','spark'], 'heart', {happy:2}, ''),
+      EV('p05', 'pet', '춤추기', '💃', '음악에 맞춰 신나게 춤을 춰요.', ['runes','spark'], 'bell', {happy:2}, ''),
+      EV('p06', 'pet', '꼬옥 포옹', '🤗', '따뜻하게 꼬옥 안아 줬어요.', ['hearts','pulse'], 'heart', {happy:2}, ''),
     ];
+
+    /* v11.1 — 밥주기·업그레이드 중심 이벤트 비중 (전체의 90% 이상) */
+    const V111_FOCUS_SHARE = (function () {
+      const total = EVENTS.length;
+      const focus = EVENTS.filter(function (e) { return e.cat === 'feed' || e.cat === 'mission' || e.cat === 'combo' || e.cat === 'level'; }).length;
+      return Math.round((focus / total) * 1000) / 10;
+    })();
 
     const EV_BY_ID = {};
     EVENTS.forEach(function (e) { EV_BY_ID[e.id] = e; });
@@ -10672,7 +10732,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       if (!cand.length) { cand = pool.slice(); V11_SHOWN.length = 0; }
       const ev = cand[Math.floor(Math.random() * cand.length)];
       V11_SHOWN.push(ev.id);
-      if (V11_SHOWN.length > 9) V11_SHOWN.shift();
+      if (V11_SHOWN.length > 16) V11_SHOWN.shift();
       return ev;
     }
 
@@ -10744,28 +10804,114 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       });
     }
 
-    let v11CutinTimer = null;
+    let v11CutinTimers = [];
+    const V111_PATTERN_FX = {
+      bolt:    ['lightningRing', 'bolt', 'shockring', 'starburst'],
+      flame:   ['flames', 'pillar', 'shockring', 'fireworks'],
+      galaxy:  ['galaxy', 'starfall', 'starburst', 'shockring'],
+      rainbow: ['rainbow', 'starburst', 'confetti', 'shockring'],
+      dragon:  ['flames', 'pillar', 'quake', 'fireworks'],
+      gold:    ['sunflare', 'coins', 'starburst', 'confetti'],
+      ice:     ['prism', 'snow', 'starburst', 'shockring'],
+      aqua:    ['splash', 'bubbles', 'rainbow', 'shockring'],
+      earth:   ['quake', 'rocks', 'impactStar', 'shockring'],
+      shadow:  ['vortex', 'runes', 'starburst', 'shockring'],
+      light:   ['sunflare', 'beam', 'starburst', 'confetti'],
+      hatch:   ['spark', 'impactStar', 'confetti', 'hearts']
+    };
+    const V111_PATTERN_SFX = {
+      bolt: 'thunder', flame: 'fire', galaxy: 'star', rainbow: 'rainbow', dragon: 'boss',
+      gold: 'epic', ice: 'sparkle', aqua: 'water', earth: 'drum', shadow: 'magic',
+      light: 'epic', hatch: 'hatch'
+    };
+
+    function v11Motion(pIdx, cls) {
+      const slot = document.getElementById('disp-' + pIdx);
+      if (!slot) return;
+      const target = slot.querySelector('.char-slot') || slot.firstElementChild || slot;
+      if (!target) return;
+      ['v11-jump', 'v11-spin', 'v11-glow', 'v11-wiggle'].forEach(function (c) { target.classList.remove(c); });
+      void target.offsetWidth;
+      target.classList.add(cls);
+      setTimeout(function () { target.classList.remove(cls); }, 900);
+    }
+
+    /* ── v11.1 멀티스텝 각성 시퀀스 ──
+       ① 암전·집중선·진동 → ② 섬광·실루엣 변신 → ③ 다중 충격파·폭발 → ④ 새 모습 등장 + 칭호 배너 */
     function playCutin(opts) {
       const o = opts || {};
       const el = document.getElementById('super-cutin');
       if (!el) return;
+      const idx = (o.pIdx == null ? (appData.activeProfile || 0) : o.pIdx);
+      const pattern = V111_PATTERN_FX[o.pattern] ? o.pattern : 'gold';
+
+      v11CutinTimers.forEach(clearTimeout);
+      v11CutinTimers = [];
+      el.className = '';
+      void el.offsetWidth;
+      el.dataset.pattern = pattern;
+
       const k = document.getElementById('scu-kicker');
       const t = document.getElementById('scu-title');
-      const s = document.getElementById('scu-sub');
+      const sub = document.getElementById('scu-sub');
       if (k) k.textContent = o.kicker || 'EVOLUTION!';
       if (t) t.textContent = o.title || '진화!';
-      if (s) s.textContent = o.sub || '';
-      el.classList.remove('show');
-      void el.offsetWidth;
-      el.classList.add('show');
-      clearTimeout(v11CutinTimer);
-      v11CutinTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
+      if (sub) sub.textContent = o.sub || '';
 
-      const c = fxCenter(o.pIdx == null ? (appData.activeProfile || 0) : o.pIdx, 0.42);
-      ['shockring', 'starburst', 'streaks'].forEach(function (kind, i) {
-        setTimeout(function () { fxPlay(kind, c.x, c.y, { r: c.r * (1 + i * 0.08) }); }, i * 110);
+      el.classList.add('show', 'p1');
+
+      const c = fxCenter(idx, 0.42);
+      const stageEl = document.getElementById('stage-' + idx);
+      const at = function (ms, fn) { v11CutinTimers.push(setTimeout(fn, ms)); };
+
+      // ① 에너지 충전 — 진동 + 흡입 파동
+      try { playSfx('pulse'); } catch (e) {}
+      if (stageEl) fxShake(stageEl);
+      at(90, function () { fxPlay('vortex', c.x, c.y, { r: c.r * 0.85 }); fxPlay('pulse', c.x, c.y, { r: c.r }); });
+      at(260, function () { fxPlay('bolt', c.x, c.y, { r: c.r * 0.7 }); });
+      at(520, function () {
+        if (stageEl) fxShake(stageEl);
+        fxPlay('shockring', c.x, c.y, { r: c.r * 0.75 });
+        try { playSfx('thunder'); } catch (e) {}
       });
-      playSfx(o.sound || 'evolve');
+
+      // ② 섬광 + 실루엣 변신
+      at(780, function () {
+        el.classList.add('p2');
+        try { playSfx('magic'); } catch (e) {}
+        fxPlay('flash', c.x, c.y, { r: c.r * 1.1 });
+        fxPlay('pillar', c.x, c.y, { r: c.r });
+      });
+
+      // ③ 다중 충격파 · 폭발
+      at(1380, function () {
+        el.classList.add('p3');
+        const kinds = V111_PATTERN_FX[pattern];
+        kinds.forEach(function (kind, i) {
+          v11CutinTimers.push(setTimeout(function () {
+            fxPlay(kind, c.x, c.y, { r: c.r * (0.9 + i * 0.12) });
+          }, i * 110));
+        });
+        try { playSfx(V111_PATTERN_SFX[pattern] || 'evolve'); } catch (e) {}
+        if (stageEl) fxShake(stageEl);
+      });
+
+      // ④ 새 모습 등장 + 웅장한 팡파르
+      at(2080, function () {
+        el.classList.add('p4');
+        try {
+          playSfx('evolve');
+          setTimeout(function () { try { playSfx('levelup'); } catch (e) {} }, 130);
+          setTimeout(function () { try { playSfx('sparkle'); } catch (e) {} }, 320);
+          setTimeout(function () { try { playSfx('coin'); } catch (e) {} }, 470);
+        } catch (e) {}
+        fxPlay('starburst', c.x, c.y, { r: c.r * 1.15 });
+        fxPlay('confetti', c.x, c.y, { r: c.r });
+        v11Motion(idx, 'v11-jump');
+        setTimeout(function () { v11Motion(idx, 'v11-glow'); }, 420);
+      });
+
+      at(3750, function () { el.className = ''; });
     }
 
     function fxPopup(text, x, y, cls, size, color) {
@@ -10886,11 +11032,18 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       v11Combo.count++;
 
       const c = fxCenter(pIdx);
-      playSfx('mission');
+      const expGain = (q && q.exp) ? q.exp : 20;
+      try { playSfx('mission'); } catch (e) {}
       fxPlay('impactStar', c.x, c.y, { r: c.r * 0.8 });
       fxPlay('spark', c.x, c.y, { r: c.r });
-      fxPopup('+' + (q && q.exp ? q.exp : 0) + ' EXP', c.x - c.r * 0.45, c.y - c.r * 0.62, 'exp', 21, '#FFE066');
-      fxCharPunch(pIdx);
+
+      // +20 / +25 EXP 팝업도 매번 색과 크기가 다르게
+      const expColors = ['#FFE066', '#8FE9FF', '#FFB3D1', '#B9FF9A', '#FFD84A'];
+      fxPopup('+' + expGain + ' EXP', c.x - c.r * 0.45, c.y - c.r * 0.62, 'exp',
+        19 + Math.floor(Math.random() * 7), expColors[Math.floor(Math.random() * expColors.length)]);
+
+      const motions = ['v11-jump', 'v11-spin', 'v11-glow', 'v11-wiggle'];
+      v11Motion(pIdx, motions[v11Combo.count % motions.length]);
       const stageEl = document.getElementById('stage-' + pIdx);
       fxShake(stageEl);
       if (stageEl) {
@@ -10902,33 +11055,55 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
       if (v11Combo.count >= 2) {
         fxPopup('COMBO x' + v11Combo.count, c.x, c.y - c.r * 0.95, 'combo', 24);
-        if (v11Combo.count >= 3) playSfx('combo');
+        if (v11Combo.count >= 3) { try { playSfx('combo'); } catch (e) {} }
       }
 
+      // 미션 완료마다 100% 다른 필살 성장 이펙트 (34종 풀)
       if (v11Combo.count >= 3 && v11Combo.count % 3 === 0) {
         const ev = pickEvent('combo');
-        setTimeout(function () { runEvent(ev, pIdx); }, 260);
+        setTimeout(function () { runEvent(ev, pIdx); }, 240);
       } else {
         const ev = pickEvent('mission');
-        setTimeout(function () { runEvent(ev, pIdx); }, 220);
+        setTimeout(function () { runEvent(ev, pIdx); }, 200);
       }
 
-      // 가끔 탐험 서프라이즈 이벤트가 함께 터짐
-      if (Math.random() < 0.12) {
-        setTimeout(function () { runEvent(pickEvent('explore'), pIdx, { hero: true }); }, 1400);
+      // 가끔(8%) 탐험 보너스도 살짝
+      if (Math.random() < 0.08) {
+        setTimeout(function () { runEvent(pickEvent('explore'), pIdx, { hero: true }); }, 1500);
       }
     }
 
+    const v11FeedCombo = { pIdx: -1, count: 0, at: 0 };
     function v11Feed(pIdx) {
       const p = appData.profiles[pIdx];
       if (!p) return;
+      const now = Date.now();
+      if (v11FeedCombo.pIdx !== pIdx || (now - v11FeedCombo.at) > 20000) v11FeedCombo.count = 0;
+      v11FeedCombo.pIdx = pIdx;
+      v11FeedCombo.at = now;
+      v11FeedCombo.count++;
+
       const c = fxCenter(pIdx);
-      playSfx('feed');
+      try { playSfx('feed'); } catch (e) {}
       fxPlay('apples', c.x, c.y - c.r * 0.45, { r: c.r });
       fxPlay('impactStar', c.x, c.y, { r: c.r * 0.55 });
-      fxCharPunch(pIdx);
+
+      // 밥 한 입마다 다른 리액션 모션 (점프 · 회전 · 오라 · 꼬리 흔들기)
+      const motions = ['v11-jump', 'v11-spin', 'v11-glow', 'v11-wiggle'];
+      v11Motion(pIdx, motions[Math.floor(Math.random() * motions.length)]);
+
+      if (v11FeedCombo.count >= 2) {
+        fxPopup('냠냠 x' + v11FeedCombo.count, c.x, c.y - c.r * 0.95, 'combo', 20, '#FFE066');
+      }
+      if (v11FeedCombo.count >= 3 && v11FeedCombo.count % 3 === 0) {
+        ['shockring', 'hearts', 'confetti'].forEach(function (k, i) {
+          setTimeout(function () { fxPlay(k, c.x, c.y, { r: c.r * (0.95 + i * 0.1) }); }, i * 100);
+        });
+        try { playSfx('comboBig'); } catch (e) {}
+      }
+
       const ev = pickEvent('feed');
-      setTimeout(function () { runEvent(ev, pIdx); }, 260);
+      setTimeout(function () { runEvent(ev, pIdx); }, 200);
     }
 
     function v11Pet(pIdx) {
@@ -11000,36 +11175,68 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       v11ExploreResult._t = setTimeout(close, 9000);
     }
 
+    const V111_TIER_PATTERNS = [
+      ['hatch', 'light', 'bolt'],
+      ['bolt', 'flame', 'ice', 'light', 'aqua'],
+      ['gold', 'flame', 'dragon', 'galaxy', 'rainbow', 'light']
+    ];
+    const V111_TIER_TITLES = ['탄생', '각성', '초월'];
+
     function v11LevelFx(pIdx, newLevel, species) {
       const p = appData.profiles[pIdx];
       const name = species ? species.name : (p ? p.name : '');
+      const stage = getStageSpec(newLevel, p);
+      const tier = Math.max(0, Math.min(2, toNum(stage.speciesIdx, 0)));
+
+      let pattern = 'light';
       let kicker = 'LEVEL UP!';
-      let sub = 'Lv.' + newLevel;
-      let snd = 'levelup';
+      let sub = 'Lv.' + newLevel + ' · ' + (stage.stageName || '');
       let evId = 'l03';
 
-      if (newLevel === 0) { kicker = 'EGG POWER'; sub = '알이 꿈틀꿈틀!'; evId = 'l01'; snd = 'magic'; }
-      else if (newLevel === 1) { kicker = 'HATCH!'; sub = '새로운 파트너 탄생!'; snd = 'hatch'; evId = 'l02'; }
-      else if (newLevel === 6) { kicker = 'EVOLUTION!'; sub = '1차 메가 진화!'; snd = 'evolve'; evId = 'l04'; }
-      else if (newLevel === 20) { kicker = 'FINAL EVOLUTION!'; sub = '최종 합체 진화!'; snd = 'evolve'; evId = 'l05'; }
-      else if (newLevel === 28) { kicker = 'GOLDEN MASTER!'; sub = '황금 마스터 등반!'; snd = 'epic'; evId = 'l07'; }
-      else if (newLevel >= 14 && newLevel % 7 === 0) { kicker = 'CHAMPION!'; sub = 'Lv.' + newLevel + ' 챔피언!'; snd = 'levelup'; evId = 'l08'; }
+      if (newLevel === 0) { pattern = 'hatch'; kicker = 'EGG POWER'; sub = '알이 꿈틀꿈틀!'; evId = 'l01'; }
+      else if (newLevel === 1) { pattern = 'hatch'; kicker = 'HATCH!'; sub = '새로운 파트너 탄생!'; evId = 'l02'; }
+      else if (newLevel === 6) { pattern = 'bolt'; kicker = 'MEGA EVOLUTION!'; sub = '1차 메가 진화 · Lv.' + newLevel; evId = 'l04'; }
+      else if (newLevel === 20) { pattern = 'gold'; kicker = 'FINAL ASCENSION!'; sub = '최종 합체 진화 · Lv.' + newLevel; evId = 'l20'; }
+      else if (newLevel === 28) { pattern = 'rainbow'; kicker = 'GOLDEN MASTER!'; sub = '황금 마스터 등극!'; evId = 'l21'; }
+      else if (newLevel >= 14 && newLevel % 7 === 0) { pattern = 'dragon'; kicker = 'CHAMPION!'; sub = 'Lv.' + newLevel + ' 챔피언!'; evId = 'l17'; }
+      else {
+        const pool = V111_TIER_PATTERNS[tier];
+        pattern = pool[Math.floor(Math.random() * pool.length)];
+        kicker = tier === 2 ? 'FINAL FORM UP!' : (tier === 1 ? 'POWER UP!' : 'LEVEL UP!');
+        evId = 'l03';
+      }
 
-      playCutin({ kicker: kicker, title: name, sub: sub, pIdx: pIdx, sound: snd });
+      // 진화 이벤트 중 패턴이 맞는 칭호를 골라 배너에 사용
+      const lvlPool = EVENTS_BY_CAT.level.filter(function (e) { return e.pattern === pattern; });
+      if (lvlPool.length && newLevel >= 6) {
+        const pick = lvlPool[Math.floor(Math.random() * lvlPool.length)];
+        evId = pick.id;
+      }
+
+      playCutin({
+        pattern: pattern,
+        kicker: kicker,
+        title: name,
+        sub: sub,
+        pIdx: pIdx,
+        sound: newLevel >= 6 ? 'evolve' : 'levelup'
+      });
 
       const ev = EV_BY_ID[evId];
+      const c = fxCenter(pIdx);
       if (ev) {
-        const c = fxCenter(pIdx);
         setTimeout(function () {
-          playSfx(ev.snd);
+          try { playSfx(ev.snd); } catch (e) {}
           showEventToast(ev, v11BonusText(ev.bonus));
-        }, 900);
-        // 컷인이 끝난 뒤 동심원 충격파 + 무지개 에너지 링 한 번 더
-        setTimeout(function () {
-          fxPlay('rainbow', c.x, c.y, { r: c.r * 0.85 });
-          fxPlay('ringDots', c.x, c.y, { r: c.r * 0.9, color: '#FFE066' });
-        }, 2450);
+        }, 2500);
       }
+      // ④ 새 모습 등장 직후 — 단계 칭호 배너 + 무지개/별빛 마무리
+      setTimeout(function () {
+        fxPopup('★ ' + (stage.stageName || '') + ' ★', c.x, c.y - c.r * 1.05, 'combo', 22, '#FFF3C4');
+        fxPlay('rainbow', c.x, c.y, { r: c.r * 0.9 });
+        fxPlay('ringDots', c.x, c.y, { r: c.r * 0.95, color: '#FFE066' });
+        v11Motion(pIdx, 'v11-glow');
+      }, 2200);
     }
 
     function v11Fusion() {
@@ -11133,7 +11340,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       }, true);
 
       try {
-        console.log('[v11.0] event pool =', EVENTS.length, '| fx =', Object.keys(FX_DEF).length, '| sfx = ready');
+        console.log('[v11.1] events =', EVENTS.length, '| feed/mission/combo/level =', V111_FOCUS_SHARE + '%', '| fx =', Object.keys(FX_DEF).length);
       } catch (e) {}
     }
 
