@@ -515,8 +515,8 @@ def mecha_shell(c_main, c_dark, c_light, trim, emblem, wing_hue="fire", cape="#D
     """3단계 로봇 공용 몸체 — 다리·몸통·어깨·양팔 (머리와 무기는 각자)"""
     d = ""
     # 날개
-    d += wing_fan(206, 344, [(12, 196), (64, 104), (130, 40), (2, 296)], w=64, hue=wing_hue)
-    d += wing_fan(306, 344, [(500, 196), (448, 104), (382, 40), (510, 296)], w=64, hue=wing_hue)
+    d += wing_fan(202, 352, [(6, 178), (58, 84), (128, 18), (0, 286)], w=48, hue=wing_hue)
+    d += wing_fan(310, 352, [(506, 178), (454, 84), (384, 18), (512, 286)], w=48, hue=wing_hue)
     # 망토
     d += path("M 196 250 C 138 300 112 380 120 470 C 158 444 188 414 208 376 Z", cape, INK, 11)
     d += path("M 316 250 C 374 300 400 380 392 470 C 354 444 324 414 304 376 Z", cape, INK, 11)
@@ -592,6 +592,7 @@ def em_star(cx=256, cy=292, s=1.0):
 
 def mecha_head(c_main, c_light, trim, mood="happy", crown_on=True, crest=None):
     o = ""
+    _o0 = True
     o += path("M 256 70 C 212 70 192 92 192 124 L 192 178 C 192 200 212 212 256 212 C 300 212 320 200 320 178 L 320 124 C 320 92 300 70 256 70 Z", c_main, INK, 12)
     o += path("M 218 84 C 232 76 248 72 262 72 C 240 78 226 86 218 100 Z", c_light, None, 0, 0.8)
     o += face_window(212, 100, 88, 80, mood=mood)
@@ -602,7 +603,7 @@ def mecha_head(c_main, c_light, trim, mood="happy", crown_on=True, crest=None):
     if crest == "flame":
         o += em_flame(186, 96, 0.5)
         o += em_flame(326, 96, 0.5)
-    return o
+    return g(o, transform="translate(256 142) scale(1.12) translate(-256 -142)")
 
 
 # =========================================================================
@@ -773,8 +774,8 @@ def mecha_shell(c_main, c_dark, c_light, trim, emblem, wing_hue="fire", cape="#D
     """3단계 로봇 공용 몸체 — 다리·몸통·어깨·양팔 (머리와 무기는 각자)"""
     d = ""
     # 날개
-    d += wing_fan(206, 344, [(12, 196), (64, 104), (130, 40), (2, 296)], w=64, hue=wing_hue)
-    d += wing_fan(306, 344, [(500, 196), (448, 104), (382, 40), (510, 296)], w=64, hue=wing_hue)
+    d += wing_fan(202, 352, [(6, 178), (58, 84), (128, 18), (0, 286)], w=48, hue=wing_hue)
+    d += wing_fan(310, 352, [(506, 178), (454, 84), (384, 18), (512, 286)], w=48, hue=wing_hue)
     # 망토
     d += path("M 196 250 C 138 300 112 380 120 470 C 158 444 188 414 208 376 Z", cape, INK, 11)
     d += path("M 316 250 C 374 300 400 380 392 470 C 354 444 324 414 304 376 Z", cape, INK, 11)
@@ -850,6 +851,7 @@ def em_star(cx=256, cy=292, s=1.0):
 
 def mecha_head(c_main, c_light, trim, mood="happy", crown_on=True, crest=None):
     o = ""
+    _o0 = True
     o += path("M 256 70 C 212 70 192 92 192 124 L 192 178 C 192 200 212 212 256 212 C 300 212 320 200 320 178 L 320 124 C 320 92 300 70 256 70 Z", c_main, INK, 12)
     o += path("M 218 84 C 232 76 248 72 262 72 C 240 78 226 86 218 100 Z", c_light, None, 0, 0.8)
     o += face_window(212, 100, 88, 80, mood=mood)
@@ -860,7 +862,7 @@ def mecha_head(c_main, c_light, trim, mood="happy", crown_on=True, crest=None):
     if crest == "flame":
         o += em_flame(186, 96, 0.5)
         o += em_flame(326, 96, 0.5)
-    return o
+    return g(o, transform="translate(256 142) scale(1.12) translate(-256 -142)")
 
 
 # =========================================================================
