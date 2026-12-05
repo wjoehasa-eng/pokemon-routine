@@ -30,7 +30,7 @@ async def main():
         })""")
         print(json.dumps(info, ensure_ascii=False, indent=1))
 
-        await pg.screenshot(path=os.path.join(OUT, "v111-main-mobile.png"))
+        await pg.screenshot(path=os.path.join(OUT, "v111-main.png"))
 
         # stage 2 티라노 (도감에도 기록)
         await pg.evaluate("""(() => {
@@ -41,7 +41,7 @@ async def main():
         await pg.wait_for_timeout(1200)
         await pg.evaluate("try{closeEvoModal()}catch(e){}")
         await pg.wait_for_timeout(600)
-        await pg.screenshot(path=os.path.join(OUT, "v111-tyrano-stage2.png"))
+        await pg.screenshot(path=os.path.join(OUT, "v111-tyrano.png"))
 
         # 밥주기 3연타 연출
         await pg.evaluate("appData.profiles[0].berries = 9; renderProfile(0)")
