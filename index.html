@@ -156,6 +156,124 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       white-space: nowrap;
     }
 
+    /* v11.5 — 상단 아이콘 3개(동기화·소리·설정)만 남긴 단순 헤더 */
+    .top-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .top-icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .top-icon-btn:active { transform: scale(0.92); }
+
+    .top-icon-btn.sync-ok     { background: rgba(72, 187, 120, 0.85); }
+    .top-icon-btn.sync-warn   { background: rgba(237, 137, 36, 0.9); }
+    .top-icon-btn.sync-fail   { background: rgba(229, 62, 62, 0.9); }
+    .top-icon-btn.sync-pulling,
+    .top-icon-btn.sync-pushing { animation: pulse 1.1s infinite; }
+
+    .top-icon-settings {
+      background: rgba(0,0,0,0.28);
+      font-size: 17px;
+    }
+
+    /* v11.5 — 무대 위 작은 행동 아이콘 (탐험 · 파트너) */
+    .stage-hud {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 6px;
+      z-index: 6;
+    }
+
+    .stage-hud-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+      font-size: 17px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .stage-hud-btn:active { transform: scale(0.9); }
+
+    /* v11.5 — 설정 안 빠른 메뉴 */
+    .settings-quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .settings-quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      background: #F7FAFC;
+      color: #2D3748;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .settings-quick-btn .sq-ico { font-size: 19px; line-height: 1.1; }
+    .settings-quick-btn:active { background: #EDF2F7; }
+
+    .settings-sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin: 8px 0 12px;
+      border-radius: 12px;
+      background: #F0FFF4;
+      border: 1px solid #C6F6D5;
+      font-size: 11px;
+      font-weight: 700;
+      color: #22543D;
+    }
+
+    /* v11.5 — 형제 합체 기능 OFF: 메인 화면에서 합체 관련 요소를 깔끔하게 숨김 */
+    body.synergy-off #synergy-banner,
+    body.synergy-off #synergy-top-btn {
+      display: none !important;
+    }
+
     /* 세로 모드 전용 탭 스위처 */
     .portrait-tabs {
       display: flex;
@@ -1620,6 +1738,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       padding: 2px 8px;
       border-radius: 8px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 480px) {
+      .synergy-banner-box { padding: 6px 10px; }
+      .synergy-badge { font-size: 10px; padding: 2px 6px; }
+      .synergy-title { font-size: 12px; margin: 0 6px; }
+      .synergy-arrow { font-size: 10px; padding: 2px 6px; }
     }
 
     
@@ -4016,14 +4141,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     <!-- 상단 글로벌 바 -->
     <div class="header-bar">
       <div class="top-action-row">
-        <div class="app-title-badge"><span class="app-title-text">🐾 우리 집 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.3</span></div>
-        <button class="top-btn" id="mute-btn" onclick="v11ToggleMute()" aria-label="소리 끄기" title="소리 끄기" style="width:30px;height:30px;padding:0;margin-left:auto;margin-right:6px;border-radius:50%;justify-content:center;">🔊</button>
-        <div class="top-sync-btns">
-          <span class="sync-indicator-badge syncing" id="sync-status-badge" onclick="manualSyncNow()" title="터치하면 지금 바로 시트와 동기화합니다">🔄 첫 동기화 확인 중...</span>
-          <button class="top-btn synergy-top-btn" id="synergy-top-btn" onclick="openSynergyModal()" style="display: none; background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFD93D); color: #FFFFFF; font-weight: 900; animation: synergyPulse 1.5s infinite alternate; box-shadow: 0 0 12px rgba(255, 107, 107, 0.6); border: none;">⚡ 슈퍼 합체 출동!</button>
-          <button class="top-btn" onclick="openStatsModal()" style="background: linear-gradient(135deg, #3182CE, #2B6CB0); color: white; border: none; font-weight: 800;">📊 통계 리포트</button>
-          <button class="top-btn" onclick="openSyncModal()" style="background: linear-gradient(135deg, #2F855A, #276749); color: white; border: none; font-weight: 800;">💾 백업/복원</button>
-          <button class="top-btn" onclick="openAdminModal()" style="background: linear-gradient(135deg, #2D3748, #1A202C); color: #F6E05E; border: 1.5px solid #D69E2E; font-weight: 900; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">🛠️ 관리자 모드</button>
+        <div class="app-title-badge"><span class="app-title-text">🐾 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.5</span></div>
+        <div class="top-icon-row">
+          <button class="top-icon-btn" id="sync-status-badge" onclick="manualSyncNow()" title="터치하면 지금 바로 시트와 동기화합니다" aria-label="동기화 상태">☁️</button>
+          <button class="top-icon-btn" id="mute-btn" onclick="v11ToggleMute()" aria-label="소리 끄기" title="소리 끄기">🔊</button>
+          <button class="top-icon-btn top-icon-settings" id="settings-btn" onclick="openSyncModal()" aria-label="설정" title="설정 · 통계 · 백업/복원">⚙️</button>
         </div>
       </div>
 
@@ -4053,11 +4175,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           <div class="col-profile-title"><span class="child-avatar-img child-avatar-emoji avatar-c0" data-child-avatar="0" role="img" aria-label="첫째">👦</span> <span data-child-label="0">첫째 (7세)</span></div>
           <div class="col-stats-row">
             <span class="col-days-pill" id="days-0">🏠 1일째</span>
-            <button class="col-trophy-btn" onclick="openHallOfFame(0)">🏆 도감 (<span id="hof-count-0">0</span>)</button>
-            <button class="col-stats-btn" onclick="openStatsModal(0)">📊 통계</button>
-            <button class="col-stats-btn col-icon-btn" onclick="openExploreModal(0)" aria-label="탐험">🎒</button>
-            <button class="col-stats-btn col-icon-btn" id="btn-coupon-0" onclick="openCouponModal(0)" aria-label="소원상자">🎁</button>
-            <button class="col-stats-btn col-icon-btn" onclick="openPartnerSelect(0)" aria-label="파트너">🐾</button>
+            <button class="col-trophy-btn" onclick="openHallOfFame(0)">🏆 도감 <span id="hof-count-0">0</span></button>
           </div>
         </div>
 
@@ -4081,6 +4199,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="sc-floor"></span>
             <span class="sc-night"></span>
           </div>
+
+          <!-- v11.5 — 무대 위 작은 행동 아이콘 (탐험 · 파트너) -->
+          <div class="stage-hud">
+            <button class="stage-hud-btn" onclick="openExploreModal(0)" aria-label="탐험" title="탐험">🎒</button>
+            <button class="stage-hud-btn" onclick="openPartnerSelect(0)" aria-label="파트너" title="파트너">🐾</button>
+          </div>
+
           <div class="stage-figure">
             <div class="speech-slot">
               <div class="pokemon-speech" id="speech-0">안녕! 오늘도 힘차게 출동! ✨</div>
@@ -4133,9 +4258,6 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <button class="btn-manage" onclick="openManageModal(0)">⚙️ 미션 관리</button>
           </div>
           <div class="quest-list" id="quest-list-0"></div>
-          <div style="text-align: center; margin-top: 8px;">
-            <button style="background: none; border: none; color: #A0AEC0; font-size: 10px; cursor: pointer; text-decoration: underline;" onclick="resetQuestsPrompt(0)">🔄 오늘 미션 새로고침</button>
-          </div>
         </div>
       </div>
 
@@ -4145,11 +4267,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           <div class="col-profile-title"><span class="child-avatar-img child-avatar-emoji avatar-c1" data-child-avatar="1" role="img" aria-label="둘째">🧒</span> <span data-child-label="1">둘째 (3세)</span></div>
           <div class="col-stats-row">
             <span class="col-days-pill" id="days-1">🏠 1일째</span>
-            <button class="col-trophy-btn" onclick="openHallOfFame(1)">🏆 도감 (<span id="hof-count-1">0</span>)</button>
-            <button class="col-stats-btn" onclick="openStatsModal(1)">📊 통계</button>
-            <button class="col-stats-btn col-icon-btn" onclick="openExploreModal(1)" aria-label="탐험">🎒</button>
-            <button class="col-stats-btn col-icon-btn" id="btn-coupon-1" onclick="openCouponModal(1)" aria-label="소원상자">🎁</button>
-            <button class="col-stats-btn col-icon-btn" onclick="openPartnerSelect(1)" aria-label="파트너">🐾</button>
+            <button class="col-trophy-btn" onclick="openHallOfFame(1)">🏆 도감 <span id="hof-count-1">0</span></button>
           </div>
         </div>
 
@@ -4173,6 +4291,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="sc-floor"></span>
             <span class="sc-night"></span>
           </div>
+
+          <!-- v11.5 — 무대 위 작은 행동 아이콘 (탐험 · 파트너) -->
+          <div class="stage-hud">
+            <button class="stage-hud-btn" onclick="openExploreModal(1)" aria-label="탐험" title="탐험">🎒</button>
+            <button class="stage-hud-btn" onclick="openPartnerSelect(1)" aria-label="파트너" title="파트너">🐾</button>
+          </div>
+
           <div class="stage-figure">
             <div class="speech-slot">
               <div class="pokemon-speech" id="speech-1">부릉부릉! 출동 준비 완료! 🚜</div>
@@ -4225,9 +4350,6 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <button class="btn-manage" onclick="openManageModal(1)">⚙️ 미션 관리</button>
           </div>
           <div class="quest-list" id="quest-list-1"></div>
-          <div style="text-align: center; margin-top: 8px;">
-            <button style="background: none; border: none; color: #A0AEC0; font-size: 10px; cursor: pointer; text-decoration: underline;" onclick="resetQuestsPrompt(1)">🔄 오늘 미션 새로고침</button>
-          </div>
         </div>
       </div>
 
@@ -4301,10 +4423,36 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
   <!-- 💾 타임머신 백업 & 안심 복원 센터 모달 -->
   <div class="modal-overlay" id="sync-modal">
     <div class="modal-box" style="max-width: 480px; text-align: left; background: #FFFFFF; border-radius: 20px; padding: 20px 18px;">
-      <div style="text-align: center; margin-bottom: 12px;">
-        <div style="font-size: 28px;">💾⏱️🛡️</div>
-        <div style="font-size: 18px; font-weight: 900; color: #2D3748; margin: 3px 0;">타임머신 백업 & 안심 복원 센터</div>
-        <div style="font-size: 11.5px; color: #718096;">소중한 아이들의 성장 기록을 언제든 1초 만에 저장하고 되돌릴 수 있습니다.</div>
+      <div style="text-align: center; margin-bottom: 10px;">
+        <div style="font-size: 26px;">⚙️</div>
+        <div style="font-size: 18px; font-weight: 900; color: #2D3748; margin: 3px 0;">설정</div>
+        <div style="font-size: 11.5px; color: #718096;">통계 · 소원 상자 · 관리자 · 백업을 여기서 한 번에.</div>
+      </div>
+
+      <!-- 0. 빠른 메뉴 (예전 상단 버튼을 여기로 모음) -->
+      <div class="settings-quick">
+        <button class="settings-quick-btn" onclick="closeSyncModal();openStatsModal(appData.activeProfile)"><span class="sq-ico">📊</span><span>통계</span></button>
+        <button class="settings-quick-btn" onclick="closeSyncModal();openCouponModal(appData.activeProfile)"><span class="sq-ico">🎁</span><span>소원 상자</span></button>
+        <button class="settings-quick-btn" onclick="closeSyncModal();openAdminModal()"><span class="sq-ico">🛠️</span><span>관리자</span></button>
+      </div>
+
+      <!-- 0-1. 형제 합체 기능 ON/OFF -->
+      <div class="switch-row" style="margin-top: 0;">
+        <div style="text-align: left;">
+          <div style="font-size: 13px; font-weight: 800; color: #2D3748;">🤝 형제 합체 기능</div>
+          <div style="font-size: 11px; color: #718096;">끄면 메인 화면의 합체 배너가 사라져 더 단순해집니다</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="synergy-enable-toggle" onchange="toggleSynergySetting(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div id="synergy-enable-status" style="font-size: 10.5px; color: #4A5568; font-weight: 700; margin: -2px 2px 10px;"></div>
+
+      <!-- 0-2. 동기화 상태 -->
+      <div class="settings-sync-row">
+        <span id="sync-status-text">☁️ 동기화 상태 확인 중…</span>
+        <button class="top-btn" onclick="manualSyncNow()" style="background: #3182CE; color: white; flex-shrink: 0;">지금 동기화</button>
       </div>
 
       <!-- 1. 원클릭 수동 백업 -->
@@ -4411,7 +4559,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       <!-- 4-1. 앱 버전 & 캐시 새로고침 -->
       <div style="background: #F7FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.3</span>
+          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.5</span>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button class="top-btn" onclick="forceUpdateApp()" style="background: #3182CE; color: white;">🔄 최신 버전 새로고침</button>
             <button class="top-btn" onclick="openEmergencyRestoreModal()" style="background: #C05621; color: white;">🛡️ 응급 성장 복구</button>
@@ -4607,6 +4755,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       </div>
 
       <button class="btn-confirm" onclick="saveManageSettings()">설정 완료</button>
+      <button onclick="resetManageQuestsFromModal()" style="width: 100%; margin-top: 6px; padding: 7px; background: none; border: none; color: #A0AEC0; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">🔄 오늘 미션 체크 모두 새로고침</button>
     </div>
   </div>
 
@@ -5747,6 +5896,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     let appData = {
       activeProfile: 0,
       sheetsSyncUrl: DEFAULT_SHEETS_SYNC_URL,
+      synergyEnabled: true,
+      synergyEnabledAt: 0,
       profiles: [
         {
           name: DEFAULT_CHILD_NAMES[0],
@@ -5847,8 +5998,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
-    const APP_VERSION = 'v11.3';
-    const APP_BUILD = '2026-12-06 21:05';
+    const APP_VERSION = 'v11.5';
+    const APP_BUILD = '2026-12-06 22:40';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
@@ -6018,6 +6169,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         profiles: [p0, p1],
         questVersion: d.questVersion || '20261112_custom_v1',
         synergyDate: d.synergyDate || '',
+        synergyEnabled: (d.synergyEnabled === false) ? false : true,
+        synergyEnabledAt: toNum(d.synergyEnabledAt, 0),
         updatedAt: toNum(d.updatedAt, 0),
         cloudSnapshots: Array.isArray(d.cloudSnapshots) ? d.cloudSnapshots.filter(function (s) { return s && s.id; }) : [],
         schemaVersion: SCHEMA_VERSION
@@ -6393,6 +6546,15 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       // (8) 형제 합체: 더 최근 날짜 유지
       if (R.synergyDate && R.synergyDate > L.synergyDate) { L.synergyDate = R.synergyDate; changed = true; }
 
+      // (8-1) 형제 합체 기능 ON/OFF: 마지막으로 손댄 기기(synergyEnabledAt)의 선택을 따릅니다.
+      const lSynAt = toNum(L.synergyEnabledAt, 0);
+      const rSynAt = toNum(R.synergyEnabledAt, 0);
+      if (rSynAt > lSynAt) {
+        if (L.synergyEnabled !== R.synergyEnabled) changed = true;
+        L.synergyEnabled = R.synergyEnabled;
+      }
+      L.synergyEnabledAt = Math.max(lSynAt, rSynAt);
+
       // (9) 백업 스냅샷: id 합집합 (최신 5개)
       const mergedSnaps = mergeSnapshotLists(L.cloudSnapshots, R.cloudSnapshots);
       if (JSON.stringify(mergedSnaps) !== JSON.stringify(L.cloudSnapshots)) { L.cloudSnapshots = mergedSnaps; changed = true; }
@@ -6491,18 +6653,23 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     function setSyncBadge(state, text) {
       syncState = state;
       const badge = document.getElementById('sync-status-badge');
-      if (!badge) return;
       const table = {
-        pulling: ['sync-indicator-badge syncing', '🔄 동기화 중...'],
-        pushing: ['sync-indicator-badge syncing', '☁️ 시트 저장 중...'],
-        ok: ['sync-indicator-badge success', text || '🟢 동기화 완료'],
-        warn: ['sync-indicator-badge warn', text || '⚠️ 시트 연결 지연 (기기에 저장됨)'],
-        fail: ['sync-indicator-badge error', text || '⚠️ 저장 실패 (재시도 필요)']
+        pulling: ['sync-pulling', '🔄', '🔄 동기화 중...'],
+        pushing: ['sync-pushing', '☁️', '☁️ 시트 저장 중...'],
+        ok: ['sync-ok', '✅', text || '🟢 동기화 완료'],
+        warn: ['sync-warn', '⚠️', text || '⚠️ 시트 연결 지연 (기기에 저장됨)'],
+        fail: ['sync-fail', '❗', text || '⚠️ 저장 실패 (재시도 필요)']
       };
       const row = table[state] || table.ok;
-      badge.className = row[0];
-      badge.innerText = row[1];
-      badge.title = '터치하면 지금 바로 시트와 동기화합니다';
+      // v11.5 — 상단은 아이콘만. 자세한 문장은 설정 화면(#sync-status-text)에 그대로 보여 줍니다.
+      if (badge) {
+        badge.className = 'top-icon-btn ' + row[0];
+        badge.innerText = row[1];
+        badge.setAttribute('aria-label', row[2]);
+        badge.title = row[2] + ' · 터치하면 지금 바로 시트와 동기화합니다';
+      }
+      const txt = document.getElementById('sync-status-text');
+      if (txt) txt.innerText = row[2];
     }
 
     // 기존 호출부 호환용
@@ -9015,6 +9182,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       document.getElementById('backup-code-text').value = '';
       applyChildNames();
       syncChildNameInputs();
+      applySynergyVisibility();
       broadcastVersion();
       renderSnapshotList();
       document.getElementById('sync-modal').classList.add('active');
@@ -9429,6 +9597,12 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     function closeManageModal() {
       document.getElementById('manage-modal').classList.remove('active');
       resumeDeferredPull();
+    }
+
+    // 미션 관리 모달 안의 '오늘 미션 새로고침' — 모달을 닫지 않고 바로 반영
+    function resetManageQuestsFromModal() {
+      resetQuestsPrompt(targetManagePIdx);
+      try { renderManageList(); } catch (e) {}
     }
 
     function resetQuestsPrompt(pIdx) {
@@ -9847,7 +10021,49 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // ⚡ 형제 슈퍼 합체 시스템 (가로/세로 듀얼 시너지)
     // =========================================================================
+    // v11.5 — 형제 합체 기능 ON/OFF를 화면 전체에 반영합니다.
+    //   OFF면 배너·버튼을 CSS(!important)와 인라인 양쪽에서 숨겨 빈 공간 없이 정리합니다.
+    function applySynergyVisibility() {
+      const on = (appData.synergyEnabled !== false);
+      try { document.body.classList.toggle('synergy-off', !on); } catch (e) {}
+      const banner = document.getElementById('synergy-banner');
+      const topBtn = document.getElementById('synergy-top-btn');
+      if (!on) {
+        if (banner) banner.style.display = 'none';
+        if (topBtn) topBtn.style.display = 'none';
+      }
+      const toggle = document.getElementById('synergy-enable-toggle');
+      if (toggle) toggle.checked = on;
+      return on;
+    }
+
+    // 설정 화면의 🤝 형제 합체 기능 스위치
+    function toggleSynergySetting(on) {
+      const next = !!on;
+      const status = document.getElementById('synergy-enable-status');
+      if (appData.synergyEnabled === next) {
+        applySynergyVisibility();
+        return;
+      }
+      appData.synergyEnabled = next;
+      appData.synergyEnabledAt = nextStamp();
+      saveData();
+      applySynergyVisibility();
+      checkBrotherSynergyCondition();
+      if (status) {
+        status.innerText = next
+          ? '✅ 형제 합체 기능을 켰습니다. 메인 화면에 합체 배너가 다시 보입니다.'
+          : '🚫 형제 합체 기능을 껐습니다. 메인 화면이 더 단순해집니다.';
+      }
+    }
+
     function checkBrotherSynergyCondition() {
+      // v11.5 — 기능이 꺼져 있으면 배너·버튼을 그리지 않고 바로 숨깁니다.
+      if (appData.synergyEnabled === false) {
+        applySynergyVisibility();
+        return;
+      }
+      document.body.classList.remove('synergy-off');
       const p0 = appData.profiles && appData.profiles[0];
       const p1 = appData.profiles && appData.profiles[1];
       if (!p0 || !p1) return;
@@ -9871,7 +10087,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           banner.style.animation = 'none';
           if (titleEl) {
             titleEl.style.color = '#FFFFFF';
-            titleEl.innerText = '✨ 오늘 형제 합체 완료! 환상의 호흡 발동 중! (터치하여 다시보기)';
+            titleEl.innerText = '✨ 오늘 합체 완료! (터치하면 다시보기)';
           }
           if (arrowEl) {
             arrowEl.innerText = '축하 보기 ✨';
@@ -9891,10 +10107,10 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           banner.style.animation = 'synergyPulse 1.6s infinite alternate';
           if (titleEl) {
             titleEl.style.color = '#FFFFFF';
-            titleEl.innerText = `⚡ ${childName(0)} & ${childName(1)} 형제 슈퍼 합체 충전 완료! 지금 바로 터치! ⚡`;
+            titleEl.innerText = `${childName(0)} & ${childName(1)} 합체 충전 완료!`;
           }
           if (arrowEl) {
-            arrowEl.innerText = '🔥 지금 합체 터치! 👉';
+            arrowEl.innerText = '🔥 지금 합체 👉';
             arrowEl.style.background = '#FFFFFF';
             arrowEl.style.color = '#E53E3E';
             arrowEl.style.padding = '4px 10px';
@@ -9913,7 +10129,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           if (titleEl) {
             titleEl.style.color = '#718096';
             titleEl.style.textShadow = 'none';
-            titleEl.innerText = `🤝 형제 합체까지: ${childName(0)} (${q0Done}/2) · ${childName(1)} (${q1Done}/2)`;
+            titleEl.innerText = `합체까지 ${childName(0)} ${q0Done}/2 · ${childName(1)} ${q1Done}/2`;
           }
           if (arrowEl) {
             arrowEl.innerText = '충전 중 ⏳';
@@ -9929,6 +10145,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
     function openSynergyModal() {
+      // v11.5 — 기능이 꺼져 있으면 열리지 않습니다 (배너도 숨겨져 있음).
+      if (appData.synergyEnabled === false) return;
       const p0 = appData.profiles[0];
       const p1 = appData.profiles[1];
       const q0Done = p0.quests ? p0.quests.filter(q => q.completed).length : 0;
