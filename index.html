@@ -681,8 +681,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       overflow: hidden;
     }
 
-    .quest-section > .section-header,
-    .quest-section > div:last-child {
+    /* v11.5.1: 예전 '오늘 미션 새로고침' 푸터(v11.5에서 모달로 이동·삭제)를 위한
+       `div:last-child` 선택자가 이제 미션 목록(.quest-list)까지 잡아 flex:0 0 auto로
+       고정해 버려, 목록이 섹션 높이를 넘겨 잘리고 스크롤이 안 됐습니다.
+       머리글만 고정하고 목록은 남은 높이를 채우도록 선택자를 좁혔습니다. */
+    .quest-section > .section-header {
       flex: 0 0 auto;
     }
 
@@ -725,14 +728,18 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       display: flex;
       flex-direction: column;
       gap: 8px;
-      /* v11.2: 미션 목록만 스크롤 (무대·미션 헤더는 화면에 고정) */
+      /* v11.2: 미션 목록만 스크롤 (무대·미션 헤더는 화면에 고정)
+         v11.5.1: flex-basis 0% — 목록이 항상 남은 높이만 차지하고,
+         내용이 넘치면 목록 안에서 스크롤되도록 고정합니다. */
       flex: 1 1 auto;
+      flex-basis: 0%;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
-      padding-bottom: 2px;
+      /* 폰 하단 제스처 바에 마지막 미션이 가리지 않도록 안전 여백 */
+      padding-bottom: calc(2px + env(safe-area-inset-bottom, 0px));
     }
 
     .quest-card {
@@ -4141,7 +4148,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     <!-- 상단 글로벌 바 -->
     <div class="header-bar">
       <div class="top-action-row">
-        <div class="app-title-badge"><span class="app-title-text">🐾 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.5</span></div>
+        <div class="app-title-badge"><span class="app-title-text">🐾 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.5.1</span></div>
         <div class="top-icon-row">
           <button class="top-icon-btn" id="sync-status-badge" onclick="manualSyncNow()" title="터치하면 지금 바로 시트와 동기화합니다" aria-label="동기화 상태">☁️</button>
           <button class="top-icon-btn" id="mute-btn" onclick="v11ToggleMute()" aria-label="소리 끄기" title="소리 끄기">🔊</button>
@@ -4559,7 +4566,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       <!-- 4-1. 앱 버전 & 캐시 새로고침 -->
       <div style="background: #F7FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.5</span>
+          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.5.1</span>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button class="top-btn" onclick="forceUpdateApp()" style="background: #3182CE; color: white;">🔄 최신 버전 새로고침</button>
             <button class="top-btn" onclick="openEmergencyRestoreModal()" style="background: #C05621; color: white;">🛡️ 응급 성장 복구</button>
@@ -5998,8 +6005,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
-    const APP_VERSION = 'v11.5';
-    const APP_BUILD = '2026-12-06 22:40';
+    const APP_VERSION = 'v11.5.1';
+    const APP_BUILD = '2026-12-06 23:10';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
