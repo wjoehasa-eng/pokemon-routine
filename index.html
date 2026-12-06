@@ -3497,9 +3497,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         justify-content: center;
         align-items: center;
         gap: 12px;
-        padding: 8px 16px 10px;
-        --char: min(32vh, 258px);
+        padding: 6px 16px 8px;
+        --char: min(34vh, 272px);
       }
+      .stage-summary { padding: 2px 14px; }
+      .stage-actionbar { padding: 5px 14px 6px; }
       .stage-figure { width: auto; flex: 0 0 auto; position: static; }
       .stage-info { width: auto; flex: 1 1 auto; min-width: 0; max-width: 270px; }
       .stage .pokemon-name-tag { max-width: 100%; }
@@ -5414,7 +5416,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
     const APP_VERSION = 'v11.2';
-    const APP_BUILD = '2026-12-06 20:55';
+    const APP_BUILD = '2026-12-06 21:05';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
