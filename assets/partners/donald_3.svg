@@ -45,12 +45,12 @@
 <path d="M 256 78 L 256 104" fill="none" stroke="#1D3A6E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 238 82 Q 256 90 274 82" fill="none" stroke="#1D3A6E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="256" cy="100" r="8" fill="#1D3A6E" stroke="#1e1b4b" stroke-width="3"/>
-<ellipse cx="256" cy="132" rx="104" ry="26" fill="#FFFDF6" stroke="#1e1b4b" stroke-width="9"/>
-<path d="M 176 128 Q 180 46 256 40 Q 332 46 336 128 Z" fill="#FFFDF6" stroke="#1e1b4b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 176 132 Q 256 152 336 132 Q 316 166 256 168 Q 196 166 176 132 Z" fill="#2A2E3A" stroke="#1e1b4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 176 128 Q 256 110 336 128 Q 256 146 176 128 Z" fill="#FFC93C" stroke="#1e1b4b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="256" cy="96" r="13" fill="#FFC93C" stroke="#1e1b4b" stroke-width="5"/>
-<path d="M 246 96 L 266 96" fill="none" stroke="#1D3A6E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="256" cy="108" rx="104" ry="24" fill="#FFFDF6" stroke="#1e1b4b" stroke-width="9"/>
+<path d="M 176 104 Q 180 22 256 16 Q 332 22 336 104 Z" fill="#FFFDF6" stroke="#1e1b4b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 176 108 Q 256 128 336 108 Q 316 142 256 144 Q 196 142 176 108 Z" fill="#2A2E3A" stroke="#1e1b4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 176 104 Q 256 86 336 104 Q 256 122 176 104 Z" fill="#FFC93C" stroke="#1e1b4b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="256" cy="72" r="13" fill="#FFC93C" stroke="#1e1b4b" stroke-width="5"/>
+<path d="M 246 72 L 266 72" fill="none" stroke="#1D3A6E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 372 316 C 406 308 434 316 448 334 C 450 374 430 406 404 424 C 378 406 362 374 366 334 Z" fill="#1D3A6E" stroke="#1e1b4b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 380 324 C 408 318 430 324 440 338 C 442 370 426 396 404 412 C 382 396 370 370 374 340 Z" fill="#3A5C96"/>
 <path d="M 404 344 L 404 388" fill="none" stroke="#FFC93C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
