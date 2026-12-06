@@ -3375,7 +3375,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     <!-- 상단 글로벌 바 -->
     <div class="header-bar">
       <div class="top-action-row">
-        <div class="app-title-badge"><span class="app-title-text">🐾 우리 집 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.3</span></div>
+        <div class="app-title-badge"><span class="app-title-text">🐾 우리 집 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v11.2</span></div>
         <button class="top-btn" id="mute-btn" onclick="v11ToggleMute()" aria-label="소리 끄기" title="소리 끄기" style="width:30px;height:30px;padding:0;margin-left:auto;margin-right:6px;border-radius:50%;justify-content:center;">🔊</button>
         <div class="top-sync-btns">
           <span class="sync-indicator-badge syncing" id="sync-status-badge" onclick="manualSyncNow()" title="터치하면 지금 바로 시트와 동기화합니다">🔄 첫 동기화 확인 중...</span>
@@ -3744,7 +3744,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       <!-- 4-1. 앱 버전 & 캐시 새로고침 -->
       <div style="background: #F7FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.3</span>
+          <span id="app-version-label" style="font-size: 11px; font-weight: 800; color: #4A5568;">앱 버전 v11.2</span>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button class="top-btn" onclick="forceUpdateApp()" style="background: #3182CE; color: white;">🔄 최신 버전 새로고침</button>
             <button class="top-btn" onclick="openEmergencyRestoreModal()" style="background: #C05621; color: white;">🛡️ 응급 성장 복구</button>
@@ -4226,9 +4226,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6AD55',
         dialogueType: 'excavator',
         species: [
-          { name: '꼬마 포크레인', img: 'assets/partners/excavator_1.webp?v=101', art: true },
-          { name: '드릴 파워 굴착기', img: 'assets/partners/excavator_2.webp?v=101', art: true },
-          { name: '포크레인 킹 로봇', img: 'assets/partners/excavator_3.webp?v=101', art: true }
+          { name: '꼬마 포크레인', img: 'assets/partners/excavator_1.svg?v=111', art: true },
+          { name: '드릴 파워 굴착기', img: 'assets/partners/excavator_2.svg?v=111', art: true },
+          { name: '포크레인 킹 로봇', img: 'assets/partners/excavator_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4238,9 +4238,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#63B3ED',
         dialogueType: 'mixer',
         species: [
-          { name: '꼬마 레미콘', img: 'assets/partners/mixer_1.webp?v=101', art: true },
-          { name: '빙글빙글 메가 레미콘', img: 'assets/partners/mixer_2.webp?v=101', art: true },
-          { name: '레미콘 스피너 로봇', img: 'assets/partners/mixer_3.webp?v=101', art: true }
+          { name: '꼬마 레미콘', isCustomSvg: 'mixer_baby' },
+          { name: '빙글빙글 메가 레미콘', isCustomSvg: 'mixer_mid' },
+          { name: '레미콘 스피너 로봇', isCustomSvg: 'mixer_robot' }
         ]
       },
       {
@@ -4250,9 +4250,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ECC94B',
         dialogueType: 'crane',
         species: [
-          { name: '꼬마 크레인', img: 'assets/partners/crane_1.webp?v=101', art: true },
-          { name: '롱 암 메가 크레인', img: 'assets/partners/crane_2.webp?v=101', art: true },
-          { name: '스카이 크레인 가디언', img: 'assets/partners/crane_3.webp?v=101', art: true }
+          { name: '꼬마 크레인', isCustomSvg: 'crane_baby' },
+          { name: '롱 암 메가 크레인', isCustomSvg: 'crane_mid' },
+          { name: '스카이 크레인 가디언', isCustomSvg: 'crane_robot' }
         ]
       },
       {
@@ -4262,9 +4262,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#68D391',
         dialogueType: 'tractor',
         species: [
-          { name: '꼬마 트랙터', img: 'assets/partners/tractor_1.webp?v=101', art: true },
-          { name: '몬스터 바퀴 트랙터', img: 'assets/partners/tractor_2.webp?v=101', art: true },
-          { name: '하이퍼 트랙터 킹', img: 'assets/partners/tractor_3.webp?v=101', art: true }
+          { name: '꼬마 트랙터', isCustomSvg: 'tractor_baby' },
+          { name: '몬스터 바퀴 트랙터', isCustomSvg: 'tractor_mid' },
+          { name: '하이퍼 트랙터 킹', isCustomSvg: 'tractor_robot' }
         ]
       },
       {
@@ -4274,9 +4274,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FEB2B2',
         dialogueType: 'dump',
         species: [
-          { name: '꼬마 덤프', img: 'assets/partners/dumptruck_1.webp?v=101', art: true },
-          { name: '슈퍼 메가 덤프', img: 'assets/partners/dumptruck_2.webp?v=101', art: true },
-          { name: '덤프 타이탄 로봇', img: 'assets/partners/dumptruck_3.webp?v=101', art: true }
+          { name: '꼬마 덤프', img: 'assets/partners/dumptruck_1.svg?v=111', art: true },
+          { name: '슈퍼 메가 덤프', img: 'assets/partners/dumptruck_2.svg?v=111', art: true },
+          { name: '덤프 타이탄 로봇', img: 'assets/partners/dumptruck_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4286,9 +4286,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6E05E',
         dialogueType: 'bulldozer',
         species: [
-          { name: '꼬마 불도저', img: 'assets/partners/bulldozer_1.webp?v=101', art: true },
-          { name: '강철 블레이드 불도저', img: 'assets/partners/bulldozer_2.webp?v=101', art: true },
-          { name: '불도저 블래스터 로봇', img: 'assets/partners/bulldozer_3.webp?v=101', art: true }
+          { name: '꼬마 불도저', isCustomSvg: 'bulldozer_baby' },
+          { name: '강철 블레이드 불도저', isCustomSvg: 'bulldozer_mid' },
+          { name: '불도저 블래스터 로봇', isCustomSvg: 'bulldozer_robot' }
         ]
       },
       {
@@ -4298,9 +4298,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#CBD5E0',
         dialogueType: 'roller',
         species: [
-          { name: '꼬마 로드롤러', img: 'assets/partners/roller_1.webp?v=101', art: true },
-          { name: '쿵쾅 진동 메가 롤러', img: 'assets/partners/roller_2.webp?v=101', art: true },
-          { name: '그라운드 롤러 마스터', img: 'assets/partners/roller_3.webp?v=101', art: true }
+          { name: '꼬마 로드롤러', isCustomSvg: 'roller_baby' },
+          { name: '쿵쾅 진동 메가 롤러', isCustomSvg: 'roller_mid' },
+          { name: '그라운드 롤러 마스터', isCustomSvg: 'roller_robot' }
         ]
       },
       {
@@ -4310,9 +4310,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ED8936',
         dialogueType: 'forklift',
         species: [
-          { name: '꼬마 지게차', img: 'assets/partners/forklift_1.webp?v=101', art: true },
-          { name: '번쩍 파워 리프트', img: 'assets/partners/forklift_2.webp?v=101', art: true },
-          { name: '하이퍼 포크리프트 로봇', img: 'assets/partners/forklift_3.webp?v=101', art: true }
+          { name: '꼬마 지게차', isCustomSvg: 'forklift_baby' },
+          { name: '번쩍 파워 리프트', isCustomSvg: 'forklift_mid' },
+          { name: '하이퍼 포크리프트 로봇', isCustomSvg: 'forklift_robot' }
         ]
       },
       {
@@ -4322,9 +4322,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#D69E2E',
         dialogueType: 'loader',
         species: [
-          { name: '꼬마 휠로더', img: 'assets/partners/loader_1.webp?v=101', art: true },
-          { name: '거대 버킷 휠로더', img: 'assets/partners/loader_2.webp?v=101', art: true },
-          { name: '어스 로더 워리어', img: 'assets/partners/loader_3.webp?v=101', art: true }
+          { name: '꼬마 휠로더', isCustomSvg: 'loader_baby' },
+          { name: '거대 버킷 휠로더', isCustomSvg: 'loader_mid' },
+          { name: '어스 로더 워리어', isCustomSvg: 'loader_robot' }
         ]
       },
       {
@@ -4334,9 +4334,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FC8181',
         dialogueType: 'firetruck',
         species: [
-          { name: '꼬마 소방차', img: 'assets/partners/firetruck_1.webp?v=101', art: true },
-          { name: '메가 사다리 소방차', img: 'assets/partners/firetruck_2.webp?v=101', art: true },
-          { name: '하이퍼 레스큐 소방로봇', img: 'assets/partners/firetruck_3.webp?v=101', art: true }
+          { name: '꼬마 소방차', img: 'assets/partners/firetruck_1.svg?v=111', art: true },
+          { name: '메가 사다리 소방차', img: 'assets/partners/firetruck_2.svg?v=111', art: true },
+          { name: '하이퍼 레스큐 소방로봇', img: 'assets/partners/firetruck_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4346,9 +4346,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#90CDF4',
         dialogueType: 'police',
         species: [
-          { name: '꼬마 순찰차', img: 'assets/partners/police_1.webp?v=101', art: true },
-          { name: '고속 추격 패트롤카', img: 'assets/partners/police_2.webp?v=101', art: true },
-          { name: '저스티스 경찰로봇', img: 'assets/partners/police_3.webp?v=101', art: true }
+          { name: '꼬마 순찰차', img: 'assets/partners/police_1.svg?v=111', art: true },
+          { name: '고속 추격 패트롤카', img: 'assets/partners/police_2.svg?v=111', art: true },
+          { name: '저스티스 경찰로봇', img: 'assets/partners/police_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4358,9 +4358,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FED7D7',
         dialogueType: 'ambulance',
         species: [
-          { name: '꼬마 구급차', img: 'assets/partners/ambulance_1.webp?v=101', art: true },
-          { name: '슈퍼 앰뷸런스', img: 'assets/partners/ambulance_2.webp?v=101', art: true },
-          { name: '메디컬 레스큐 가디언', img: 'assets/partners/ambulance_3.webp?v=101', art: true }
+          { name: '꼬마 구급차', isCustomSvg: 'ambulance_baby' },
+          { name: '슈퍼 앰뷸런스', isCustomSvg: 'ambulance_mid' },
+          { name: '메디컬 레스큐 가디언', isCustomSvg: 'ambulance_robot' }
         ]
       },
 
@@ -4372,9 +4372,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#68D391',
         dialogueType: 'beast',
         species: [
-          { name: '꼬마 티라노', img: 'assets/partners/tyranno_1.webp?v=101', art: true },
-          { name: '가시뿔 파이터 티라노', img: 'assets/partners/tyranno_2.webp?v=101', art: true },
-          { name: '절대군주 티라노 킹', img: 'assets/partners/tyranno_3.webp?v=101', art: true }
+          { name: '꼬마 티라노', img: 'assets/partners/tyranno_1.svg?v=111', art: true },
+          { name: '가시뿔 파이터 티라노', img: 'assets/partners/tyranno_2.svg?v=111', art: true },
+          { name: '절대군주 티라노 킹', img: 'assets/partners/tyranno_3.svg?v=111', art: true }
         ]
       },
       {
@@ -4384,9 +4384,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ECC94B',
         dialogueType: 'beast',
         species: [
-          { name: '아기 심바 사자', img: 'assets/partners/lion_1.webp?v=101', art: true },
-          { name: '용맹한 청년 사자', img: 'assets/partners/lion_2.webp?v=101', art: true },
-          { name: '황금 갈기 사자왕', img: 'assets/partners/lion_3.webp?v=101', art: true }
+          { name: '아기 심바 사자', isCustomSvg: 'lion_baby' },
+          { name: '용맹한 청년 사자', isCustomSvg: 'lion_mid' },
+          { name: '황금 갈기 사자왕', isCustomSvg: 'lion_king' }
         ]
       },
 
@@ -4398,9 +4398,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBB6CE',
         dialogueType: 'cute',
         species: [
-          { name: '아기 방울 냥이', img: 'assets/partners/cat_fairy_1.webp?v=101', art: true },
-          { name: '딸기 모자 고양이', img: 'assets/partners/cat_fairy_2.webp?v=101', art: true },
-          { name: '천사 날개 마법냥이', img: 'assets/partners/cat_fairy_3.webp?v=101', art: true }
+          { name: '아기 방울 냥이', isCustomSvg: 'cat_baby' },
+          { name: '딸기 모자 고양이', isCustomSvg: 'cat_baby' },
+          { name: '천사 날개 마법냥이', isCustomSvg: 'cat_fairy' }
         ]
       },
       {
@@ -4410,9 +4410,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FED7AA',
         dialogueType: 'cute',
         species: [
-          { name: '아기 솜토끼', img: 'assets/partners/bunny_angel_1.webp?v=101', art: true },
-          { name: '당근 든 리본토끼', img: 'assets/partners/bunny_angel_2.webp?v=101', art: true },
-          { name: '무지개 달토끼 공주', img: 'assets/partners/bunny_angel_3.webp?v=101', art: true }
+          { name: '아기 솜토끼', isCustomSvg: 'bunny_baby' },
+          { name: '당근 든 리본토끼', isCustomSvg: 'bunny_baby' },
+          { name: '무지개 달토끼 공주', isCustomSvg: 'bunny_angel' }
         ]
       },
 
@@ -4582,9 +4582,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FEB2B2',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 미키', img: 'assets/partners/mickey_1.webp?v=101', art: true },
-          { name: '클래식 미키', img: 'assets/partners/mickey_2.webp?v=101', art: true },
-          { name: '마법사 미키', img: 'assets/partners/mickey_3.webp?v=101', art: true }
+          { name: '꼬마 미키', isCustomSvg: 'mickey_baby' },
+          { name: '클래식 미키', isCustomSvg: 'mickey_classic' },
+          { name: '마법사 미키', isCustomSvg: 'mickey_sorcerer' }
         ]
       },
       {
@@ -4594,9 +4594,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBB6CE',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 미니', img: 'assets/partners/minnie_1.webp?v=101', art: true },
-          { name: '클래식 미니', img: 'assets/partners/minnie_2.webp?v=101', art: true },
-          { name: '프린세스 미니', img: 'assets/partners/minnie_3.webp?v=101', art: true }
+          { name: '꼬마 미니', isCustomSvg: 'minnie_baby' },
+          { name: '클래식 미니', isCustomSvg: 'minnie_classic' },
+          { name: '프린세스 미니', isCustomSvg: 'minnie_princess' }
         ]
       },
       {
@@ -4606,9 +4606,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#90CDF4',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 도널드', img: 'assets/partners/donald_1.webp?v=101', art: true },
-          { name: '세일러 도널드', img: 'assets/partners/donald_2.webp?v=101', art: true },
-          { name: '캡틴 도널드', img: 'assets/partners/donald_3.webp?v=101', art: true }
+          { name: '꼬마 도널드', isCustomSvg: 'donald_baby' },
+          { name: '세일러 도널드', isCustomSvg: 'donald_classic' },
+          { name: '캡틴 도널드', isCustomSvg: 'donald_captain' }
         ]
       },
       {
@@ -4618,9 +4618,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#D6BCFA',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 데이지', img: 'assets/partners/daisy_1.webp?v=101', art: true },
-          { name: '리본 데이지', img: 'assets/partners/daisy_2.webp?v=101', art: true },
-          { name: '슈퍼스타 데이지', img: 'assets/partners/daisy_3.webp?v=101', art: true }
+          { name: '꼬마 데이지', isCustomSvg: 'daisy_baby' },
+          { name: '리본 데이지', isCustomSvg: 'daisy_classic' },
+          { name: '슈퍼스타 데이지', isCustomSvg: 'daisy_star' }
         ]
       },
       {
@@ -4630,9 +4630,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#9AE6B4',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 구피', img: 'assets/partners/goofy_1.webp?v=101', art: true },
-          { name: '유쾌한 구피', img: 'assets/partners/goofy_2.webp?v=101', art: true },
-          { name: '슈퍼 구피', img: 'assets/partners/goofy_3.webp?v=101', art: true }
+          { name: '꼬마 구피', isCustomSvg: 'goofy_baby' },
+          { name: '유쾌한 구피', isCustomSvg: 'goofy_classic' },
+          { name: '슈퍼 구피', isCustomSvg: 'goofy_super' }
         ]
       },
       {
@@ -4642,9 +4642,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBD38D',
         dialogueType: 'disney',
         species: [
-          { name: '아기 플루토', img: 'assets/partners/pluto_1.webp?v=101', art: true },
-          { name: '씩씩한 플루토', img: 'assets/partners/pluto_2.webp?v=101', art: true },
-          { name: '골든 플루토', img: 'assets/partners/pluto_3.webp?v=101', art: true }
+          { name: '아기 플루토', isCustomSvg: 'pluto_baby' },
+          { name: '씩씩한 플루토', isCustomSvg: 'pluto_classic' },
+          { name: '골든 플루토', isCustomSvg: 'pluto_golden' }
         ]
       }
     ];
@@ -5180,8 +5180,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
-    const APP_VERSION = 'v11.3';
-    const APP_BUILD = '2026-12-06 20:25';
+    const APP_VERSION = 'v11.2';
+    const APP_BUILD = '2026-12-06 20:45';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
