@@ -750,12 +750,12 @@ def donald_captain():
         d += ell(256 + s2 * 98, 366, 26, 42, NAVY, INK, 9, rot=s2 * 16)
     d += _duck_head(r=86, cy=198, angry=True)
     # 캡틴 모자
-    d += ell(256, 132, 104, 26, "#FFFDF6", INK, 9)
-    d += path("M 176 128 Q 180 46 256 40 Q 332 46 336 128 Z", "#FFFDF6", INK, 10)
-    d += path("M 176 132 Q 256 152 336 132 Q 316 166 256 168 Q 196 166 176 132 Z", "#2A2E3A", INK, 7)
-    d += path("M 176 128 Q 256 110 336 128 Q 256 146 176 128 Z", GOLD, INK, 6)
-    d += circ(256, 96, 13, GOLD, INK, 5)
-    d += path("M 246 96 L 266 96", "none", NAVY, 5)
+    d += ell(256, 108, 104, 24, "#FFFDF6", INK, 9)
+    d += path("M 176 104 Q 180 22 256 16 Q 332 22 336 104 Z", "#FFFDF6", INK, 10)
+    d += path("M 176 108 Q 256 128 336 108 Q 316 142 256 144 Q 196 142 176 108 Z", "#2A2E3A", INK, 7)
+    d += path("M 176 104 Q 256 86 336 104 Q 256 122 176 104 Z", GOLD, INK, 6)
+    d += circ(256, 72, 13, GOLD, INK, 5)
+    d += path("M 246 72 L 266 72", "none", NAVY, 5)
     # 닻 방패
     d += path("M 372 316 C 406 308 434 316 448 334 C 450 374 430 406 404 424 C 378 406 362 374 366 334 Z",
               NAVY, INK, 10)
