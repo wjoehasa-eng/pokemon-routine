@@ -1,5 +1,15 @@
 # 🐾 우리 집 포켓몬 루틴 다마고치
 
+## v11.3 (2026-12-06)
+
+- 🎨 **파트너 22종 × 3단계 = 66장 전부 2D 애니 셀 셰이딩 일러스트로 통일**
+  단순 도형(`isCustomSvg`) 17종 51장을 새로 제작(mixer·crane·tractor·bulldozer·roller·forklift·loader·
+  ambulance·lion·cat_fairy·bunny_angel·mickey·minnie·donald·daisy·goofy·pluto)하고, v11.1에서 SVG로
+  바뀌었던 핵심 5종(excavator·dumptruck·firetruck·police·tyranno) 15장은 v10.0 원본 WebP로 복원.
+- 512×512 · 투명 배경 · 여백 타이트 크롭 · WebP 35~90KB(아이패드 렉 방지), 이미지 캐시 버스팅 `?v=101`.
+- 생쥐 2종(미키·미니 계열)은 저작권 필터 때문에 **오리지널 회색 꼬마 생쥐** 디자인(빨간 스카프 →
+  빨간 재킷 → 남색 별무늬 마법사 로브 / 분홍 리본 → 프린세스 드레스). 이름·도감 구조는 그대로.
+
 아이들의 즐거운 생활 습관과 성장을 위한 인터랙티브 다마고치 웹앱입니다.
 
 ## v11.1 (2026-12-05)
