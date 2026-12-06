@@ -7750,10 +7750,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       } else {
         q.completed = false;
         q.at = stamp;
-        p.exp = Math.max(0, p.exp - q.exp);
+        const beforeLv = p.growthLevel || 0;
+        /* 경험치를 빼면 레벨도 함께 다시 계산합니다(레벨 다운 반영). */
+        removeExp(pIdx, q.exp);
         p.berries = Math.max(0, (p.berries || 0) - (q.berry || 1));
         p.totalHabitsDone = Math.max(0, (p.totalHabitsDone || 1) - 1);
-        speak(pIdx, "미션을 다시 도전 상태로 바꿨어!");
+        if ((p.growthLevel || 0) < beforeLv) speak(pIdx, `경험치가 줄어 Lv.${p.growthLevel}로 내려갔어. 다시 힘내자!`);
+        else speak(pIdx, "미션을 다시 도전 상태로 바꿨어!");
       }
 
       p.questsAt = stamp;
@@ -7793,6 +7796,34 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
     let activeModalPIdx = 0;
+
+    /* 경험치를 잃을 때 레벨도 함께 내립니다.
+       레벨까지 쌓인 경험치를 하나의 총합으로 보고 잃은 만큼 빼서 다시 단계를 계산합니다. */
+    function removeExp(pIdx, amount) {
+      const p = appData.profiles[pIdx];
+      if (!p) return;
+      const loss = Math.max(0, toNum(amount, 0));
+      if (!loss) return;
+      const maxLevel = GROWTH_STAGES.length - 1;
+      let lv = Math.max(0, Math.min(maxLevel, toNum(p.growthLevel, 0)));
+      let total = Math.max(0, toNum(p.exp, 0));
+      for (let i = 0; i < lv; i++) total += getStageSpec(i, p).maxExp;
+      total = Math.max(0, total - loss);
+      let newLv = 0, rest = total, guard = 0;
+      while (guard++ < 60 && newLv < maxLevel) {
+        const st = getStageSpec(newLv, p);
+        if (rest < st.maxExp) break;
+        rest -= st.maxExp;
+        newLv++;
+      }
+      if (newLv >= maxLevel) {
+        const top = getStageSpec(maxLevel, p);
+        if (rest >= top.maxExp) rest = top.maxExp - 1;
+      }
+      p.growthLevel = newLv;
+      p.exp = rest;
+      ensurePartnerHistory(p);
+    }
 
     // 🌟 v9.8 : 화면 전체 변신 섬광 + 대형 축하 배너
     let evoBurstTimer = null;
@@ -11626,6 +11657,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
     v11Init();
+
+    /* 홈 화면 설치(WebAPK)·오프라인 실행을 위한 서비스 워커 */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      });
+    }
 
   </script>
 </body>
