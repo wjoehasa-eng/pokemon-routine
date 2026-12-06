@@ -3334,6 +3334,211 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       .col-stats-row { flex-wrap: wrap; row-gap: 4px; }
     }
 
+    /* ============================================================
+       🦖 v11.2 — 무대 정리 & 캐릭터 대확대
+       · 행복도 배지 → 무대 밖 상단 요약 줄
+       · 밥주기 · 탐험 · 소원상자 · 파트너 → 무대 바로 아래 얇은 액션 바
+       · 무대 안은 캐릭터(훨씬 크게) + 이름/레벨/장비 + EXP 게이지만
+       ============================================================ */
+
+    /* 1) 무대 밖 상단 요약 줄 — 행복도 배지 */
+    .stage-summary {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 1px 10px;
+      background: #F7FAFC;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .stage-summary .companion-stat-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: #2B6CB0;
+      background: #FFFFFF;
+      border: 1px solid #BEE3F8;
+      padding: 1px 9px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    /* 2) 무대 바로 아래 얇은 액션 바 (버튼 기능·모양은 그대로) */
+    .stage-actionbar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 10px 5px;
+      background: #FFFFFF;
+      border-bottom: 2px dashed #CBD5E0;
+    }
+    .stage-actionbar .stage-actions {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    /* 3) 무대 안 구성 — 세로: [말풍선+캐릭터] 위, [이름/장비+EXP] 아래 */
+    .stage {
+      --char: min(42vw, 162px);
+      padding: 8px 10px 6px;
+      border-bottom: none;
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .stage-figure,
+    .stage-info {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+
+    .speech-slot {
+      position: relative;
+      z-index: 12;
+      flex: 0 0 auto;
+      width: 100%;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+    .pokemon-speech {
+      position: relative;
+      top: auto;
+      right: auto;
+      left: auto;
+      bottom: auto;
+      max-width: min(94%, 330px);
+      font-size: 10.5px;
+      line-height: 1.3;
+      text-align: center;
+      padding: 3px 10px;
+    }
+    .pokemon-speech::after {
+      left: 50%;
+      margin-left: -5px;
+    }
+
+    /* 4) 이름/레벨/장비 — 배지가 빠져 글자가 가릴 일이 없습니다 */
+    .stage .pokemon-name-tag {
+      width: 100%;
+      max-width: 360px;
+      padding: 0 2px;
+      gap: 1px;
+      margin-bottom: 2px;
+    }
+    .stage .pokemon-name-tag .sub-title {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      max-width: 100%;
+      margin: 1px 0 2px;
+    }
+
+    /* 5) 캐릭터 크기 — 모바일·아이패드 모두 눈에 띄게 확대 */
+    .stage .pokemon-wrapper {
+      width: var(--char);
+      height: var(--char);
+      min-width: 0;
+      flex: 0 0 auto;
+      margin-bottom: 4px;
+    }
+    .stage .pokemon-wrapper svg:not(.egg-svg) {
+      width: 92% !important;
+      height: 92% !important;
+    }
+    .stage .pokemon-wrapper svg.egg-svg {
+      width: 88% !important;
+      height: 88% !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+    .stage .pokemon-wrapper .pokemon-img {
+      max-width: 92%;
+      max-height: 92%;
+    }
+    .stage .pokemon-wrapper .pokemon-shadow {
+      width: 60%;
+      height: 13px;
+      bottom: 3px;
+    }
+    .stage .exp-container {
+      max-width: min(94%, 340px);
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 560px) {
+      .stage { --char: min(46vw, 216px); }
+      .stage-summary .companion-stat-pill { font-size: 12px; padding: 2px 11px; }
+    }
+    @media (min-width: 700px) {
+      .stage { --char: min(44vw, 356px); }
+      .stage-summary { padding: 3px 14px; }
+      .stage-summary .companion-stat-pill { font-size: 12.5px; padding: 3px 12px; }
+      .stage-actionbar { padding: 8px 14px 9px; }
+      .stage-actionbar .stage-actions { max-width: 420px; }
+      .speech-slot { height: 40px; }
+      .pokemon-speech { font-size: 13.5px; padding: 5px 16px; }
+    }
+    @media (min-width: 1400px) {
+      .stage { --char: min(30vw, 430px); }
+    }
+    /* 아이패드 가로 — 넓은 폭을 살려 캐릭터 옆에 이름/EXP를 두고 캐릭터를 더 키웁니다 */
+    @media (orientation: landscape) and (min-width: 900px) and (max-height: 900px) {
+      .stage {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px 10px;
+        --char: min(32vh, 258px);
+      }
+      .stage-figure { width: auto; flex: 0 0 auto; position: static; }
+      .stage-info { width: auto; flex: 1 1 auto; min-width: 0; max-width: 270px; }
+      .stage .pokemon-name-tag { max-width: 100%; }
+      .stage .name-title-row { flex-wrap: wrap; justify-content: center; row-gap: 3px; }
+      .stage .pokemon-name-tag .sub-title { font-size: 11.5px; }
+      /* 가로에서는 캐릭터 옆 오른쪽 위 빈 하늘에 말풍선을 띄웁니다 (자리 차지 0) */
+      .speech-slot {
+        position: absolute;
+        top: 4px;
+        right: 8px;
+        width: auto;
+        max-width: 58%;
+        height: auto;
+        justify-content: flex-end;
+      }
+    }
+    /* 폰 가로(높이 500 이하) */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .stage { --char: min(30vh, 132px); }
+      .speech-slot { height: 24px; }
+      .pokemon-speech { font-size: 10px; padding: 2px 8px; }
+      .stage-summary { padding: 1px 8px; }
+      .stage-summary .companion-stat-pill { font-size: 10px; padding: 1px 7px; }
+      .stage-actionbar { padding: 3px 8px 4px; }
+      .stage .pokemon-wrapper { margin-bottom: 2px; }
+    }
+    /* 높이가 짧은 폰 세로 */
+    @media (orientation: portrait) and (max-width: 560px) and (max-height: 760px) {
+      .stage { --char: min(38vw, 144px); }
+      .speech-slot { height: 24px; }
+    }
+    @media (orientation: portrait) and (max-width: 560px) and (max-height: 680px) {
+      .stage { --char: min(34vw, 118px); padding: 6px 8px 4px; }
+      .speech-slot { height: 22px; }
+      .stage .sub-title { font-size: 10px; }
+      .stage .pokemon-name-tag { margin-bottom: 1px; }
+      .stage .exp-container { margin-bottom: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .sc-motes i, .char-slot.v11-idle, .egg-halo, .egg-spark, .eh-emoji { animation: none !important; }
       .v11-shake, .v11-punch, .v11-flash { animation-duration: 0.01s !important; }
@@ -3418,6 +3623,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           </div>
         </div>
 
+        <!-- 🦖 v11.2 — 무대 밖 요약 줄 (행복도 배지) -->
+        <div class="stage-summary" id="summary-0">
+          <span class="companion-stat-pill" id="stat-pill-0">❤️ 행복도 100% · 습관 0개 완료</span>
+        </div>
+
         <div class="stage" id="stage-0" data-tier="1">
           <div class="scene" aria-hidden="true">
             <span class="sc-sun"></span>
@@ -3433,35 +3643,44 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="sc-floor"></span>
             <span class="sc-night"></span>
           </div>
-          <div class="pokemon-speech" id="speech-0">안녕! 오늘도 힘차게 출동! ✨</div>
-          <div class="pokemon-wrapper" onclick="petPokemon(0)">
-            <div class="pokemon-shadow"></div>
-            <div class="aura-ring" id="aura-0"></div>
-            <div id="disp-0" class="char-slot"></div>
-            <div class="accessory-layer" id="acc-0"></div>
-          </div>
-
-          <div class="pokemon-name-tag">
-            <div class="name-title-row">
-              <span class="crown-icon" id="crown-0">👑</span>
-              <span class="name-title" id="name-0">파이리</span>
-              <span class="stage-pill" id="stage-pill-0">기본형 (Lv.<span id="lv-0">1</span>)</span>
+          <div class="stage-figure">
+            <div class="speech-slot">
+              <div class="pokemon-speech" id="speech-0">안녕! 오늘도 힘차게 출동! ✨</div>
             </div>
-            <div id="part-tag-0" class="part-badge-tag" style="display:none;"></div>
-            <span class="sub-title" id="sub-0">꼬리의 불꽃이 활활!</span>
-            <span class="companion-stat-pill" id="stat-pill-0">❤️ 행복도 100% · 습관 0개 완료</span>
-          </div>
-
-          <div class="exp-container">
-            <div class="exp-labels">
-              <span id="exp-hint-0">다음 성장까지</span>
-              <span><span id="exp-cur-0">0</span> / <span id="exp-max-0">160</span> EXP</span>
-            </div>
-            <div class="exp-bar-bg">
-              <div class="exp-bar-fill" id="exp-bar-0"></div>
+            <div class="pokemon-wrapper" onclick="petPokemon(0)">
+              <div class="pokemon-shadow"></div>
+              <div class="aura-ring" id="aura-0"></div>
+              <div id="disp-0" class="char-slot"></div>
+              <div class="accessory-layer" id="acc-0"></div>
             </div>
           </div>
 
+          <div class="stage-info">
+            <div class="pokemon-name-tag">
+              <div class="name-title-row">
+                <span class="crown-icon" id="crown-0">👑</span>
+                <span class="name-title" id="name-0">파이리</span>
+                <span class="stage-pill" id="stage-pill-0">기본형 (Lv.<span id="lv-0">1</span>)</span>
+              </div>
+              <div id="part-tag-0" class="part-badge-tag" style="display:none;"></div>
+              <span class="sub-title" id="sub-0">꼬리의 불꽃이 활활!</span>
+            </div>
+
+            <div class="exp-container">
+              <div class="exp-labels">
+                <span id="exp-hint-0">다음 성장까지</span>
+                <span><span id="exp-cur-0">0</span> / <span id="exp-max-0">160</span> EXP</span>
+              </div>
+              <div class="exp-bar-bg">
+                <div class="exp-bar-fill" id="exp-bar-0"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 🦖 v11.2 — 무대 바로 아래 얇은 액션 바 (버튼 기능·디자인은 그대로) -->
+        <div class="stage-actionbar" id="actionbar-0">
           <div class="stage-actions">
             <button class="action-btn btn-feed" onclick="feedPokemon(0)">🍎 밥주기</button>
             <button class="action-btn btn-explore" onclick="openExploreModal(0)">🎒 탐험</button>
@@ -3497,6 +3716,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           </div>
         </div>
 
+        <!-- 🦖 v11.2 — 무대 밖 요약 줄 (행복도 배지) -->
+        <div class="stage-summary" id="summary-1">
+          <span class="companion-stat-pill" id="stat-pill-1">❤️ 행복도 100% · 습관 0개 완료</span>
+        </div>
+
         <div class="stage" id="stage-1" data-tier="1">
           <div class="scene" aria-hidden="true">
             <span class="sc-sun"></span>
@@ -3512,35 +3736,44 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="sc-floor"></span>
             <span class="sc-night"></span>
           </div>
-          <div class="pokemon-speech" id="speech-1">부릉부릉! 출동 준비 완료! 🚜</div>
-          <div class="pokemon-wrapper" onclick="petPokemon(1)">
-            <div class="pokemon-shadow"></div>
-            <div class="aura-ring" id="aura-1"></div>
-            <div id="disp-1" class="char-slot"></div>
-            <div class="accessory-layer" id="acc-1"></div>
-          </div>
-
-          <div class="pokemon-name-tag">
-            <div class="name-title-row">
-              <span class="crown-icon" id="crown-1">👑</span>
-              <span class="name-title" id="name-1">꼬마 포크레인</span>
-              <span class="stage-pill" id="stage-pill-1">기본형 (Lv.<span id="lv-1">1</span>)</span>
+          <div class="stage-figure">
+            <div class="speech-slot">
+              <div class="pokemon-speech" id="speech-1">부릉부릉! 출동 준비 완료! 🚜</div>
             </div>
-            <div id="part-tag-1" class="part-badge-tag" style="display:none;"></div>
-            <span class="sub-title" id="sub-1">흙을 번쩍 들어 올리는 씩씩한 굴착기!</span>
-            <span class="companion-stat-pill" id="stat-pill-1">❤️ 행복도 100% · 습관 0개 완료</span>
-          </div>
-
-          <div class="exp-container">
-            <div class="exp-labels">
-              <span id="exp-hint-1">다음 성장까지</span>
-              <span><span id="exp-cur-1">0</span> / <span id="exp-max-1">160</span> EXP</span>
-            </div>
-            <div class="exp-bar-bg">
-              <div class="exp-bar-fill" id="exp-bar-1"></div>
+            <div class="pokemon-wrapper" onclick="petPokemon(1)">
+              <div class="pokemon-shadow"></div>
+              <div class="aura-ring" id="aura-1"></div>
+              <div id="disp-1" class="char-slot"></div>
+              <div class="accessory-layer" id="acc-1"></div>
             </div>
           </div>
 
+          <div class="stage-info">
+            <div class="pokemon-name-tag">
+              <div class="name-title-row">
+                <span class="crown-icon" id="crown-1">👑</span>
+                <span class="name-title" id="name-1">꼬마 포크레인</span>
+                <span class="stage-pill" id="stage-pill-1">기본형 (Lv.<span id="lv-1">1</span>)</span>
+              </div>
+              <div id="part-tag-1" class="part-badge-tag" style="display:none;"></div>
+              <span class="sub-title" id="sub-1">흙을 번쩍 들어 올리는 씩씩한 굴착기!</span>
+            </div>
+
+            <div class="exp-container">
+              <div class="exp-labels">
+                <span id="exp-hint-1">다음 성장까지</span>
+                <span><span id="exp-cur-1">0</span> / <span id="exp-max-1">160</span> EXP</span>
+              </div>
+              <div class="exp-bar-bg">
+                <div class="exp-bar-fill" id="exp-bar-1"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 🦖 v11.2 — 무대 바로 아래 얇은 액션 바 (버튼 기능·디자인은 그대로) -->
+        <div class="stage-actionbar" id="actionbar-1">
           <div class="stage-actions">
             <button class="action-btn btn-feed" onclick="feedPokemon(1)">🍎 밥주기</button>
             <button class="action-btn btn-explore" onclick="openExploreModal(1)">🎒 탐험</button>
@@ -5181,7 +5414,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
     const APP_VERSION = 'v11.2';
-    const APP_BUILD = '2026-12-06 20:45';
+    const APP_BUILD = '2026-12-06 20:55';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
