@@ -3379,7 +3379,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
     /* 3) 무대 안 구성 — 세로: [말풍선+캐릭터] 위, [이름/장비+EXP] 아래 */
     .stage {
-      --char: min(42vw, 162px);
+      --char: min(52vw, 206px);
       padding: 8px 10px 6px;
       border-bottom: none;
       position: relative;
@@ -3475,11 +3475,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
     @media (min-width: 560px) {
-      .stage { --char: min(46vw, 216px); }
+      .stage { --char: min(50vw, 246px); }
       .stage-summary .companion-stat-pill { font-size: 12px; padding: 2px 11px; }
     }
     @media (min-width: 700px) {
-      .stage { --char: min(44vw, 356px); }
+      .stage { --char: min(48vw, 392px); }
       .stage-summary { padding: 3px 14px; }
       .stage-summary .companion-stat-pill { font-size: 12.5px; padding: 3px 12px; }
       .stage-actionbar { padding: 8px 14px 9px; }
@@ -3488,7 +3488,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       .pokemon-speech { font-size: 13.5px; padding: 5px 16px; }
     }
     @media (min-width: 1400px) {
-      .stage { --char: min(30vw, 430px); }
+      .stage { --char: min(32vw, 470px); }
     }
     /* 아이패드 가로 — 넓은 폭을 살려 캐릭터 옆에 이름/EXP를 두고 캐릭터를 더 키웁니다 */
     @media (orientation: landscape) and (min-width: 900px) and (max-height: 900px) {
@@ -3498,7 +3498,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         align-items: center;
         gap: 12px;
         padding: 6px 16px 8px;
-        --char: min(34vh, 272px);
+        --char: min(38vh, 306px);
       }
       .stage-summary { padding: 2px 14px; }
       .stage-actionbar { padding: 5px 14px 6px; }
@@ -3546,6 +3546,440 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       .v11-shake, .v11-punch, .v11-flash { animation-duration: 0.01s !important; }
     }
 
+    /* =====================================================================
+       v11.3 — 8단계 외형 변화 · 6단계 무대 배경 · 타격감 강화
+       · 애니메이션은 transform / opacity 만 사용 (iPadOS 렉 방지)
+       · left/right 애니메이션·상시 rAF 없음. 정적 그라데이션 + 일회성 키프레임.
+       ===================================================================== */
+
+    /* ---------- 6단계 무대 배경 ---------- */
+    .stage[data-scene] .sc-sun,
+    .stage[data-scene] .sc-cloud,
+    .stage[data-scene] .sc-hills,
+    .stage[data-scene] .sc-starfield,
+    .stage[data-scene] .sc-flare,
+    .stage[data-scene] .sc-ring,
+    .stage[data-scene] .sc-orbit,
+    .stage[data-scene] .sc-floor,
+    .stage[data-scene] .sc-night { display: none !important; }
+
+    .stage[data-scene="1"] {
+      background: linear-gradient(180deg, #D8F1FF 0%, #EDF9FF 50%, #C6EE9B 50.5%, #8FD969 100%);
+    }
+    .stage[data-scene="1"] .scene::after {
+      content: ''; position: absolute; left: -12%; right: -12%; bottom: 0; height: 38%;
+      background:
+        radial-gradient(60% 100% at 22% 100%, rgba(122,204,86,0.95) 0 58%, rgba(122,204,86,0) 59%),
+        radial-gradient(70% 100% at 78% 100%, rgba(150,222,102,0.95) 0 56%, rgba(150,222,102,0) 57%);
+    }
+    .stage[data-scene="1"] .scene::before {
+      content: ''; position: absolute; left: 12%; top: 8%; width: 84px; height: 84px; border-radius: 50%;
+      background: radial-gradient(circle at 45% 42%, #FFF6C8 0 42%, #FFD84A 43% 70%, rgba(255,216,74,0) 72%);
+      opacity: 0.85;
+    }
+
+    .stage[data-scene="2"] {
+      background: linear-gradient(180deg, #FFC46B 0%, #FF8A5B 44%, #7B4A6E 44.6%, #3F2A4A 100%);
+    }
+    .stage[data-scene="2"] .scene::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 34%; height: 26%;
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(52,34,64,0.92) 0 16px, rgba(52,34,64,0) 16px 26px,
+          rgba(52,34,64,0.92) 26px 50px, rgba(52,34,64,0) 50px 62px,
+          rgba(52,34,64,0.92) 62px 78px, rgba(52,34,64,0) 78px 92px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0 60%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0 60%, transparent 100%);
+      opacity: 0.75;
+    }
+    .stage[data-scene="2"] .scene::before {
+      content: ''; position: absolute; left: 50%; bottom: 14%; width: 72%; height: 18%;
+      transform: translateX(-50%); border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,214,120,0.85), rgba(255,214,120,0) 78%);
+    }
+
+    .stage[data-scene="3"] {
+      background:
+        repeating-linear-gradient(115deg, rgba(255,120,40,0.16) 0 18px, rgba(255,120,40,0) 18px 44px),
+        linear-gradient(180deg, #3A1150 0%, #6B1E6E 46%, #210B37 46.6%, #12061F 100%);
+    }
+    .stage[data-scene="3"] .scene::after {
+      content: ''; position: absolute; left: 50%; bottom: 10%; width: 78%; height: 26%;
+      transform: translateX(-50%); border-radius: 50%;
+      border: 4px solid rgba(120,230,255,0.55);
+      background: radial-gradient(closest-side, rgba(90,220,255,0.35), rgba(90,220,255,0) 76%);
+      box-shadow: 0 0 26px rgba(90,220,255,0.35) inset;
+    }
+    .stage[data-scene="3"] .scene::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46%;
+      background: repeating-linear-gradient(100deg, rgba(120,220,255,0.12) 0 3px, rgba(120,220,255,0) 3px 30px);
+    }
+
+    .stage[data-scene="4"] {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,224,120,0.12) 0 2px, rgba(255,224,120,0) 2px 34px),
+        linear-gradient(180deg, #6B4B00 0%, #B98600 40%, #4A3200 40.6%, #241800 100%);
+    }
+    .stage[data-scene="4"] .scene::before {
+      content: ''; position: absolute; inset: -20% -30% auto -30%; height: 120%;
+      background:
+        linear-gradient(72deg, rgba(255,240,170,0) 42%, rgba(255,240,170,0.26) 46% 50%, rgba(255,240,170,0) 54%),
+        linear-gradient(108deg, rgba(255,240,170,0) 42%, rgba(255,240,170,0.22) 46% 50%, rgba(255,240,170,0) 54%);
+    }
+    .stage[data-scene="4"] .scene::after {
+      content: ''; position: absolute; left: 6%; right: 6%; bottom: 6%; height: 22%;
+      border-radius: 50%; border: 4px solid rgba(255,226,120,0.6);
+      background: radial-gradient(closest-side, rgba(255,214,86,0.28), rgba(255,214,86,0) 80%);
+    }
+
+    .stage[data-scene="5"] {
+      background:
+        radial-gradient(50% 34% at 22% 26%, rgba(155,92,255,0.55), rgba(155,92,255,0) 72%),
+        radial-gradient(44% 30% at 80% 60%, rgba(58,180,255,0.42), rgba(58,180,255,0) 74%),
+        radial-gradient(60% 40% at 50% 90%, rgba(255,120,200,0.22), rgba(255,120,200,0) 76%),
+        linear-gradient(180deg, #0B0E2E 0%, #1B1246 48%, #090718 100%);
+    }
+    .stage[data-scene="5"] .scene::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1.6px 1.6px at 20% 22%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 62% 14%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 78% 36%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 36% 44%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 70%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 12% 64%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 48% 78%, #FFF 0 100%, transparent 100%);
+      opacity: 0.8;
+    }
+    .stage[data-scene="5"] .scene::after {
+      content: ''; position: absolute; left: 50%; bottom: 4%; width: 74%; height: 24%;
+      transform: translateX(-50%); border-radius: 50%;
+      border: 2px dashed rgba(190,160,255,0.75);
+      background: radial-gradient(closest-side, rgba(140,90,255,0.35), rgba(140,90,255,0) 80%);
+    }
+
+    .stage[data-scene="6"] {
+      background:
+        radial-gradient(60% 30% at 50% 6%, rgba(255,246,200,0.55), rgba(255,246,200,0) 70%),
+        linear-gradient(180deg, #2A1A04 0%, #7A5200 34%, #FFE9A8 48%, #FFF8DE 62%, #FFD873 100%);
+    }
+    .stage[data-scene="6"] .scene::before {
+      content: ''; position: absolute; left: -10%; right: -10%; top: -18%; height: 78%;
+      border-radius: 0 0 50% 50% / 0 0 62% 62%;
+      background:
+        linear-gradient(180deg, rgba(120,255,220,0.35), rgba(120,200,255,0.28) 45%, rgba(255,180,255,0.22) 72%, rgba(255,255,255,0) 100%);
+    }
+    .stage[data-scene="6"] .scene::after {
+      content: ''; position: absolute; left: 50%; bottom: 3%; width: 80%; height: 26%;
+      transform: translateX(-50%); border-radius: 50%;
+      border: 4px solid rgba(255,214,86,0.85);
+      background: radial-gradient(closest-side, rgba(255,231,150,0.55), rgba(255,231,150,0) 82%);
+    }
+
+    /* ---------- 8단계 외형 파츠 (accessory-layer 위에 겹침) ---------- */
+    .rk { position: absolute; pointer-events: none; will-change: transform, opacity; }
+
+    .rk-halo {
+      left: 16%; top: 4%; width: 68%; height: 46%; border-radius: 50%;
+      border: 5px solid rgba(255, 232, 140, 0.95);
+      box-shadow: 0 0 18px rgba(255, 206, 86, 0.65), inset 0 0 14px rgba(255, 236, 170, 0.6);
+      animation: v113Halo 3.2s ease-in-out infinite;
+    }
+    .rk-halo.gold {
+      border-color: rgba(255, 206, 40, 1);
+      box-shadow: 0 0 26px rgba(255, 190, 0, 0.8), inset 0 0 20px rgba(255, 226, 120, 0.75);
+    }
+    .rk-halo.ultra {
+      border-width: 7px;
+      border-color: #FFF3B8;
+      box-shadow: 0 0 34px rgba(255, 214, 40, 0.95), 0 0 60px rgba(255, 166, 0, 0.55), inset 0 0 26px rgba(255, 240, 170, 0.85);
+    }
+    @keyframes v113Halo {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .rk-spark {
+      width: 14%; height: 14%; border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0 26%, #FFF3B8 40%, rgba(255, 216, 74, 0) 72%);
+      animation: v113Twinkle 2.4s ease-in-out infinite;
+    }
+    .rk-spark.s1 { left: 8%; top: 24%; animation-delay: 0s; }
+    .rk-spark.s2 { right: 8%; top: 34%; animation-delay: 0.7s; }
+    .rk-spark.s3 { left: 20%; bottom: 16%; animation-delay: 1.3s; }
+    @keyframes v113Twinkle {
+      0%, 100% { transform: scale(0.6); opacity: 0.25; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .rk-badge {
+      right: 22%; top: 56%; width: 17%; height: 17%;
+      background: conic-gradient(from 0deg, #FFD93B, #FFF3B8, #FFC300, #FFF3B8, #FFD93B);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 92%, 50% 70%, 21% 92%, 32% 57%, 2% 35%, 39% 35%);
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
+    }
+
+    .rk-wing {
+      bottom: 26%; width: 40%; height: 40%;
+      background: linear-gradient(165deg, #FFF6C8 0%, #FFD84A 26%, #FF8A1E 62%, #E03A00 100%);
+      clip-path: polygon(52% 100%, 6% 62%, 2% 22%, 30% 34%, 24% 4%, 56% 30%, 74% 0%, 78% 34%, 100% 30%, 88% 76%);
+      animation: v113Flap 3.6s ease-in-out infinite;
+      transform-origin: 70% 90%;
+    }
+    .rk-wing.l { left: -2%; }
+    .rk-wing.r { right: -2%; transform: scaleX(-1); animation-name: v113FlapR; }
+    @keyframes v113Flap {
+      0%, 100% { transform: rotate(-4deg) scale(1); opacity: 0.95; }
+      50% { transform: rotate(3deg) scale(1.05); opacity: 1; }
+    }
+    @keyframes v113FlapR {
+      0%, 100% { transform: scaleX(-1) rotate(-4deg) scale(1); opacity: 0.95; }
+      50% { transform: scaleX(-1) rotate(3deg) scale(1.05); opacity: 1; }
+    }
+
+    .rk-chest {
+      left: 30%; bottom: 22%; width: 40%; height: 9%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFE89A, #FFC300 55%, #B88600);
+      box-shadow: 0 0 10px rgba(255, 200, 60, 0.55);
+    }
+
+    .rk-pauldron {
+      top: 50%; width: 20%; height: 12%;
+      background: linear-gradient(160deg, #FFF6D0, #FFD23F 48%, #B88600);
+      clip-path: polygon(6% 22%, 62% 0%, 100% 34%, 92% 82%, 34% 100%, 0% 64%);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+    }
+    .rk-pauldron.l { left: 2%; }
+    .rk-pauldron.r { right: 2%; }
+
+    .rk-orbit {
+      left: 8%; top: 22%; width: 84%; height: 62%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 236, 160, 0.85);
+      animation: v113Spin 11s linear infinite;
+    }
+    .rk-orbit::before {
+      content: ''; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF 0 30%, #FFD84A 60%, rgba(255,216,74,0) 72%);
+      transform: translateX(-50%);
+    }
+    .rk-orbit::after {
+      content: ''; position: absolute; right: 4%; bottom: 12%; width: 9px; height: 9px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF 0 30%, #8FD8FF 60%, rgba(143,216,255,0) 72%);
+    }
+    @keyframes v113Spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .rk-bolt {
+      left: 58%; top: 12%; width: 34%; height: 40%;
+      background: linear-gradient(180deg, #FFFFFF 0 40%, #9BD9FF 41% 100%);
+      clip-path: polygon(48% 0%, 12% 52%, 40% 52%, 24% 100%, 88% 40%, 54% 40%, 76% 0%);
+      animation: v113Bolt 1.8s steps(1, end) infinite;
+      filter: drop-shadow(0 0 6px rgba(120, 210, 255, 0.9));
+    }
+    @keyframes v113Bolt {
+      0%, 42%, 100% { opacity: 0; transform: scale(0.9); }
+      10%, 30% { opacity: 1; transform: scale(1); }
+    }
+
+    .rk-crown {
+      left: 32%; top: 0%; width: 36%; height: 22%;
+      background: linear-gradient(180deg, #FFF6C8, #FFD23F 55%, #C08A00);
+      clip-path: polygon(4% 100%, 4% 34%, 24% 60%, 34% 4%, 50% 46%, 66% 4%, 76% 60%, 96% 34%, 96% 100%);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22));
+      animation: v113Halo 3.6s ease-in-out infinite;
+    }
+
+    .rk-constel {
+      inset: -4%;
+      background-image:
+        radial-gradient(2.2px 2.2px at 12% 18%, #FFF 0 100%, transparent 100%),
+        radial-gradient(2.4px 2.4px at 84% 14%, #FFF 0 100%, transparent 100%),
+        radial-gradient(2px 2px at 90% 66%, #FFF 0 100%, transparent 100%),
+        radial-gradient(2.2px 2.2px at 8% 72%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 24% 90%, #FFF 0 100%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 72% 88%, #FFF 0 100%, transparent 100%);
+      animation: v113Twinkle 3.4s ease-in-out infinite;
+    }
+
+    /* ---------- 타격감: 스쿼시·충격파·팝업 ---------- */
+    @keyframes v113Squish {
+      0% { transform: scale(1, 1); }
+      22% { transform: scale(1.16, 0.84); }
+      44% { transform: scale(0.90, 1.12); }
+      66% { transform: scale(1.06, 0.96); }
+      84% { transform: scale(0.98, 1.02); }
+      100% { transform: scale(1, 1); }
+    }
+    .char-slot.fx-squish { animation: v113Squish 0.60s cubic-bezier(0.32, 0.72, 0.38, 1) both; transform-origin: 50% 92%; }
+
+    .fx-shockwave {
+      position: absolute; left: 50%; bottom: 6%; width: 46%; height: 13%;
+      margin-left: -23%; border-radius: 50%;
+      border: 5px solid rgba(255, 240, 170, 0.95);
+      box-shadow: 0 0 16px rgba(255, 214, 86, 0.8);
+      animation: v113Ring 0.72s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+    .fx-shockwave.delay { animation-delay: 0.12s; border-color: rgba(140, 220, 255, 0.9); }
+    @keyframes v113Ring {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+
+    .fx-pop {
+      position: absolute; left: 50%; top: 44%;
+      transform: translate(-50%, 0);
+      font-weight: 900; font-size: 15px; color: #FFFFFF;
+      padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, #FF8A1E, #F03A3A);
+      box-shadow: 0 4px 12px rgba(240, 58, 58, 0.45);
+      white-space: nowrap; pointer-events: none;
+      animation: v113Pop 1.05s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    .fx-pop.berry { background: linear-gradient(135deg, #3EC46D, #2F8F4E); box-shadow: 0 4px 12px rgba(47,143,78,0.45); }
+    @keyframes v113Pop {
+      0% { transform: translate(-50%, 12px) scale(0.6); opacity: 0; }
+      22% { transform: translate(-50%, -6px) scale(1.08); opacity: 1; }
+      40% { transform: translate(-50%, -10px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -56px) scale(0.94); opacity: 0; }
+    }
+
+    /* ---------- 레벨업·진화 연출 ---------- */
+    @keyframes v113Shake {
+      0% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-3px, 2px, 0); }
+      40% { transform: translate3d(3px, -2px, 0); }
+      60% { transform: translate3d(-2px, -1px, 0); }
+      80% { transform: translate3d(2px, 1px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .stage.fx-shake { animation: v113Shake 0.42s ease-in-out both; }
+
+    .fx-flash {
+      position: absolute; inset: 0; background: #FFFFFF; opacity: 0;
+      animation: v113Flash 0.5s ease-out forwards; pointer-events: none; z-index: 6;
+    }
+    @keyframes v113Flash {
+      0% { opacity: 0; }
+      18% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    .fx-cutin {
+      position: absolute; left: 50%; top: 40%; z-index: 7;
+      transform: translate(-50%, -50%) scale(0.7);
+      padding: 8px 18px; border-radius: 14px;
+      font-weight: 900; font-size: 16px; letter-spacing: -0.3px; color: #3A2400;
+      background: linear-gradient(135deg, #FFF3B8, #FFD23F 55%, #FFB01F);
+      box-shadow: 0 8px 22px rgba(255, 170, 0, 0.55), inset 0 0 0 3px rgba(255,255,255,0.6);
+      white-space: nowrap; pointer-events: none;
+      animation: v113Cutin 1.7s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+    }
+    .fx-cutin.evolve { background: linear-gradient(135deg, #E6D4FF, #B061F5 55%, #7C3AD4); color: #FFF; }
+    @keyframes v113Cutin {
+      0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0; }
+      16% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+      26% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      76% { transform: translate(-50%, -54%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -84%) scale(0.96); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rk-halo, .rk-spark, .rk-wing, .rk-orbit, .rk-bolt, .rk-crown, .rk-constel { animation: none !important; }
+    }
+
+    /* ============================================================
+       v11.3 — 액션 바 제거 + 무대 안 플로팅 밥주기 + 무대 대확대
+       ============================================================ */
+    .stage-feed-fab {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      width: 68px;
+      height: 54px;
+      border: 3px solid #C2410C;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #FFD08A 0%, #FFA23A 42%, #F97316 100%);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 11.5px;
+      letter-spacing: -0.3px;
+      text-shadow: 0 1px 0 rgba(150, 60, 0, 0.45);
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+    .stage-feed-fab:active {
+      transform: scale(0.93);
+      box-shadow: 0 3px 8px rgba(249, 115, 22, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+    .stage-feed-fab .fab-emoji { font-size: 19px; line-height: 1; }
+    .stage-feed-fab .fab-label { display: flex; align-items: center; gap: 3px; }
+    .stage-feed-fab b {
+      font-size: 10.5px;
+      background: #FFFFFF;
+      color: #C2410C;
+      border-radius: 999px;
+      padding: 0 6px;
+      text-shadow: none;
+    }
+    /* EXP 게이지가 버튼과 겹치지 않게 오른쪽 여백 확보 */
+    @media (min-width: 700px) {
+      .stage-feed-fab { width: 78px; height: 60px; font-size: 12.5px; right: 12px; bottom: 10px; }
+      .stage-feed-fab .fab-emoji { font-size: 22px; }
+    }
+    @media (orientation: landscape) and (min-width: 900px) and (max-height: 900px) {
+      .stage-feed-fab { right: 14px; bottom: 10px; }
+      .stage .stage-info .exp-container { margin-right: 0; }
+    }
+
+    /* v11.3 — 상단 아이콘 버튼 · 후광/파츠 레이어 정리 · 씬별 글자색 */
+    .col-stats-row { flex-wrap: nowrap; overflow: hidden; gap: 4px; }
+    .col-stats-btn.col-icon-btn {
+      padding: 3px 7px;
+      font-size: 13px;
+      line-height: 1.15;
+      min-width: 30px;
+      justify-content: center;
+    }
+    .rk-halo, .rk-wing, .rk-orbit, .rk-constel { z-index: -1; }
+    .rk-halo { left: 30%; top: 2%; width: 40%; height: 13%; }
+    .rk-chest { left: 38%; bottom: 24%; width: 24%; height: 5%; }
+    .rk-orbit { left: 12%; top: 34%; width: 76%; height: 46%; }
+    .rk-pauldron.l { left: 1%; }
+    .rk-pauldron.r { right: 1%; }
+    .stage .stage-info .exp-container { width: auto; align-self: stretch; max-width: none; margin: 0 96px 0 4px; }
+    @media (min-width: 700px) { .stage .stage-info .exp-container { margin-right: 108px; } }
+    /* 씬별 가독성 */
+    .stage[data-scene="1"] .name-title,
+    .stage[data-scene="6"] .name-title { color: #4A2C00 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.85) !important; }
+    .stage[data-scene="1"] .sub-title,
+    .stage[data-scene="1"] .exp-labels,
+    .stage[data-scene="6"] .sub-title,
+    .stage[data-scene="6"] .exp-labels { color: #5B3A10 !important; }
+    .stage[data-scene="2"] .name-title,
+    .stage[data-scene="3"] .name-title,
+    .stage[data-scene="4"] .name-title,
+    .stage[data-scene="5"] .name-title { color: #FFF7DC !important; text-shadow: 0 2px 10px rgba(0,0,0,0.55) !important; }
+    .stage[data-scene="2"] .sub-title,
+    .stage[data-scene="2"] .exp-labels,
+    .stage[data-scene="3"] .sub-title,
+    .stage[data-scene="3"] .exp-labels,
+    .stage[data-scene="4"] .sub-title,
+    .stage[data-scene="4"] .exp-labels,
+    .stage[data-scene="5"] .sub-title,
+    .stage[data-scene="5"] .exp-labels { color: #FFEFC8 !important; }
   </style>
 </head>
 <body>
@@ -3621,7 +4055,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="col-days-pill" id="days-0">🏠 1일째</span>
             <button class="col-trophy-btn" onclick="openHallOfFame(0)">🏆 도감 (<span id="hof-count-0">0</span>)</button>
             <button class="col-stats-btn" onclick="openStatsModal(0)">📊 통계</button>
-            <button class="col-berry-btn" onclick="feedPokemon(0)">🍎 <span id="berry-0">3</span>개</button>
+            <button class="col-stats-btn col-icon-btn" onclick="openExploreModal(0)" aria-label="탐험">🎒</button>
+            <button class="col-stats-btn col-icon-btn" id="btn-coupon-0" onclick="openCouponModal(0)" aria-label="소원상자">🎁</button>
+            <button class="col-stats-btn col-icon-btn" onclick="openPartnerSelect(0)" aria-label="파트너">🐾</button>
           </div>
         </div>
 
@@ -3679,17 +4115,14 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             </div>
           </div>
 
+          <!-- v11.3 — 무대 안 플로팅 밥주기 (엄지 위치) -->
+          <button class="stage-feed-fab" onclick="feedPokemon(0)" aria-label="밥주기">
+            <span class="fab-emoji">🍎</span>
+            <span class="fab-label">밥주기 <b id="berry-0">3</b></span>
+          </button>
+
         </div>
 
-        <!-- 🦖 v11.2 — 무대 바로 아래 얇은 액션 바 (버튼 기능·디자인은 그대로) -->
-        <div class="stage-actionbar" id="actionbar-0">
-          <div class="stage-actions">
-            <button class="action-btn btn-feed" onclick="feedPokemon(0)">🍎 밥주기</button>
-            <button class="action-btn btn-explore" onclick="openExploreModal(0)">🎒 탐험</button>
-            <button class="action-btn btn-coupon" id="btn-coupon-0" onclick="openCouponModal(0)">🎁 소원상자</button>
-            <button class="action-btn btn-change" onclick="openPartnerSelect(0)">🐾 파트너</button>
-          </div>
-        </div>
 
         <div class="quest-section">
           <div class="section-header">
@@ -3714,7 +4147,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             <span class="col-days-pill" id="days-1">🏠 1일째</span>
             <button class="col-trophy-btn" onclick="openHallOfFame(1)">🏆 도감 (<span id="hof-count-1">0</span>)</button>
             <button class="col-stats-btn" onclick="openStatsModal(1)">📊 통계</button>
-            <button class="col-berry-btn" onclick="feedPokemon(1)">🍎 <span id="berry-1">3</span>개</button>
+            <button class="col-stats-btn col-icon-btn" onclick="openExploreModal(1)" aria-label="탐험">🎒</button>
+            <button class="col-stats-btn col-icon-btn" id="btn-coupon-1" onclick="openCouponModal(1)" aria-label="소원상자">🎁</button>
+            <button class="col-stats-btn col-icon-btn" onclick="openPartnerSelect(1)" aria-label="파트너">🐾</button>
           </div>
         </div>
 
@@ -3772,17 +4207,14 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
             </div>
           </div>
 
+          <!-- v11.3 — 무대 안 플로팅 밥주기 (엄지 위치) -->
+          <button class="stage-feed-fab" onclick="feedPokemon(1)" aria-label="밥주기">
+            <span class="fab-emoji">🍎</span>
+            <span class="fab-label">밥주기 <b id="berry-1">3</b></span>
+          </button>
+
         </div>
 
-        <!-- 🦖 v11.2 — 무대 바로 아래 얇은 액션 바 (버튼 기능·디자인은 그대로) -->
-        <div class="stage-actionbar" id="actionbar-1">
-          <div class="stage-actions">
-            <button class="action-btn btn-feed" onclick="feedPokemon(1)">🍎 밥주기</button>
-            <button class="action-btn btn-explore" onclick="openExploreModal(1)">🎒 탐험</button>
-            <button class="action-btn btn-coupon" id="btn-coupon-1" onclick="openCouponModal(1)">🎁 소원상자</button>
-            <button class="action-btn btn-change" onclick="openPartnerSelect(1)">🐾 파트너</button>
-          </div>
-        </div>
 
         <div class="quest-section">
           <div class="section-header">
@@ -4473,9 +4905,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#63B3ED',
         dialogueType: 'mixer',
         species: [
-          { name: '꼬마 레미콘', isCustomSvg: 'mixer_baby' },
-          { name: '빙글빙글 메가 레미콘', isCustomSvg: 'mixer_mid' },
-          { name: '레미콘 스피너 로봇', isCustomSvg: 'mixer_robot' }
+          { name: '꼬마 레미콘', img: 'assets/partners/mixer_1.svg?v=113', art: true },
+          { name: '빙글빙글 메가 레미콘', img: 'assets/partners/mixer_2.svg?v=113', art: true },
+          { name: '레미콘 스피너 로봇', img: 'assets/partners/mixer_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4485,9 +4917,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ECC94B',
         dialogueType: 'crane',
         species: [
-          { name: '꼬마 크레인', isCustomSvg: 'crane_baby' },
-          { name: '롱 암 메가 크레인', isCustomSvg: 'crane_mid' },
-          { name: '스카이 크레인 가디언', isCustomSvg: 'crane_robot' }
+          { name: '꼬마 크레인', img: 'assets/partners/crane_1.svg?v=113', art: true },
+          { name: '롱 암 메가 크레인', img: 'assets/partners/crane_2.svg?v=113', art: true },
+          { name: '스카이 크레인 가디언', img: 'assets/partners/crane_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4497,9 +4929,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#68D391',
         dialogueType: 'tractor',
         species: [
-          { name: '꼬마 트랙터', isCustomSvg: 'tractor_baby' },
-          { name: '몬스터 바퀴 트랙터', isCustomSvg: 'tractor_mid' },
-          { name: '하이퍼 트랙터 킹', isCustomSvg: 'tractor_robot' }
+          { name: '꼬마 트랙터', img: 'assets/partners/tractor_1.svg?v=113', art: true },
+          { name: '몬스터 바퀴 트랙터', img: 'assets/partners/tractor_2.svg?v=113', art: true },
+          { name: '하이퍼 트랙터 킹', img: 'assets/partners/tractor_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4521,9 +4953,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6E05E',
         dialogueType: 'bulldozer',
         species: [
-          { name: '꼬마 불도저', isCustomSvg: 'bulldozer_baby' },
-          { name: '강철 블레이드 불도저', isCustomSvg: 'bulldozer_mid' },
-          { name: '불도저 블래스터 로봇', isCustomSvg: 'bulldozer_robot' }
+          { name: '꼬마 불도저', img: 'assets/partners/bulldozer_1.svg?v=113', art: true },
+          { name: '강철 블레이드 불도저', img: 'assets/partners/bulldozer_2.svg?v=113', art: true },
+          { name: '불도저 블래스터 로봇', img: 'assets/partners/bulldozer_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4533,9 +4965,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#CBD5E0',
         dialogueType: 'roller',
         species: [
-          { name: '꼬마 로드롤러', isCustomSvg: 'roller_baby' },
-          { name: '쿵쾅 진동 메가 롤러', isCustomSvg: 'roller_mid' },
-          { name: '그라운드 롤러 마스터', isCustomSvg: 'roller_robot' }
+          { name: '꼬마 로드롤러', img: 'assets/partners/roller_1.svg?v=113', art: true },
+          { name: '쿵쾅 진동 메가 롤러', img: 'assets/partners/roller_2.svg?v=113', art: true },
+          { name: '그라운드 롤러 마스터', img: 'assets/partners/roller_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4545,9 +4977,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ED8936',
         dialogueType: 'forklift',
         species: [
-          { name: '꼬마 지게차', isCustomSvg: 'forklift_baby' },
-          { name: '번쩍 파워 리프트', isCustomSvg: 'forklift_mid' },
-          { name: '하이퍼 포크리프트 로봇', isCustomSvg: 'forklift_robot' }
+          { name: '꼬마 지게차', img: 'assets/partners/forklift_1.svg?v=113', art: true },
+          { name: '번쩍 파워 리프트', img: 'assets/partners/forklift_2.svg?v=113', art: true },
+          { name: '하이퍼 포크리프트 로봇', img: 'assets/partners/forklift_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4557,9 +4989,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#D69E2E',
         dialogueType: 'loader',
         species: [
-          { name: '꼬마 휠로더', isCustomSvg: 'loader_baby' },
-          { name: '거대 버킷 휠로더', isCustomSvg: 'loader_mid' },
-          { name: '어스 로더 워리어', isCustomSvg: 'loader_robot' }
+          { name: '꼬마 휠로더', img: 'assets/partners/loader_1.svg?v=113', art: true },
+          { name: '거대 버킷 휠로더', img: 'assets/partners/loader_2.svg?v=113', art: true },
+          { name: '어스 로더 워리어', img: 'assets/partners/loader_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4593,9 +5025,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FED7D7',
         dialogueType: 'ambulance',
         species: [
-          { name: '꼬마 구급차', isCustomSvg: 'ambulance_baby' },
-          { name: '슈퍼 앰뷸런스', isCustomSvg: 'ambulance_mid' },
-          { name: '메디컬 레스큐 가디언', isCustomSvg: 'ambulance_robot' }
+          { name: '꼬마 구급차', img: 'assets/partners/ambulance_1.svg?v=113', art: true },
+          { name: '슈퍼 앰뷸런스', img: 'assets/partners/ambulance_2.svg?v=113', art: true },
+          { name: '메디컬 레스큐 가디언', img: 'assets/partners/ambulance_3.svg?v=113', art: true }
         ]
       },
 
@@ -4619,9 +5051,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ECC94B',
         dialogueType: 'beast',
         species: [
-          { name: '아기 심바 사자', isCustomSvg: 'lion_baby' },
-          { name: '용맹한 청년 사자', isCustomSvg: 'lion_mid' },
-          { name: '황금 갈기 사자왕', isCustomSvg: 'lion_king' }
+          { name: '아기 심바 사자', img: 'assets/partners/lion_1.svg?v=113', art: true },
+          { name: '용맹한 청년 사자', img: 'assets/partners/lion_2.svg?v=113', art: true },
+          { name: '황금 갈기 사자왕', img: 'assets/partners/lion_3.svg?v=113', art: true }
         ]
       },
 
@@ -4633,9 +5065,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBB6CE',
         dialogueType: 'cute',
         species: [
-          { name: '아기 방울 냥이', isCustomSvg: 'cat_baby' },
-          { name: '딸기 모자 고양이', isCustomSvg: 'cat_baby' },
-          { name: '천사 날개 마법냥이', isCustomSvg: 'cat_fairy' }
+          { name: '아기 방울 냥이', img: 'assets/partners/cat_fairy_1.svg?v=113', art: true },
+          { name: '딸기 모자 고양이', img: 'assets/partners/cat_fairy_2.svg?v=113', art: true },
+          { name: '천사 날개 마법냥이', img: 'assets/partners/cat_fairy_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4645,9 +5077,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FED7AA',
         dialogueType: 'cute',
         species: [
-          { name: '아기 솜토끼', isCustomSvg: 'bunny_baby' },
-          { name: '당근 든 리본토끼', isCustomSvg: 'bunny_baby' },
-          { name: '무지개 달토끼 공주', isCustomSvg: 'bunny_angel' }
+          { name: '아기 솜토끼', img: 'assets/partners/bunny_angel_1.svg?v=113', art: true },
+          { name: '당근 든 리본토끼', img: 'assets/partners/bunny_angel_2.svg?v=113', art: true },
+          { name: '무지개 달토끼 공주', img: 'assets/partners/bunny_angel_3.svg?v=113', art: true }
         ]
       },
 
@@ -4659,9 +5091,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FF7B54',
         dialogueType: 'pokemon',
         species: [
-          { name: '파이리', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png' },
-          { name: '리자드', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png' },
-          { name: '리자몽', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png' }
+          { name: '파이리', img: 'assets/partners/charmander_1.svg?v=113', art: true },
+          { name: '리자드', img: 'assets/partners/charmander_2.svg?v=113', art: true },
+          { name: '리자몽', img: 'assets/partners/charmander_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4671,9 +5103,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6E05E',
         dialogueType: 'pokemon',
         species: [
-          { name: '피츄', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/172.png' },
-          { name: '피카츄', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png' },
-          { name: '라이츄', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png' }
+          { name: '피츄', img: 'assets/partners/pikachu_1.svg?v=113', art: true },
+          { name: '피카츄', img: 'assets/partners/pikachu_2.svg?v=113', art: true },
+          { name: '라이츄', img: 'assets/partners/pikachu_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4683,9 +5115,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#F6AD55',
         dialogueType: 'pokemon',
         species: [
-          { name: '이브이', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png' },
-          { name: '샤미드', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png' },
-          { name: '님피아', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png' }
+          { name: '이브이', img: 'assets/partners/eevee_1.svg?v=113', art: true },
+          { name: '샤미드', img: 'assets/partners/eevee_2.svg?v=113', art: true },
+          { name: '님피아', img: 'assets/partners/eevee_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4695,9 +5127,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#63B3ED',
         dialogueType: 'pokemon',
         species: [
-          { name: '꼬부기', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png' },
-          { name: '어니부기', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png' },
-          { name: '거북왕', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png' }
+          { name: '꼬부기', img: 'assets/partners/squirtle_1.svg?v=113', art: true },
+          { name: '어니부기', img: 'assets/partners/squirtle_2.svg?v=113', art: true },
+          { name: '거북왕', img: 'assets/partners/squirtle_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4707,9 +5139,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FAF5FF',
         dialogueType: 'pokemon',
         species: [
-          { name: '토게피', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/175.png' },
-          { name: '토게틱', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/176.png' },
-          { name: '토게키스', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/468.png' }
+          { name: '토게피', img: 'assets/partners/togepi_1.svg?v=113', art: true },
+          { name: '토게틱', img: 'assets/partners/togepi_2.svg?v=113', art: true },
+          { name: '토게키스', img: 'assets/partners/togepi_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4719,9 +5151,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#68D391',
         dialogueType: 'pokemon',
         species: [
-          { name: '이상해씨', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png' },
-          { name: '이상해풀', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png' },
-          { name: '이상해꽃', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png' }
+          { name: '이상해씨', img: 'assets/partners/bulbasaur_1.svg?v=113', art: true },
+          { name: '이상해풀', img: 'assets/partners/bulbasaur_2.svg?v=113', art: true },
+          { name: '이상해꽃', img: 'assets/partners/bulbasaur_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4731,9 +5163,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#63B3ED',
         dialogueType: 'pokemon',
         species: [
-          { name: '개구마르', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/656.png' },
-          { name: '개굴반장', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/657.png' },
-          { name: '개굴닌자', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png' }
+          { name: '개구마르', img: 'assets/partners/greninja_1.svg?v=113', art: true },
+          { name: '개굴반장', img: 'assets/partners/greninja_2.svg?v=113', art: true },
+          { name: '개굴닌자', img: 'assets/partners/greninja_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4743,9 +5175,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#4299E1',
         dialogueType: 'pokemon',
         species: [
-          { name: '리오르', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/447.png' },
-          { name: '루카리오', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png' },
-          { name: '메가 루카리오', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png' }
+          { name: '리오르', img: 'assets/partners/lucario_1.svg?v=113', art: true },
+          { name: '루카리오', img: 'assets/partners/lucario_2.svg?v=113', art: true },
+          { name: '메가 루카리오', img: 'assets/partners/lucario_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4755,9 +5187,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#4A5568',
         dialogueType: 'pokemon',
         species: [
-          { name: '먹고자', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/446.png' },
-          { name: '잠만보', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png' },
-          { name: '거다이맥스 잠만보', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png' }
+          { name: '먹고자', img: 'assets/partners/snorlax_1.svg?v=113', art: true },
+          { name: '잠만보', img: 'assets/partners/snorlax_2.svg?v=113', art: true },
+          { name: '거다이맥스 잠만보', img: 'assets/partners/snorlax_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4767,9 +5199,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#805AD5',
         dialogueType: 'pokemon',
         species: [
-          { name: '고오스', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png' },
-          { name: '고우스트', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png' },
-          { name: '팬텀', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png' }
+          { name: '고오스', img: 'assets/partners/gengar_1.svg?v=113', art: true },
+          { name: '고우스트', img: 'assets/partners/gengar_2.svg?v=113', art: true },
+          { name: '팬텀', img: 'assets/partners/gengar_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4779,9 +5211,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#ED64A6',
         dialogueType: 'pokemon',
         species: [
-          { name: '뮤', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png' },
-          { name: '뮤츠', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png' },
-          { name: '각성 메가뮤츠', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png' }
+          { name: '뮤', img: 'assets/partners/mewtwo_1.svg?v=113', art: true },
+          { name: '뮤츠', img: 'assets/partners/mewtwo_2.svg?v=113', art: true },
+          { name: '각성 메가뮤츠', img: 'assets/partners/mewtwo_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4791,9 +5223,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#E53E3E',
         dialogueType: 'pokemon',
         species: [
-          { name: '뜨아거', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png' },
-          { name: '악뜨거', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/910.png' },
-          { name: '라우드본', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/911.png' }
+          { name: '뜨아거', img: 'assets/partners/fuecoco_1.svg?v=113', art: true },
+          { name: '악뜨거', img: 'assets/partners/fuecoco_2.svg?v=113', art: true },
+          { name: '라우드본', img: 'assets/partners/fuecoco_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4803,9 +5235,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#48BB78',
         dialogueType: 'pokemon',
         species: [
-          { name: '냐오하', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/906.png' },
-          { name: '나로테', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/907.png' },
-          { name: '마스카나', img: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png' }
+          { name: '냐오하', img: 'assets/partners/sprigatito_1.svg?v=113', art: true },
+          { name: '나로테', img: 'assets/partners/sprigatito_2.svg?v=113', art: true },
+          { name: '마스카나', img: 'assets/partners/sprigatito_3.svg?v=113', art: true }
         ]
       },
 
@@ -4817,9 +5249,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FEB2B2',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 미키', isCustomSvg: 'mickey_baby' },
-          { name: '클래식 미키', isCustomSvg: 'mickey_classic' },
-          { name: '마법사 미키', isCustomSvg: 'mickey_sorcerer' }
+          { name: '꼬마 미키', img: 'assets/partners/mickey_1.svg?v=113', art: true },
+          { name: '클래식 미키', img: 'assets/partners/mickey_2.svg?v=113', art: true },
+          { name: '마법사 미키', img: 'assets/partners/mickey_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4829,9 +5261,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBB6CE',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 미니', isCustomSvg: 'minnie_baby' },
-          { name: '클래식 미니', isCustomSvg: 'minnie_classic' },
-          { name: '프린세스 미니', isCustomSvg: 'minnie_princess' }
+          { name: '꼬마 미니', img: 'assets/partners/minnie_1.svg?v=113', art: true },
+          { name: '클래식 미니', img: 'assets/partners/minnie_2.svg?v=113', art: true },
+          { name: '프린세스 미니', img: 'assets/partners/minnie_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4841,9 +5273,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#90CDF4',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 도널드', isCustomSvg: 'donald_baby' },
-          { name: '세일러 도널드', isCustomSvg: 'donald_classic' },
-          { name: '캡틴 도널드', isCustomSvg: 'donald_captain' }
+          { name: '꼬마 도널드', img: 'assets/partners/donald_1.svg?v=113', art: true },
+          { name: '세일러 도널드', img: 'assets/partners/donald_2.svg?v=113', art: true },
+          { name: '캡틴 도널드', img: 'assets/partners/donald_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4853,9 +5285,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#D6BCFA',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 데이지', isCustomSvg: 'daisy_baby' },
-          { name: '리본 데이지', isCustomSvg: 'daisy_classic' },
-          { name: '슈퍼스타 데이지', isCustomSvg: 'daisy_star' }
+          { name: '꼬마 데이지', img: 'assets/partners/daisy_1.svg?v=113', art: true },
+          { name: '리본 데이지', img: 'assets/partners/daisy_2.svg?v=113', art: true },
+          { name: '슈퍼스타 데이지', img: 'assets/partners/daisy_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4865,9 +5297,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#9AE6B4',
         dialogueType: 'disney',
         species: [
-          { name: '꼬마 구피', isCustomSvg: 'goofy_baby' },
-          { name: '유쾌한 구피', isCustomSvg: 'goofy_classic' },
-          { name: '슈퍼 구피', isCustomSvg: 'goofy_super' }
+          { name: '꼬마 구피', img: 'assets/partners/goofy_1.svg?v=113', art: true },
+          { name: '유쾌한 구피', img: 'assets/partners/goofy_2.svg?v=113', art: true },
+          { name: '슈퍼 구피', img: 'assets/partners/goofy_3.svg?v=113', art: true }
         ]
       },
       {
@@ -4877,9 +5309,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         eggColor: '#FBD38D',
         dialogueType: 'disney',
         species: [
-          { name: '아기 플루토', isCustomSvg: 'pluto_baby' },
-          { name: '씩씩한 플루토', isCustomSvg: 'pluto_classic' },
-          { name: '골든 플루토', isCustomSvg: 'pluto_golden' }
+          { name: '아기 플루토', img: 'assets/partners/pluto_1.svg?v=113', art: true },
+          { name: '씩씩한 플루토', img: 'assets/partners/pluto_2.svg?v=113', art: true },
+          { name: '골든 플루토', img: 'assets/partners/pluto_3.svg?v=113', art: true }
         ]
       }
     ];
@@ -7720,6 +8152,102 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       }
     }
 
+    // =====================================================================
+    // v11.3 — 8단계 성장 구간(외형 파츠) · 6단계 무대 배경 · 타격감 연출
+    //   · 모든 애니메이션은 CSS transform/opacity 일회성 키프레임
+    //   · left/right 애니메이션·상시 requestAnimationFrame 없음 (iPad 렉 방지)
+    // =====================================================================
+    const RANK_SPECS = [
+      { min: 1,  max: 2,   label: '새싹 파트너',  scene: 1, cutin: '🌱 파트너 탄생!' },
+      { min: 3,  max: 5,   label: '반짝 배지',    scene: 1, cutin: '✨ 반짝 배지 획득!' },
+      { min: 6,  max: 9,   label: '1차 진화',     scene: 2, cutin: '⚡ 외형 각성!' },
+      { min: 10, max: 13, label: '불꽃 아머',     scene: 3, cutin: '🔥 불꽃 아머 장착!' },
+      { min: 14, max: 19, label: '황금 견갑',     scene: 4, cutin: '🏅 황금 견갑 각성!' },
+      { min: 20, max: 24, label: '2차 대변신',    scene: 5, cutin: '👑 진화 변신!' },
+      { min: 25, max: 27, label: '초황금 후광',   scene: 5, cutin: '💫 초황금 후광!' },
+      { min: 28, max: 999, label: '황금 마스터',  scene: 6, cutin: '👑 황금 마스터!' }
+    ];
+
+    function getRankIdx(level) {
+      const lv = Math.max(0, toNum(level, 0));
+      for (let i = RANK_SPECS.length - 1; i >= 0; i--) {
+        if (lv >= RANK_SPECS[i].min) return i;
+      }
+      return 0;
+    }
+
+    const RANK_DECOR = [
+      '',
+      '<span class="rk rk-spark s1"></span><span class="rk rk-spark s2"></span><span class="rk rk-badge"></span>',
+      '<span class="rk rk-halo"></span><span class="rk rk-spark s1"></span><span class="rk rk-spark s2"></span><span class="rk rk-spark s3"></span>',
+      '<span class="rk rk-halo"></span><span class="rk rk-wing l"></span><span class="rk rk-wing r"></span><span class="rk rk-chest"></span><span class="rk rk-spark s1"></span>',
+      '<span class="rk rk-halo gold"></span><span class="rk rk-pauldron l"></span><span class="rk rk-pauldron r"></span><span class="rk rk-orbit"></span><span class="rk rk-badge"></span>',
+      '<span class="rk rk-halo gold"></span><span class="rk rk-wing l"></span><span class="rk rk-wing r"></span><span class="rk rk-chest"></span><span class="rk rk-orbit"></span>',
+      '<span class="rk rk-halo ultra"></span><span class="rk rk-bolt"></span><span class="rk rk-orbit"></span><span class="rk rk-spark s1"></span><span class="rk rk-spark s2"></span>',
+      '<span class="rk rk-crown"></span><span class="rk rk-halo ultra"></span><span class="rk rk-constel"></span><span class="rk rk-chest"></span><span class="rk rk-orbit"></span>'
+    ];
+
+    const lastRankDecor = ['', ''];
+
+    function renderRankDecor(pIdx, level, isArt, isEgg) {
+      const el = document.getElementById(`acc-${pIdx}`);
+      if (!el) return;
+      const rank = isEgg ? -1 : getRankIdx(level);
+      const html = (!isArt || rank < 1) ? '' : RANK_DECOR[rank];
+      if (lastRankDecor[pIdx] === html) return;
+      lastRankDecor[pIdx] = html;
+      el.innerHTML = html;
+    }
+
+    // ---------- 타격감 연출 ----------
+    function v113FxEl(cls, parent, life) {
+      const el = document.createElement('span');
+      el.className = cls;
+      parent.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, life);
+      return el;
+    }
+
+    function v113Impact(pIdx, quest) {
+      const stageEl = document.getElementById(`stage-${pIdx}`);
+      const dispEl = document.getElementById(`disp-${pIdx}`);
+      if (!stageEl) return;
+      const wrap = stageEl.querySelector('.pokemon-wrapper');
+      if (dispEl) {
+        dispEl.classList.remove('fx-squish');
+        void dispEl.offsetWidth;              // 리플로우 1회로 애니메이션 재시작
+        dispEl.classList.add('fx-squish');
+        setTimeout(() => dispEl.classList.remove('fx-squish'), 720);
+      }
+      if (!wrap) return;
+      v113FxEl('fx-shockwave', wrap, 820);
+      setTimeout(() => v113FxEl('fx-shockwave delay', wrap, 820), 90);
+      const expGain = toNum(quest && quest.exp, 0);
+      if (expGain > 0) v113FxEl('fx-pop', wrap, 1120).textContent = `+${expGain} EXP`;
+      setTimeout(() => {
+        const berryEl = v113FxEl('fx-pop berry', wrap, 1120);
+        berryEl.textContent = `🍎 +${toNum(quest && quest.berry, 1)}`;
+      }, 150);
+    }
+
+    function v113RankFx(pIdx, rank) {
+      const stageEl = document.getElementById(`stage-${pIdx}`);
+      if (!stageEl) return;
+      const spec = RANK_SPECS[Math.max(0, Math.min(RANK_SPECS.length - 1, rank))] || RANK_SPECS[0];
+      // 진화 모달이 떠 있으면 모달 카드를 흔들고, 아니면 무대를 흔듭니다.
+      const evo = document.getElementById('evo-modal');
+      const modalOpen = !!(evo && evo.classList.contains('active'));
+      const shakeTarget = modalOpen ? (evo.querySelector('.modal-box') || stageEl) : stageEl;
+      shakeTarget.classList.remove('fx-shake');
+      void shakeTarget.offsetWidth;
+      shakeTarget.classList.add('fx-shake');
+      setTimeout(() => shakeTarget.classList.remove('fx-shake'), 470);
+      if (!modalOpen) v113FxEl('fx-flash', stageEl, 560);
+      const cut = v113FxEl('fx-cutin' + (rank >= 2 ? ' evolve' : ''), stageEl, 1900);
+      cut.textContent = spec.cutin;
+      if (typeof fireConfetti === 'function') { try { fireConfetti(pIdx); } catch (err) {} }
+    }
+
     // -------------------------------------------------------------------------
     // v11.2: 캐릭터 무대 DOM 재사용
     //  예전엔 renderProfile()이 돌 때마다 <img>/SVG를 통째로 갈아끼워서
@@ -7782,6 +8310,12 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       const tierIdx = Math.max(0, Math.min(2, toNum(stage.speciesIdx, 0)));
       const stageEl = document.getElementById(`stage-${pIdx}`);
       if (stageEl) stageEl.dataset.tier = String(stage.isEgg ? 1 : tierIdx + 1);
+      // v11.3: 8단계 성장 구간에 맞춘 무대 배경(data-scene)과 외형 파츠
+      const rankIdx = stage.isEgg ? 0 : getRankIdx(stage.level);
+      if (stageEl) {
+        stageEl.dataset.scene = String(RANK_SPECS[rankIdx].scene);
+        stageEl.dataset.rank = String(stage.isEgg ? 0 : rankIdx);
+      }
 
       if (auraEl) {
         auraEl.className = 'aura-ring';
@@ -7814,7 +8348,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
           if (currentSpecies.art) {
             // 고품질 일러스트: 단계가 오를수록 몸집도 커집니다 (1단계 → 2단계 → 3단계)
-            const artPct = Math.round([72, 88, 104][tierIdx] * (1 + expRatio * 0.04));
+            const artPct = Math.round([78, 94, 110][tierIdx] * (1 + expRatio * 0.04));
             setCharacterMarkup(dispEl, `
               <img src="${currentSpecies.img}" alt="${currentSpecies.name}" class="pokemon-img art-img ${sleepClass}" style="--art:${artPct}%;" decoding="async">
             `, pIdx);
@@ -7837,6 +8371,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
       // 🔥 매일매일 자동으로 장착되는 다이내믹 파츠 렌더링!
       renderAutoAccessories(pIdx, stage.level, stage.isEgg, !!currentSpecies.art);
+      renderRankDecor(pIdx, stage.level, !!currentSpecies.art, stage.isEgg);
 
       const happiness = isHungryOrSleepy ? 40 : Math.min(100, 50 + (completedCount * 10) + toNum(p.happyBonus, 0));
       document.getElementById(`stat-pill-${pIdx}`).innerText = `❤️ 행복도 ${happiness}% · 습관 ${p.totalHabitsDone || 0}개 완료`;
@@ -7982,6 +8517,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         speak(pIdx, `미션 성공! (+${q.exp} EXP) 🎉`);
         addExp(pIdx, q.exp);
         v11MissionComplete(pIdx, q);
+        v113Impact(pIdx, q);
       } else {
         q.completed = false;
         q.at = stamp;
@@ -8007,6 +8543,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       const p = appData.profiles[pIdx];
       if (!p) return;
       const gain = Math.max(0, toNum(amount, 0));
+      const v113RankBefore = getRankIdx(p.growthLevel || 0);
       p.exp = Math.max(0, toNum(p.exp, 0)) + gain;
 
       const maxLevel = GROWTH_STAGES.length - 1;
@@ -8026,7 +8563,13 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         const topStage = getStageSpec(maxLevel, p);
         if (p.exp >= topStage.maxExp) p.exp = topStage.maxExp - 1;  // 최고 단계에서 경험치 폭주 방지
       }
-      if (leveled) triggerStageUp(pIdx, p.growthLevel);
+      if (leveled) {
+        triggerStageUp(pIdx, p.growthLevel);
+        // v11.3: 8단계 구간(외형)이 바뀌면 각성 컷인 연출
+        if (v113RankBefore >= 0 && v113RankBefore !== getRankIdx(p.growthLevel)) {
+          v113RankFx(pIdx, getRankIdx(p.growthLevel));
+        }
+      }
       ensurePartnerHistory(p);
     }
 
