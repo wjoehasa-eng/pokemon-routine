@@ -6582,7 +6582,9 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         profiles: [p0, p1],
         questVersion: d.questVersion || '20261112_custom_v1',
         synergyDate: d.synergyDate || '',
-        synergyEnabled: (d.synergyEnabled === true),
+        // v12.0 반영 시(기존 동작 유지): 저장된 값이 없으면 합체 기능은 켜진 상태가 기본입니다.
+        //  (v11.5.1까지의 기본값과 같게 두어, 업데이트 후 아이 화면에서 합체 배너가 갑자기 사라지지 않게 합니다.)
+        synergyEnabled: (d.synergyEnabled === false) ? false : true,
         synergyEnabledAt: toNum(d.synergyEnabledAt, 0),
         ttsEnabled: (d.ttsEnabled !== false),
         ttsEnabledAt: toNum(d.ttsEnabledAt, 0),
