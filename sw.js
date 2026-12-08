@@ -1,9 +1,9 @@
 /* 루틴 다마고치 서비스 워커 (wjoehasa-eng/pokemon-routine)
    - 범위: /pokemon-routine/ (저장소마다 독립)
-   - 전략: network-first — 온라인일 때는 항상 새 파일을 받고, 오프라인일 때만 캐시로 대체합니다.
+   - 전략: network-first (v12.0 캐시 갱신) — 온라인일 때는 항상 새 파일을 받고, 오프라인일 때만 캐시로 대체합니다.
    - 아이 성장 기록은 저장소가 아니라 기기(localStorage)와 구글 시트/Firebase에 있어
      여기서 미리 캐시할 데이터 파일은 없습니다. 다른 출처(시트·Firebase·폰트)는 건드리지 않습니다. */
-const CACHE = 'pokemon-routine-v3';
+const CACHE = 'pokemon-routine-v12-0';
 const SCOPE_PATH = new URL('./', self.location).pathname;
 const ASSETS = [
   './',
