@@ -4522,112 +4522,112 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
     /* 🧒👦 형제 공통: 2열 그리드 스크롤 + 큰 카드 + 밥주기 버튼 확대 */
-    #col-0 .quest-list,
-    #col-1 .quest-list {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      align-content: start;
-      touch-action: pan-y; /* 세로 스크롤 유지 */
-    }
+#col-0 .quest-list,
+#col-1 .quest-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  align-content: start;
+  touch-action: pan-y; /* 세로 스크롤 유지 */
+}
 
-    #col-0 .quest-card,
-    #col-1 .quest-card {
-      position: relative;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      min-height: 112px;
-      padding: 12px 8px 10px;
-      margin-bottom: 0 !important;
-      gap: 6px;
-      border-radius: 20px;
-      border-width: 2.5px;
-      touch-action: pan-y;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-    }
+#col-0 .quest-card,
+#col-1 .quest-card {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 112px;
+  padding: 12px 8px 10px;
+  margin-bottom: 0 !important;
+  gap: 6px;
+  border-radius: 20px;
+  border-width: 2.5px;
+  touch-action: pan-y;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
 
-    #col-1 .quest-card {
-      min-height: 120px;
-      border-width: 3px;
-    }
+#col-1 .quest-card {
+  min-height: 120px;
+  border-width: 3px;
+}
 
-    /* iOS 스크롤 안에서도 손가락이 닿자마자 바로 눌림 표시 */
-    #col-0 .quest-card.is-pressing,
-    #col-1 .quest-card.is-pressing {
-      transform: scale(0.95);
-      background: #FFFBEB;
-      border-color: #F6AD55;
-    }
+/* iOS 스크롤 안에서도 손가락이 닿자마자 바로 눌림 표시 */
+#col-0 .quest-card.is-pressing,
+#col-1 .quest-card.is-pressing {
+  transform: scale(0.95);
+  background: #FFFBEB;
+  border-color: #F6AD55;
+}
 
-    #col-0 .quest-icon-tile,
-    #col-1 .quest-icon-tile {
-      width: 52px;
-      height: 52px;
-      font-size: 32px;
-      border-radius: 16px;
-    }
+#col-0 .quest-icon-tile,
+#col-1 .quest-icon-tile {
+  width: 52px;
+  height: 52px;
+  font-size: 32px;
+  border-radius: 16px;
+}
 
-    #col-1 .quest-icon-tile {
-      width: 60px;
-      height: 60px;
-      font-size: 38px;
-    }
+#col-1 .quest-icon-tile {
+  width: 60px;
+  height: 60px;
+  font-size: 38px;
+}
 
-    #col-0 .quest-body,
-    #col-1 .quest-body {
-      flex: 0 0 auto;
-      width: 100%;
-      justify-content: center;
-    }
+#col-0 .quest-body,
+#col-1 .quest-body {
+  flex: 0 0 auto;
+  width: 100%;
+  justify-content: center;
+}
 
-    #col-0 .quest-title,
-    #col-1 .quest-title {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.28;
-      text-align: center;
-    }
+#col-0 .quest-title,
+#col-1 .quest-title {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.28;
+  text-align: center;
+}
 
-    #col-1 .quest-title {
-      font-size: 13.5px;
-      font-weight: 900;
-    }
+#col-1 .quest-title {
+  font-size: 13.5px;
+  font-weight: 900;
+}
 
-    /* 작은 체크 원만 조준하지 않게 우상단 배지로 이동 */
-    #col-0 .quest-checkbox-icon,
-    #col-1 .quest-checkbox-icon {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 26px;
-      height: 26px;
-      font-size: 15px;
-      margin: 0 !important;
-    }
+/* 작은 체크 원만 조준하지 않게 우상단 배지로 이동 */
+#col-0 .quest-checkbox-icon,
+#col-1 .quest-checkbox-icon {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  margin: 0 !important;
+}
 
-    /* 양쪽 캐릭터·밥주기 터치 반응 개선 및 버튼 확대 */
-    #col-0 .pokemon-wrapper,
-    #col-1 .pokemon-wrapper,
-    #col-0 .stage-feed-fab,
-    #col-1 .stage-feed-fab {
-      touch-action: manipulation;
-    }
+/* 양쪽 캐릭터·밥주기 터치 반응 개선 및 버튼 확대 */
+#col-0 .pokemon-wrapper,
+#col-1 .pokemon-wrapper,
+#col-0 .stage-feed-fab,
+#col-1 .stage-feed-fab {
+  touch-action: manipulation;
+}
 
-    @media (min-width: 700px) {
-      #col-0 .stage-feed-fab,
-      #col-1 .stage-feed-fab {
-        width: 88px;
-        height: 66px;
-        font-size: 13px;
-        border-radius: 18px;
-      }
-      #col-0 .stage-feed-fab .fab-emoji,
-      #col-1 .stage-feed-fab .fab-emoji {
-        font-size: 25px;
-      }
-    }
+@media (min-width: 700px) {
+  #col-0 .stage-feed-fab,
+  #col-1 .stage-feed-fab {
+    width: 88px;
+    height: 66px;
+    font-size: 13px;
+    border-radius: 18px;
+  }
+  #col-0 .stage-feed-fab .fab-emoji,
+  #col-1 .stage-feed-fab .fab-emoji {
+    font-size: 25px;
+  }
+}
 
   </style>
 </head>
