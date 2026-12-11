@@ -4521,6 +4521,114 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       margin: 0;
     }
 
+    /* 🧒👦 형제 공통: 2열 그리드 스크롤 + 큰 카드 + 밥주기 버튼 확대 */
+    #col-0 .quest-list,
+    #col-1 .quest-list {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      align-content: start;
+      touch-action: pan-y; /* 세로 스크롤 유지 */
+    }
+
+    #col-0 .quest-card,
+    #col-1 .quest-card {
+      position: relative;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 112px;
+      padding: 12px 8px 10px;
+      margin-bottom: 0 !important;
+      gap: 6px;
+      border-radius: 20px;
+      border-width: 2.5px;
+      touch-action: pan-y;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #col-1 .quest-card {
+      min-height: 120px;
+      border-width: 3px;
+    }
+
+    /* iOS 스크롤 안에서도 손가락이 닿자마자 바로 눌림 표시 */
+    #col-0 .quest-card.is-pressing,
+    #col-1 .quest-card.is-pressing {
+      transform: scale(0.95);
+      background: #FFFBEB;
+      border-color: #F6AD55;
+    }
+
+    #col-0 .quest-icon-tile,
+    #col-1 .quest-icon-tile {
+      width: 52px;
+      height: 52px;
+      font-size: 32px;
+      border-radius: 16px;
+    }
+
+    #col-1 .quest-icon-tile {
+      width: 60px;
+      height: 60px;
+      font-size: 38px;
+    }
+
+    #col-0 .quest-body,
+    #col-1 .quest-body {
+      flex: 0 0 auto;
+      width: 100%;
+      justify-content: center;
+    }
+
+    #col-0 .quest-title,
+    #col-1 .quest-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.28;
+      text-align: center;
+    }
+
+    #col-1 .quest-title {
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    /* 작은 체크 원만 조준하지 않게 우상단 배지로 이동 */
+    #col-0 .quest-checkbox-icon,
+    #col-1 .quest-checkbox-icon {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
+      margin: 0 !important;
+    }
+
+    /* 양쪽 캐릭터·밥주기 터치 반응 개선 및 버튼 확대 */
+    #col-0 .pokemon-wrapper,
+    #col-1 .pokemon-wrapper,
+    #col-0 .stage-feed-fab,
+    #col-1 .stage-feed-fab {
+      touch-action: manipulation;
+    }
+
+    @media (min-width: 700px) {
+      #col-0 .stage-feed-fab,
+      #col-1 .stage-feed-fab {
+        width: 88px;
+        height: 66px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+      #col-0 .stage-feed-fab .fab-emoji,
+      #col-1 .stage-feed-fab .fab-emoji {
+        font-size: 25px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -13394,5 +13502,142 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
 
   </script>
+
+<script>
+(function () {
+  var board = document.querySelector('.dashboard-body');
+  if (!board) return;
+
+  var IMMEDIATE_SEL = '.stage-feed-fab, .pokemon-wrapper';
+  var QUEST_SEL = '.quest-card';
+  var inSyntheticClick = false;
+  var lastTap = {};
+  var suppressUntil = {};
+  var activeTouches = {};
+
+  function findClosest(node, sel) {
+    var el = node && node.nodeType === 1 ? node : (node && node.parentElement);
+    return el ? el.closest(sel) : null;
+  }
+
+  function getKey(el) {
+    if (!el) return 'other';
+    var col = el.closest('.profile-col');
+    var prefix = col ? col.id + ':' : '';
+    if (el.id) return el.id;
+    if (el.classList.contains('pokemon-wrapper')) return prefix + 'pet';
+    if (el.classList.contains('quest-card') && el.parentNode) {
+      return prefix + 'q-' + Array.prototype.indexOf.call(el.parentNode.children, el);
+    }
+    return prefix + 'other';
+  }
+
+  function fireOnce(target) {
+    var key = getKey(target);
+    var now = Date.now();
+    if (now - (lastTap[key] || 0) < 600) return; // 0.6초 연타 방어
+    lastTap[key] = now;
+    suppressUntil[key] = now + 800;
+
+    inSyntheticClick = true;
+    try {
+      target.click();
+    } finally {
+      inSyntheticClick = false;
+    }
+  }
+
+  board.addEventListener('touchstart', function (e) {
+    if (!e.changedTouches) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+
+      // 1) 캐릭터 쓰담 & 밥주기: 닿는 즉시 실행
+      var immediateEl = findClosest(t.target, IMMEDIATE_SEL);
+      if (immediateEl) {
+        fireOnce(immediateEl);
+        continue;
+      }
+
+      // 2) 미션 카드: 눌림 표시 + 손가락별 독립 추적
+      var card = findClosest(t.target, QUEST_SEL);
+      if (!card) continue;
+      card.classList.add('is-pressing');
+      var list = card.closest('.quest-list');
+      activeTouches[t.identifier] = {
+        card: card,
+        list: list,
+        x: t.clientX,
+        y: t.clientY,
+        scrollTop: list ? list.scrollTop : 0,
+        moved: false,
+        time: Date.now()
+      };
+    }
+  }, { passive: true });
+
+  board.addEventListener('touchmove', function (e) {
+    if (!e.changedTouches) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      var st = activeTouches[t.identifier];
+      if (!st || st.moved) continue;
+      var dx = Math.abs(t.clientX - st.x);
+      var dy = Math.abs(t.clientY - st.y);
+      var scrollDiff = st.list ? Math.abs(st.list.scrollTop - st.scrollTop) : 0;
+      if (scrollDiff >= 18 || dx >= 36 || dy >= 36) {
+        st.moved = true;
+        st.card.classList.remove('is-pressing');
+      }
+    }
+  }, { passive: true });
+
+  board.addEventListener('touchend', function (e) {
+    if (!e.changedTouches) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      var st = activeTouches[t.identifier];
+      if (!st) continue;
+      delete activeTouches[t.identifier];
+      st.card.classList.remove('is-pressing');
+
+      if (st.moved) continue;
+      var dx = Math.abs(t.clientX - st.x);
+      var dy = Math.abs(t.clientY - st.y);
+      var scrollDiff = st.list ? Math.abs(st.list.scrollTop - st.scrollTop) : 0;
+      var elapsed = Date.now() - st.time;
+
+      // 살짝 밀린 터치(36px 이내) & 스크롤 거의 없을 때 정상 탭으로 인정
+      if (scrollDiff < 18 && dx < 36 && dy < 36 && elapsed < 1800) {
+        fireOnce(st.card);
+      }
+    }
+  }, { passive: true });
+
+  board.addEventListener('touchcancel', function (e) {
+    if (!e.changedTouches) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var st = activeTouches[e.changedTouches[i].identifier];
+      if (st) {
+        st.card.classList.remove('is-pressing');
+        delete activeTouches[e.changedTouches[i].identifier];
+      }
+    }
+  }, { passive: true });
+
+  // 직후 발생하는 Safari 기본 click 중복 차단
+  board.addEventListener('click', function (e) {
+    if (inSyntheticClick) return;
+    var target = findClosest(e.target, IMMEDIATE_SEL + ', ' + QUEST_SEL);
+    if (!target) return;
+    var key = getKey(target);
+    if (Date.now() < (suppressUntil[key] || 0)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
