@@ -39,8 +39,13 @@ async def main():
 
         async def mock_sheet(route):
             if route.request.method == "POST":
-                if state["doc"]:
-                    state["doc"]["updatedAt"] = 2 * 10 ** 12   # 저장 확인용: 시각만 최신
+                # 저장 확인(verifyStored)용: 시각만 앱이 보낸 값으로 맞추고, 성장 내용은 옛 상태로 둡니다.
+                try:
+                    sent = json.loads(route.request.post_data or "{}")
+                    if state["doc"] and sent.get("updatedAt"):
+                        state["doc"]["updatedAt"] = sent["updatedAt"]
+                except Exception:
+                    pass
                 await route.fulfill(status=200, body="ok", content_type="text/plain")
             else:
                 await route.fulfill(status=200, body=json.dumps(state["doc"] or {}),
@@ -224,9 +229,19 @@ async def main():
         state["doc"].clear()
         state["doc"].update(doc2)
         await pg.evaluate("() => { appData.sheetsSyncUrl = '" + MOCK + "'; }")
-        await pg.wait_for_timeout(2500)     # 대기 중 이벤트 보너스 소진
-        await pg.evaluate("pullFromSheets({force:true})")
-        await pg.wait_for_timeout(2000)
+        # 진행 중인 저장/동기화가 끝날 때까지 기다린 뒤 pull
+        for _ in range(30):
+            busy = await pg.evaluate("() => !!(isPushing || isSyncing)")
+            if not busy:
+                break
+            await pg.wait_for_timeout(400)
+        await pg.wait_for_timeout(1500)     # 대기 중 이벤트 보너스 소진
+        for _ in range(12):
+            res = await pg.evaluate("async () => await pullFromSheets({force:true})")
+            if res.get("ok"):
+                break
+            await pg.wait_for_timeout(900)
+        await pg.wait_for_timeout(1500)
         remote_follow = await pg.evaluate("() => ({exp: appData.profiles[0].exp, lv: appData.profiles[0].growthLevel})")
         check("다른 기기의 더 늦은 새 알(0)을 따라감", remote_follow["exp"] <= 30 and remote_follow["lv"] == 0, remote_follow)
 

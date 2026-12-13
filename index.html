@@ -6953,8 +6953,10 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
         //   첫 시트 병합/새로고침 만으로 알에 금이 가고 별이 차던 원인입니다.
         const lFresh = toNum(lp.eggStartAt, 0);
         const rFresh = toNum(rp.eggStartAt, 0);
-        const localFreshWins = lFresh > rFresh;
-        const remoteFreshWins = rFresh > lFresh;
+        // 새 출발 표식이 더 늦고, 반대편이 '그 뒤로' 아무것도 바꾸지 않았을 때만 새 알이 이깁니다.
+        //  (다른 기기에서 새 알을 시작한 뒤 미션을 해서 더 최신이면 그 기록을 따라갑니다)
+        const localFreshWins = (lFresh > rFresh) && (lFresh >= rLevelAt) && (lFresh >= rState);
+        const remoteFreshWins = (rFresh > lFresh) && (rFresh >= lLevelAt) && (rFresh >= lState);
         const takeRemoteLevel = remoteFreshWins ? true : (localFreshWins ? false : ((rLevelAt > lLevelAt) || trustRemote));
         const takeRemoteState = remoteFreshWins ? true : (localFreshWins ? false : ((rState > lState) || trustRemote));
 
@@ -11576,9 +11578,26 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
     function adminSetLevelPreset(lvl) {
       const p = appData.profiles[adminTargetPIdx];
+      const stamp = nextStamp();
       p.growthLevel = lvl;
       p.exp = (lvl === 0) ? 0 : 25;
-      p.levelAt = nextStamp();
+      p.levelAt = stamp;
+      // v12.2: 부모가 직접 바꾼 상태가 시트 병합에서 되돌아가지 않게 함께 확정
+      p.stateAt = stamp;
+      if (lvl === 0) {
+        // 알(Lv.0)로 되돌리면 새 출발로 기록 → 옛 경험치·도감 레벨이 되살아나지 않음
+        p.eggStartAt = stamp;
+        p.eggPartner = p.partnerId;
+        if (!p.partnerHistory) p.partnerHistory = {};
+        const prevFirst = (p.partnerHistory[p.partnerId] || {}).firstDate;
+        p.partnerHistory[p.partnerId] = {
+          partnerId: p.partnerId, level: 0, exp: 0, habitsDone: 0,
+          firstDate: prevFirst || getTodayStr(), date: getTodayStr(), isChampion: false, at: stamp
+        };
+      } else {
+        p.eggStartAt = 0;
+        p.eggPartner = '';
+      }
       ensurePartnerHistory(p);
       renderAdminModal();
     }
@@ -11588,6 +11607,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       const val = parseInt(document.getElementById('admin-exp-input').value, 10);
       if (!isNaN(val) && val >= 0) {
         p.exp = val;
+        p.stateAt = nextStamp();
         ensurePartnerHistory(p);
         renderAdminModal();
       }
