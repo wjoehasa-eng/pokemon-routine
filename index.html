@@ -10245,6 +10245,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       if (p.partnerHistory[familyId]) p.partnerHistory[familyId].at = Math.max(toNum(p.partnerHistory[familyId].at, 0), toNum(p.levelAt, 0));
       // 새로 고른 파트너가 화면에 즉시 보이도록 먼저 그리고, 시트 저장은 그 다음에
       renderProfile(targetPartnerSelectPIdx);
+      try { checkBrotherSynergyCondition(); } catch (e) {}
       closeSelectModal();
       saveData();
     }
