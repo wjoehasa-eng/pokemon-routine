@@ -638,7 +638,11 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       touch-action: manipulation;
       gap: 13px;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
       -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
 
@@ -4638,6 +4642,51 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
   margin: 0 !important;
 }
 
+/* 🐾 v12.3 — 완료된 미션은 2초 꾹 눌러야 취소(게이지) + 길게 누를 때 선택·메뉴 방지 */
+.quest-card,
+.quest-card * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+.quest-card .lp-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(254, 178, 178, 0.55), rgba(245, 101, 101, 0.62));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  z-index: 0;
+}
+.quest-card .lp-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.quest-card .lp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #E53E3E;
+  border-radius: 0 3px 3px 0;
+}
+.quest-card.lp-holding .lp-fill,
+.quest-card.lp-holding .lp-bar { opacity: 1; }
+.quest-card.lp-holding { border-color: #F56565 !important; }
+#col-0 .quest-card > .quest-icon-tile,
+#col-0 .quest-card > .quest-body,
+#col-1 .quest-card > .quest-icon-tile,
+#col-1 .quest-card > .quest-body { position: relative; z-index: 1; }
+#col-0 .quest-checkbox-icon,
+#col-1 .quest-checkbox-icon { z-index: 2; }
+
 /* 양쪽 캐릭터·밥주기 터치 반응 개선 및 버튼 확대 */
 #col-0 .pokemon-wrapper,
 #col-1 .pokemon-wrapper,
@@ -4695,7 +4744,7 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     <!-- 상단 글로벌 바 (v12.0 슬림 키즈 바 · 관리UI는 🔒 부모 허브로 격리) -->
     <div class="header-bar">
       <div class="top-action-row">
-        <div class="app-title-badge"><span class="app-title-text">🐾 우리 집 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v12.2</span></div>
+        <div class="app-title-badge"><span class="app-title-text">🐾 우리 집 루틴 다마고치</span> <span class="app-version-chip" id="app-version-chip">v12.3</span></div>
         <div class="top-sync-btns" style="margin-left:auto; align-items:center;">
           <button class="top-btn synergy-top-btn" id="synergy-top-btn" onclick="openSynergyModal()" style="display: none; background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFD93D); color: #FFFFFF; font-weight: 900; animation: synergyPulse 1.5s infinite alternate; box-shadow: 0 0 12px rgba(255, 107, 107, 0.6); border: none;">⚡ 합체!</button>
           <button class="sync-dot-btn" id="sync-dot-btn" onclick="manualSyncNow()" title="시트 동기화 상태 (터치하면 지금 동기화)" aria-label="시트 동기화">
@@ -6550,8 +6599,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     // =========================================================================
     // 🧬 v9.4~v9.7 안정성 엔진 — 데이터 정규화 · 필드단위 병합 · 검증된 클라우드 저장
     // =========================================================================
-    const APP_VERSION = 'v12.2';
-    const APP_BUILD = '2026-12-13 20:30';
+    const APP_VERSION = 'v12.3';
+    const APP_BUILD = '2026-12-16 21:50';
     const SCHEMA_VERSION = 4;
     const SHEET_CELL_LIMIT = 50000;   // 구글 시트 단일 셀 최대 문자 수
     const SHEET_BUDGET = 45000;       // 안전 예산 (셀 한도에서 5,000자 여유)
@@ -9602,6 +9651,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
               <div class="quest-title">${getQuestCleanText(q)}</div>
             </div>
             <div class="quest-checkbox-icon">${q.completed ? '✓' : ''}</div>
+            <div class="lp-fill" aria-hidden="true"></div>
+            <div class="lp-bar" aria-hidden="true"><div class="lp-bar-fill"></div></div>
           `;
             questListEl.appendChild(btn);
           });
@@ -9610,8 +9661,8 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
           quests.forEach((q, i) => {
             const card = questListEl.children[i];
             if (!card) return;
-            const wantClass = `quest-card ${q.completed ? 'completed' : ''}`;
-            if (card.className !== wantClass) card.className = wantClass;
+            // 🐾 v12.3: 꾹 누르기 중(lp-holding) 클래스를 지우지 않도록 completed만 토글
+            card.classList.toggle('completed', !!q.completed);
             const iconEl = card.children[0];
             const titleEl = card.children[1] && card.children[1].firstElementChild;
             const checkEl = card.children[2];
@@ -9682,17 +9733,33 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
     let lastQuestTap = { key: '', at: 0 };
 
-    function handleQuestClick(pIdx, questId, sourceEl) {
+    /* 🐾 v12.3 — 완료된 미션은 2초 꾹 눌러야 취소합니다.
+       · 짧은 탭/클릭(opts.allowCancel 없음)은 완료 상태를 그대로 유지
+       · 꾹 눌러 취소한 직후 손을 떨 때 따라오는 click/터치가 다시 완료로
+         뒤집지 않도록 취소 직후 1.2초 동안은 이 미션의 토글을 받지 않습니다. */
+    const QUEST_HOLD_CANCEL_MS = 2000;
+    const QUEST_CANCEL_COOLDOWN_MS = 1200;
+    const questCancelGuard = {};
+
+    function handleQuestClick(pIdx, questId, sourceEl, opts) {
       const p = appData.profiles[pIdx];
       if (!p || !Array.isArray(p.quests)) return;
       const q = p.quests.find(item => item.id === questId);
       if (!q) return;
 
-      // ⚡ 연타·두 손가락 동시 터치 방어: 같은 미션을 400ms 안에 또 누르면 무시
       const key = pIdx + ':' + questId;
       const now = Date.now();
+      const allowCancel = !!(opts && opts.allowCancel);
+
+      // 🐾 v12.3: 완료된 미션은 2초 꾹 누르기(allowCancel)로만 취소
+      if (q.completed && !allowCancel) return;
+      // 🐾 v12.3: 꾹 눌러 취소한 직후의 후속 click/터치 재완료 방지 쿨다운
+      if (!allowCancel && now < (questCancelGuard[key] || 0)) return;
+
+      // ⚡ 연타·두 손가락 동시 터치 방어: 같은 미션을 400ms 안에 또 누르면 무시
       if (lastQuestTap.key === key && (now - lastQuestTap.at) < QUEST_TAP_GUARD_MS) return;
       lastQuestTap = { key: key, at: now };
+      if (allowCancel) questCancelGuard[key] = now + QUEST_CANCEL_COOLDOWN_MS;
 
       // 자정을 넘겨 앱이 켜져 있었어도 오늘 미션부터 시작되게
       checkDateRollover();
@@ -13664,10 +13731,20 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
 
   var IMMEDIATE_SEL = '.stage-feed-fab, .pokemon-wrapper';
   var QUEST_SEL = '.quest-card';
+  var HOLD_MS = 2000;             // 🐾 v12.3: 완료된 미션을 취소하려면 꾹 누르는 시간
+  var HOLD_MOVE_CANCEL = 10;      // 이만큼(px) 움직이면 게이지 즉시 초기화
+  var HOLD_SHOW_DELAY = 110;      // 짧은 탭에서 게이지가 깜빡이지 않게 표시를 살짝 늦춤
+  var CANCEL_SUPPRESS_MS = 1200;  // 꾹 눌러 취소 직후 따라오는 click 차단 시간
   var inSyntheticClick = false;
   var lastTap = {};
   var suppressUntil = {};
   var activeTouches = {};
+  var holds = {};                 // touch identifier 또는 'mouse' → 진행 중인 꾹 누르기 상태
+  var firedHolds = {};            // 2초를 채워 취소된 뒤, 손을 뗄 때까지 기억(후속 click 차단)
+
+  function perfNow() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
 
   function findClosest(node, sel) {
     var el = node && node.nodeType === 1 ? node : (node && node.parentElement);
@@ -13701,6 +13778,125 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     }
   }
 
+  /* ── 🐾 v12.3: 완료된 미션 2초 꾹 눌러 취소 + 좌→우 게이지 ───────────── */
+  function gaugeEls(card) {
+    return {
+      fill: card.querySelector('.lp-fill'),
+      bar: card.querySelector('.lp-bar-fill')
+    };
+  }
+
+  function paintHold(rec, progress) {
+    if (!rec || !rec.card) return;
+    var els = gaugeEls(rec.card);
+    var p = Math.max(0, Math.min(1, progress));
+    var pct = (p * 100).toFixed(1) + '%';
+    if (els.fill) els.fill.style.width = pct;
+    if (els.bar) els.bar.style.width = pct;
+  }
+
+  function stopHold(rec) {
+    if (!rec) return;
+    rec.active = false;
+    if (rec.raf) { cancelAnimationFrame(rec.raf); rec.raf = 0; }
+    if (rec.timer) { clearTimeout(rec.timer); rec.timer = 0; }
+    if (holds[rec.id] === rec) delete holds[rec.id];
+    if (rec.card) {
+      rec.card.classList.remove('lp-holding');
+      rec.card.classList.remove('is-pressing');
+      paintHold(rec, 0);
+    }
+  }
+
+  function cancelHold(rec) {
+    // 2초 전에 손을 떼거나 10px 이상 움직이면 게이지만 초기화 — 완료 상태 유지
+    if (!rec || rec.fired) return;
+    stopHold(rec);
+  }
+
+  function firedHold(rec) {
+    if (!rec || rec.fired) return;
+    rec.fired = true;
+    var card = rec.card;
+    var key = rec.key;
+    var id = rec.id;
+    firedHolds[id] = key;                  // 손을 뗄 때까지 후속 click 차단용
+    suppressUntil[key] = Date.now() + CANCEL_SUPPRESS_MS;
+    stopHold(rec);
+    if (!card || !card.isConnected) return;
+
+    var col = card.closest('.profile-col');
+    var pIdx = (col && col.id === 'col-1') ? 1 : 0;
+    var questId = card.dataset.qid;
+    // 꾹 누르기 취소만 허용(opts.allowCancel) — 짧은 탭/클릭은 절대 취소되지 않음
+    if (typeof handleQuestClick === 'function') {
+      handleQuestClick(pIdx, questId, card, { allowCancel: true });
+    }
+  }
+
+  function startHold(id, card, x, y, list, scrollTop) {
+    var existing = holds[id];
+    if (existing) cancelHold(existing);
+    // 같은 카드에 다른 손가락으로 중복 시작하지 않음
+    for (var k in holds) {
+      if (holds[k] && holds[k].card === card) return null;
+    }
+    var rec = {
+      id: id,
+      card: card,
+      key: getKey(card),
+      x: x,
+      y: y,
+      list: list || null,
+      scrollTop: scrollTop || 0,
+      start: perfNow(),
+      active: true,
+      fired: false,
+      raf: 0,
+      timer: 0
+    };
+    holds[id] = rec;
+
+    function frame() {
+      if (!rec.active || rec.fired) return;
+      var elapsed = perfNow() - rec.start;
+      if (elapsed >= HOLD_SHOW_DELAY && !card.classList.contains('lp-holding')) {
+        card.classList.add('lp-holding');
+      }
+      if (card.classList.contains('lp-holding')) {
+        paintHold(rec, elapsed / HOLD_MS);
+      }
+      if (elapsed < HOLD_MS) rec.raf = requestAnimationFrame(frame);
+    }
+    rec.raf = requestAnimationFrame(frame);
+    rec.timer = setTimeout(function () {
+      if (!rec.active || rec.fired) return;
+      paintHold(rec, 1);
+      firedHold(rec);
+    }, HOLD_MS);
+    return rec;
+  }
+
+  function moveHold(rec, x, y, list) {
+    if (!rec || !rec.active || rec.fired) return false;
+    var dx = Math.abs(x - rec.x);
+    var dy = Math.abs(y - rec.y);
+    var scrollDiff = (list && rec.list) ? Math.abs(list.scrollTop - rec.scrollTop) : 0;
+    if (dx >= HOLD_MOVE_CANCEL || dy >= HOLD_MOVE_CANCEL || scrollDiff >= 4) {
+      cancelHold(rec);
+      return true;
+    }
+    return false;
+  }
+
+  // 2초를 채워 취소된 뒤 손을 뗄 때: 그 직후의 click(고스트 클릭)까지 차단 시간을 갱신
+  function endFiredHold(id) {
+    var fkey = firedHolds[id];
+    if (!fkey) return;
+    delete firedHolds[id];
+    suppressUntil[fkey] = Math.max(suppressUntil[fkey] || 0, Date.now() + CANCEL_SUPPRESS_MS);
+  }
+
   board.addEventListener('touchstart', function (e) {
     if (!e.changedTouches) return;
     for (var i = 0; i < e.changedTouches.length; i++) {
@@ -13718,6 +13914,14 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
       if (!card) continue;
       card.classList.add('is-pressing');
       var list = card.closest('.quest-list');
+
+      // 🐾 v12.3: 이미 완료된 미션은 짧은 탭으로 취소되지 않습니다.
+      //   누르고 있는 동안만 게이지가 차오르고, 2초를 채우면 취소.
+      if (card.classList.contains('completed')) {
+        startHold(t.identifier, card, t.clientX, t.clientY, list, list ? list.scrollTop : 0);
+        continue;
+      }
+
       activeTouches[t.identifier] = {
         card: card,
         list: list,
@@ -13734,6 +13938,14 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     if (!e.changedTouches) return;
     for (var i = 0; i < e.changedTouches.length; i++) {
       var t = e.changedTouches[i];
+
+      // 🐾 v12.3: 완료 카드 꾹 누르기 중 10px 이상 움직이면 게이지 즉시 초기화
+      var hrec = holds[t.identifier];
+      if (hrec) {
+        moveHold(hrec, t.clientX, t.clientY, hrec.list);
+        continue;
+      }
+
       var st = activeTouches[t.identifier];
       if (!st || st.moved) continue;
       var dx = Math.abs(t.clientX - st.x);
@@ -13750,6 +13962,15 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
     if (!e.changedTouches) return;
     for (var i = 0; i < e.changedTouches.length; i++) {
       var t = e.changedTouches[i];
+
+      // 🐾 v12.3: 완료 카드 꾹 누르기 — 2초 전에 손을 떼면 게이지만 초기화(취소 안 함)
+      if (firedHolds[t.identifier]) endFiredHold(t.identifier);
+      var hrec = holds[t.identifier];
+      if (hrec) {
+        cancelHold(hrec);
+        continue;
+      }
+
       var st = activeTouches[t.identifier];
       if (!st) continue;
       delete activeTouches[t.identifier];
@@ -13771,13 +13992,56 @@ window.__LG_CFG = { keys: ["pokemon_routine_v9", "pokemon_routine_v8"], msg: '�
   board.addEventListener('touchcancel', function (e) {
     if (!e.changedTouches) return;
     for (var i = 0; i < e.changedTouches.length; i++) {
-      var st = activeTouches[e.changedTouches[i].identifier];
+      var id = e.changedTouches[i].identifier;
+      if (firedHolds[id]) endFiredHold(id);
+      var hrec = holds[id];
+      if (hrec) { cancelHold(hrec); continue; }
+      var st = activeTouches[id];
       if (st) {
         st.card.classList.remove('is-pressing');
-        delete activeTouches[e.changedTouches[i].identifier];
+        delete activeTouches[id];
       }
     }
   }, { passive: true });
+
+  // 🐾 v12.3: 데스크톱 마우스도 완료 미션은 2초 꾹 눌러야 취소(pointerType === 'mouse')
+  function completedCardOf(e) {
+    var card = findClosest(e.target, QUEST_SEL);
+    return (card && card.classList.contains('completed')) ? card : null;
+  }
+
+  board.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    var card = completedCardOf(e);
+    if (!card) return;
+    card.classList.add('is-pressing');
+    var list = card.closest('.quest-list');
+    startHold('mouse', card, e.clientX, e.clientY, list, list ? list.scrollTop : 0);
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var rec = holds['mouse'];
+    if (!rec) return;
+    moveHold(rec, e.clientX, e.clientY, rec.list);
+  });
+
+  function endMouseHold(e) {
+    if (e && e.pointerType && e.pointerType !== 'mouse') return;
+    if (firedHolds['mouse']) endFiredHold('mouse');
+    var rec = holds['mouse'];
+    if (rec) cancelHold(rec);
+  }
+  window.addEventListener('pointerup', endMouseHold);
+  window.addEventListener('pointercancel', endMouseHold);
+  window.addEventListener('blur', function () {
+    if (holds['mouse']) cancelHold(holds['mouse']);
+  });
+
+  // 길게 누를 때 iOS/Android 컨텍스트 메뉴·텍스트 선택 방지
+  board.addEventListener('contextmenu', function (e) {
+    if (findClosest(e.target, QUEST_SEL)) e.preventDefault();
+  });
 
   // 직후 발생하는 Safari 기본 click 중복 차단
   board.addEventListener('click', function (e) {
